@@ -72,3 +72,13 @@
 - Cada vez que se agreguen o cambien lugares, hay que darles `tipos` y ejecutar `python3 ronda-10/genera-tipos.py` para rehacer `sitio/data/TIPOS.json`. Si un lugar nuevo se conecta con un ranking, también se suma a `R10K.X`.
 - `sitio/` tiene 392 archivos de un máximo de 480.
 - Para no repetirlo: «Lagos» ya tenía traducción propia por la ciudad, así que las claves `@@.r10t` mandan sobre la traducción general; una búsqueda larga en Google Maps puede abrir otro lugar, por eso conviene probarla; las animaciones de lo que queda bajo el borde de la pantalla deben empezar al verse.
+
+## Al día (29-12-2026, ronda 10, fase 2, primer grupo)
+
+- `sitio/` tiene **136 destinos, 1.765 lugares, 8 rankings** más la Antártida y **216 funciones**. Son 393 archivos de un máximo de 480.
+- 57 lugares nuevos: los 13 países de la lista quedaron con 12 o más (Chile, Argentina, Perú, Brasil, Colombia, Ecuador, Bolivia, Uruguay, Paraguay, Egipto, Kenia, Tanzania y Sudáfrica) y Buenos Aires, Berlín, Sídney, Madrid y Toronto tienen dos más cada una. Ids como `cl-r10-valparaiso`.
+- Islas y montañas se rehicieron con los 136 destinos y tienen la parte nueva `mas` («También valen la pena»). Lo que salió del top 30 conserva su ficha en `det`. Las fotos nuevas de estos dos rankings están en `F-rankings-mas.json`.
+- Todo sale de `ronda-10/fase-2/`: `aplicar_lugares.py`, `rankings.py`, `integrar.py` y luego `ronda-10/genera-tipos.py`, en ese orden. Fuentes en `ronda-10/fuentes-fase-2.md`.
+- En `S.json`, la clave `k` admite un tercer dato con la parte del ranking que se abre desde el buscador.
+- **Fotos:** 67 de Wikimedia Commons, puestas con `ronda-10/fase-2/poner_fotos.py`. Todos los lugares nuevos tienen foto y quedan 24 antiguos sin una (lista en `ronda-10/fuentes-fase-2.md`).
+- **Falta de la Fase 2:** la foto de Dhigurah, ubicaciones aproximadas y los demás países con menos de 12 lugares.
