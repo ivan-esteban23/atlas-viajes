@@ -40,3 +40,4 @@ Ninguna existía completa, así que no usé las de reserva.
 - **Boletas.** Los archivos van en la base `atlas-r9-boletas`. Los datos escritos van en `atlas-r9-boletas`, para que los avisos puedan leerlos sin esperar.
 - **Versiones.** Restaurar cambia países, días, fecha de partida, lugares, actividades y horas. Si un país sale del plan, sus lugares guardados se quitan de ese viaje (la copia automática los conserva), porque `planCodes()` volvería a agregarlo.
 - **Llevar a otro equipo.** Un archivo común con los datos y las boletas. Al cargar se suma solo lo que falta. Lo de un viaje que no existe en el otro equipo pasa al viaje abierto.
+- **Privacidad de las notificaciones.** Las fechas nuevas entran en `NTF.agenda`. Como `CIE.agenda` lee esa misma lista y la envía al servidor, se filtran ahí para que los datos de esta ronda no salgan del equipo. El código de `CIE` no cambia.
