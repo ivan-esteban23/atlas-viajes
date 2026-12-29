@@ -52,6 +52,7 @@ for c in dict.fromkeys(x[0] for x in L):
             est[e['k']]=3 if z==3 else 2 if z else 1
         fu='Wikivoyage' if 'wikivoyage' in src else 'Wikipedia' if 'wikipedia' in src else 'Turismo Rocha'
         p={'id':pid,'n':n,'g':'Lugares','cat':cat,'city':city,'lat':la,'lng':lo,'approx':bool(ap),'mejor':mj,'est':est,'note':no,'q':q}
+        if pid not in fotos and pid in d['photos']:fotos[pid]=d['photos'][pid]
         if pid in fotos:p['photo']=pid;d['photos'][pid]=fotos[pid]
         p.update(facts=[[t[0],v[0]] for t,v in zip(T,(ver,lle,cui))],unc=[],src=[fu+' (29-12-2026)',src],tipos=tip.split())
         ya=next((j for j,y in enumerate(d['places']) if y['id']==pid),None)

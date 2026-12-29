@@ -80,4 +80,5 @@
 - Islas y montañas se rehicieron con los 136 destinos y tienen la parte nueva `mas` («También valen la pena»). Lo que salió del top 30 conserva su ficha en `det`. Las fotos nuevas de estos dos rankings están en `F-rankings-mas.json`.
 - Todo sale de `ronda-10/fase-2/`: `aplicar_lugares.py`, `rankings.py`, `integrar.py` y luego `ronda-10/genera-tipos.py`, en ese orden. Fuentes en `ronda-10/fuentes-fase-2.md`.
 - En `S.json`, la clave `k` admite un tercer dato con la parte del ranking que se abre desde el buscador.
-- **Falta de la Fase 2:** fotos de 53 lugares nuevos y de los que ya no tenían, ubicaciones aproximadas y los demás países con menos de 12 lugares.
+- **Fotos:** 67 de Wikimedia Commons, puestas con `ronda-10/fase-2/poner_fotos.py`. Todos los lugares nuevos tienen foto y quedan 24 antiguos sin una (lista en `ronda-10/fuentes-fase-2.md`).
+- **Falta de la Fase 2:** la foto de Dhigurah, ubicaciones aproximadas y los demás países con menos de 12 lugares.

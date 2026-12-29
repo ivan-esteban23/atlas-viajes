@@ -254,3 +254,4 @@ Mozambique es el caso más delicado. Se puede incluir limitándolo al centro y s
 - **Por país:** las dos tablas pasan de 75 a 136 filas. Las 61 nuevas se eligieron por conocimiento general y la página lo dice.
 - **Avisos:** Bolivia tenía estado de emergencia y paros de transporte en diciembre de 2026; está dicho en La Paz. El Pergamon de Berlín reabre en parte el 4-6-2027.
 - **Sin confirmar:** si la cumbre del Cotopaxi está abierta y la calidad del agua del lago Ypacaraí. La página lo dice en ambos casos.
+- **Fotos:** se agregaron 67 de Wikimedia Commons. Quedan 24 lugares antiguos sin foto libre que los muestre; no se usaron fotos de sitios parecidos.

@@ -43,6 +43,7 @@ def foto(code,pid,W=640):
     return f,'data:image/jpeg;base64,'+base64.b64encode(b.getvalue()).decode()
 F2={}   # fotos nuevas de rankings
 def pon_foto(k,id,code,pid):
+    if id=='huayna':return  # la foto de La Paz muestra el Illimani
     r=foto(code,pid)
     if not r:return
     k['photos'][id]={'a':r[0]['a'],'l':r[0]['l'],'p':r[0]['p'],'f':'data/F-rankings-mas.json'};F2[id]=r[1]
