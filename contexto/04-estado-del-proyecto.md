@@ -1,0 +1,29 @@
+# Estado del proyecto
+
+## 12. En qué va el proyecto (28 de diciembre de 2026)
+
+- **Recién terminado:** tu tercera entrega (10 funciones y 10 animaciones), revisada, corregida y unida al sitio. Total: 161 funciones.
+- **Qué se corrigió de tu entrega, para no repetirlo:** `nodo.append(null)` escribe la palabra «null» (usa `''`); los textos con espacio al inicio o al final no se traducen; una animación no debe repetirse si nada cambió; enlaces que no abrían; reglas viejas o sin confirmar presentadas como oficiales (pasaporte en China, límite de dos baterías, mínimos de la UE). En la segunda: la tarjeta de dieta decía «no pongan: vegetariano», que significa lo contrario; animaciones aplicadas a una fila que se reemplazaba en el acto, así que no se veían; `hidden` sin efecto porque la clase usa `display:grid`; avisos que seguían después del viaje; pases por días del calendario calculados por horas; ETIAS presentado sin decir que aún no funciona; y el zip pesaba 29 MB en vez de menos de 5. En la tercera: variables CSS que no existen (`--ln`, `--bad`); usar el resultado de `ARM.abre` y `HOY.pinta` sin esperar, aunque son `async`; buscar elementos que no existen (`.hoy1`); usar `HOY.i` en vez de `HOY.k`; aeropuertos elegidos por orden de lista y no por cercanía; horas de Google Calendar sin el huso del lugar; tiendas y barrios sin fuente de 2026; datos solo en español.
+- **Hecho antes:** notificaciones del equipo, avisos con el Atlas cerrado, copia cifrada entre computador y teléfono, temas con los colores de cada bandera, uso sin internet y traducción al inglés.
+- **Publicado:** la versión de 161 funciones, en Cloudflare (revisada el 28-12).
+- **Datos:** Países Bajos quedó sin tiendas de conveniencia por falta de una fuente actual.
+- **Pendiente de Iván:** activar los avisos con el Atlas cerrado siguiendo la guía de la página, y probar en su teléfono.
+- **Sin probar todavía:** teléfonos reales con la versión nueva, iPhone, Safari y Firefox.
+- **Límites conocidos:** no hay una fuente confiable de horarios de tiendas o transporte por país ni de farmacias de turno; el último metro lo anota la persona; la web no puede activar el ahorro de batería; en iPhone los avisos requieren abrir el Atlas desde el icono en la pantalla de inicio.
+- **Versión de partida:** `index.html` con sha256 que empieza en `9d4dfe894517da32`.
+
+
+
+
+## Al día (28-12-2026, noche)
+
+- `sitio/` tiene **171 funciones**. Claude corrigió los textos de la ronda de 10: lo que habla de Japón se muestra solo si Japón está en el viaje (`R4.jp`) y el inglés quedó completo.
+- La siguiente ronda parte de 171.
+- Para no repetirlo: los `placeholder` también necesitan su par en `data/L-en.json`; un texto dentro de `HER.nt` no se traduce; un texto que empieza o termina con espacio, o que une palabra y hora, tampoco; los consejos generales no deben hablar de un solo país.
+- `crear-zip.ps1` ya guarda las rutas con barra normal. No uses `Compress-Archive`.
+
+## Al día (29-12-2026)
+
+- `sitio/` tiene **181 funciones** y 10 animaciones nuevas (`ACM4`). Claude revisó la ronda y corrigió los avisos. La siguiente ronda parte de 181.
+- Para no repetirlo: un aviso de salida no puede salir antes de que empiece el plan anterior; una marca como «Ya voy», «Voy bien» o «Dejarlo ir» debe guardar también la fecha (y la hora si corresponde), porque el lugar puede cambiar de día; lo de hoy que ya pasó no se muestra como problema.
+- Lo que estuvo bien y conviene repetir: inglés completo, avisos que se pueden callar, deshacer en cada cambio y el zip con barra normal.

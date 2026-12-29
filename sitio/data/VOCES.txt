@@ -1,0 +1,19 @@
+VOCES DE LAS FRASES DEL ATLAS DE VIAJES
+Son voces sintéticas (no son grabaciones de personas), generadas el 26 de diciembre de 2026.
+
+Supertonic 3 (Supertone), licencia MIT, copyright 2025 Supertone Inc.:
+  español, inglés, francés, alemán, italiano, portugués, neerlandés, danés, sueco, finés, húngaro, polaco, checo,
+  eslovaco, croata, esloveno, rumano, búlgaro, griego, ruso, estonio, letón, lituano, turco, árabe,
+  hindi, indonesio, vietnamita, japonés y coreano. También, con una lengua cercana: bosnio, serbio, montenegrino
+  y macedonio (croata), malayo y filipino (indonesio), uzbeko (turco).
+Kokoro v1.1 (hexgrad), licencia Apache 2.0: chino.
+Piper (rhasspy/piper-voices):
+  islandés: is_IS-steinn, licencia en http://hdl.handle.net/20.500.12537/104
+  noruego: no_NO-talesyntese (CC0)
+  georgiano y armenio (con la voz georgiana): ka_GE-natia, RHVoice, licencia en https://github.com/RHVoice/RHVoice
+  nepalí: ne_NP-google, http://www.openslr.org/43/, CC BY-SA 4.0
+  suajili: sw_CD-lanfrica, licencia en https://lanfrica.com/record/kiswahili-tts-dataset
+  albanés: sq_AL-edon (CC0)
+  mongol, con la voz kazaja: kk_KZ-issai, https://github.com/IS2AI/Kazakh_TTS, CC BY 4.0
+Meta MMS, facebook/mms-tts-tha, CC BY-NC 4.0 (uso no comercial): tailandés, y lao con la voz tailandesa.
+Jemer: sin grabación; se usa la voz del equipo, si la tiene.
