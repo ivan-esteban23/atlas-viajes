@@ -2002,6 +2002,63 @@ li>a.lnk,p.nota2>a.lnk:only-child,.rk details.cred a{display:inline-block;paddin
 .r6foto{aspect-ratio:16/10}
 .r6lado,.r6cab,.r6avi{scroll-margin-top:16px}
 @media(max-width:760px){.r6cine{min-height:0}.r6cine .r6map{min-height:190px}.r6map .r6lab{font-size:28px;stroke-width:6px}.r6foto{aspect-ratio:16/9}}
+/* ===== ronda 7: diez ayudas para el día a día ===== */
+.r7d .r5c{grid-template-columns:minmax(0,1fr)}
+.r7d .field{min-width:0}
+.r7d .field select{max-width:100%}
+.r7ven{position:relative;height:14px;border-radius:99px;background:var(--card);overflow:hidden}
+.r7ven i{position:absolute;top:0;bottom:0;background:var(--mut);opacity:.45}
+.r7ven i.li{background:var(--ok);opacity:1;border-radius:99px;transform-origin:center}
+.r7esc{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;margin-top:-4px}
+.r7pr{position:relative;height:16px;margin:18px 0 8px}
+.r7pr>div{display:flex;height:100%;border-radius:99px;background:var(--fill);overflow:hidden}
+.r7pr i{display:block;height:100%;background:var(--ac);transform-origin:left}
+.r7pr i.fu{opacity:.4}
+.r7pr.ojo i.fu{background:var(--warn);opacity:.7}
+.r7pr b{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
+.r7ley{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--mut)}
+.r7ley span{display:inline-flex;align-items:center;gap:6px}
+.r7ley i{width:10px;height:10px;border-radius:3px;background:var(--ac)}
+.r7ley i.fu{opacity:.4}.r7ley i.li{width:3px;height:12px;background:var(--ink)}
+.r7col{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;padding:8px 2px 4px;margin:12px 0}
+.r7col button{flex:1 0 40px;max-width:72px;display:grid;gap:4px;justify-items:center;border:0;background:none;padding:4px 0;border-radius:12px;color:var(--mut);font:600 12.5px/1.2 var(--sf);cursor:pointer}
+.r7col button[aria-pressed=true]{background:var(--fill);color:var(--ink)}
+.r7col span{position:relative;width:22px;height:110px;display:block}
+.r7col i{position:absolute;left:0;right:0;bottom:0;border-radius:7px 7px 3px 3px;background:var(--ac);transform-origin:bottom}
+.r7col .pe i{background:var(--warn)}.r7col .su i{background:var(--ok)}
+.r7col em{position:absolute;left:-5px;right:-5px;border-top:1.5px dashed var(--mut)}
+.r7tra{display:grid;grid-template-columns:auto minmax(60px,1fr) auto;gap:10px;align-items:center}
+.r7tra>b{max-width:11em;font-size:15px;line-height:1.25}
+.r7tra>b:last-child{text-align:right}
+.r7via{position:relative;height:30px}
+.r7via::before{content:'';position:absolute;left:0;right:0;top:50%;border-top:2px dashed var(--mut);opacity:.5}
+.r7via>span{position:absolute;inset:0;display:flex;justify-content:flex-end;align-items:center;pointer-events:none}
+.r7via i{font-style:normal;font-size:20px;line-height:1;background:var(--fill);padding:0 3px;border-radius:8px}
+.r7noc{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0 6px}
+.r7noc i{width:18px;height:18px;border-radius:6px;background:var(--ok);opacity:.75}
+.r7noc i.no{background:var(--warn);opacity:1}.r7noc i.ok{background:var(--mut);opacity:.5}
+.r7tag{display:flex;flex-wrap:wrap;gap:6px}
+.r7tag .r5e{transform-origin:left center}
+.r7pt{position:relative;width:12px;height:12px;flex:none;align-self:center;border-radius:50%;background:var(--ac);margin:0 4px}
+.r7pt i{position:absolute;inset:0;border-radius:50%;background:var(--ac);opacity:0;pointer-events:none}
+.r7dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.r7dos .r5c{align-content:start}
+.r7dos ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
+.r7dos li{display:grid;gap:2px;background:var(--card);border-radius:12px;padding:8px 10px}
+.r7dos li .lnk{font-size:13.5px;justify-self:start}
+.r7d .fzi{flex-wrap:wrap}
+.r7d .fzi>div{flex:1 1 180px}
+.r7d .fzi .links{margin:0}
+.r7d .r5c .fzi{background:var(--card)}
+.r7d .r5c .fzi .btn.ghost{background:var(--fill)}
+.r7d .fzi.he>div{opacity:.65}
+.r7d .r6cif b{font-size:20px;overflow-wrap:anywhere}
+@media(max-width:600px){.r7dos{grid-template-columns:minmax(0,1fr);gap:0}.r7tra>b{max-width:6.5em;font-size:14px}.r7d .r6cif b{font-size:18px}}
+.r7pt.le{background:var(--mut);opacity:.5}
+.r7d .fzi .lnk{justify-self:start;font-size:14px}
+.r7d .fzi>.links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:0 1 auto}
+.r7d .r5c>p.m b{color:var(--ink)}
+.r7ley.ojo i.fu{background:var(--warn);opacity:.7}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 </head>
@@ -12864,6 +12921,382 @@ const PEL={
   const va=VIA.arma;VIA.arma=async function(){const r=va.call(VIA),s=VIA.caja;if(s&&s.isConnected&&!s.querySelector('[data-pel]')){const e=HER.btn('🎬 Película del viaje',()=>{VIA.para();PEL.abre()},'ghost sm');e.dataset.pel=1;s.append(h('div',{class:'links'},e))}return r};
 }
 
+/* ===== Ronda 7: diez ayudas para el día a día y para volver. Cada una guarda sus marcas en su clave atlas-r7-*.
+   El plan y los gastos solo cambian cuando la persona lo pide, y siempre con Deshacer ===== */
+const ACM6={
+  m:{},
+  /* verdadero solo la primera vez que se ve este valor en la ventana abierta */
+  nuevo(k,v){v=String(v);const c=ACM6.m[k]!==v;ACM6.m[k]=v;return c},
+  an(e,K,o,id){return e.animate(K,Object.assign({duration:480,easing:MOV.curva,fill:'backwards'},o,{id:'acm6-'+id}))},
+  /* 1. el rato libre se abre desde su centro */
+  abre(e){if(MOV.quieto())return;if(e)ACM6.an(e,[{transform:'scaleX(0)',opacity:0},{transform:'none',opacity:1}],{duration:600,delay:120},'abre')},
+  /* 2. lo proyectado avanza desde lo ya gastado */
+  avanza(e){if(MOV.quieto())return;if(e)ACM6.an(e,[{transform:'scaleX(0)'},{transform:'none'}],{duration:900,delay:200},'avanza')},
+  /* 3. las copias se separan */
+  separa(L){if(MOV.quieto())return;L.forEach((e,i)=>{if(i)ACM6.an(e,[{transform:`translateY(${-28*i}px)`,opacity:.3},{transform:'none',opacity:1}],{duration:550,delay:150},'separa')})},
+  /* 4. las columnas suben desde la base */
+  sube(L){if(MOV.quieto())return;L.forEach((e,i)=>ACM6.an(e,[{transform:'scaleY(0)'},{transform:'none'}],{duration:600,delay:100+Math.min(i,14)*40},'sube'))},
+  /* 5. el vehículo recorre el tramo */
+  viaja(e){if(MOV.quieto())return;if(e)ACM6.an(e,[{transform:'translateX(-70%)',opacity:0},{opacity:1,offset:.2},{transform:'none',opacity:1}],{duration:1100,delay:150,easing:'ease-in-out'},'viaja')},
+  /* 6. cada noche pendiente baja a su lugar */
+  asienta(L){if(MOV.quieto())return;L.forEach((e,i)=>ACM6.an(e,[{transform:'translateY(-10px)',opacity:0},{transform:'none',opacity:1}],{duration:450,delay:120+Math.min(i,14)*60},'asienta'))},
+  /* 7. la etiqueta gira como una nota */
+  gira(L){if(MOV.quieto())return;L.forEach((e,i)=>ACM6.an(e,[{transform:'rotate(-8deg)',opacity:0},{transform:'rotate(2deg)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:520,delay:100+Math.min(i,8)*70},'gira'))},
+  /* 8. un halo se expande desde el punto */
+  halo(L){if(MOV.quieto())return;L.forEach((e,i)=>ACM6.an(e,[{transform:'scale(1)',opacity:.5},{transform:'scale(2.8)',opacity:0}],{duration:900,delay:150+Math.min(i,8)*90,easing:'ease-out',fill:'none'},'halo'))},
+  /* 9. las dos columnas cruzan de lado (o de arriba abajo en el teléfono) */
+  cruza(L){if(MOV.quieto())return;const v=matchMedia('(max-width:600px)').matches;L.forEach((e,i)=>{const d=(i?-1:1)*36;ACM6.an(e,[{transform:v?`translateY(${d}px)`:`translateX(${d}px)`,opacity:0},{transform:'none',opacity:1}],{duration:520},'cruza')})},
+  /* 10. la tarea marcada se cierra con un pliegue */
+  pliega(e){if(MOV.quieto())return;if(e)ACM6.an(e,[{transform:'scaleY(1.12) scaleX(1.02)',opacity:.5},{transform:'none',opacity:1}],{duration:420},'pliega')}
+};
+
+const R7={
+  K:['r7-comer','r7-proyeccion','r7-repetidos','r7-ritmo','r7-traslado','r7-noches','r7-consejos','r7-guardados','r7-intercambio','r7-volver'],
+  /* ventana común: carga lo que haga falta antes de pintar y suma vuelos y bancos al pie */
+  async abre(t,p,k,fn,o={}){
+    ACM6.m={};let c=S.c,f='';
+    try{const P=await PSD.hoy();c=P.c;f=P.x?P.x.f:P.Q[0]?P.Q[0].f:'';if(o.pre&&P.Q.length)await o.pre(P)}catch(e){toast('No se pudo cargar. Revisa tu conexión.');return}
+    const d=await R5.abre(t,p,k,(P,pin)=>{return fn(P,pin,(c2,f2)=>{c=c2;f=f2||''})},{f:o.f,libre:o.libre,n:[...(o.n||[]),R7.pie(()=>c,()=>f)]});
+    if(d)d.classList.add('r6d','r7d');return d},
+  pie(c,f){const e=R6.pie(c),b=e.querySelector('button');b.replaceWith(HER.btn('🛫 Buscar un vuelo (Skyscanner / LATAM)',()=>R6.vuelo(c(),f()&&f()>=FZ.hoy()?f():undefined),'ghost sm'));return e},
+  av(k,i,t,d,go,o={}){const L=R5.av(k,i,t,d,go,o);L[0].k='r7'+k;return L},
+  /* marcar con Deshacer */
+  marca(k,ids,on,pin,m){ids=[].concat(ids);const pon=v=>{const V=R5.lee(k);ids.forEach(id=>v?V.ok[id]=1:delete V.ok[id]);const r=R5.gr(k,V);if(r&&pin)pin();return r};if(pon(on))HER.deshacer(m||(on?'Marcado':'Marca quitada'),()=>pon(!on))},
+  calla:(k,id,on,pin,a,b)=>HER.btn(on?b||'Volver a avisar':a||'Está bien así',()=>R7.marca(k,id,!on,pin,on?'Aviso reactivado':'Aviso silenciado'),'ghost sm'),
+  aj(k,id,v,pin){R5.op(k,id,v);pin()},
+  /* selector con textos que se traducen */
+  sel(L,v,fn){const s=h('select',{on:{change:()=>fn(+s.value)}},...L.map(([n,t])=>h('option',{value:n},t)));s.value=v;return s},
+  num:(L,f=String)=>L.map(n=>[n,f(n)]),
+  cif:(t,v,cl)=>h('div',{class:cl||null},h('span',null,t),HER.nt('b',String(v))),
+  tit:t=>h('h4',{class:'fzq'},t),
+  /* de la moneda elegida a pesos, sin cambiarla */
+  clp:v=>MON.c==='CLP'?v:v/MON.f*S.rates.USD,
+  $:v=>R6.clp(v),
+  $m:v=>R6.clp(Math.round(v/1000)*1000),
+  cambio(){const t=store.get('cambio-dia',null),ok=typeof t==='number'&&t>1e12&&t<1e13;return h('p',{class:'nota2'},h('span',null,'Montos en pesos chilenos, con el cambio que usa el Atlas:'),HER.nt('span',' US$ 1 = '+R6.clp(S.rates.USD)+(ok?' · '+HER.largo(HER.iso(new Date(t)),{day:'numeric',month:'long',year:'numeric'}):'')+'. '),h('span',null,'Los gastos ya anotados conservan el cambio del día en que se anotaron.'))},
+  lugares:(x,q)=>{const d=q.D[x.c];return(IT.dias(x.c,d)[x.j]||[]).map(id=>d.places.find(p=>p.id===id)).filter(Boolean)},
+  /* dónde estás ese día, con el mismo criterio que CLI.grupos pero sin esperar */
+  donde(x,q){const d=q.D[x.c],p=R7.lugares(x,q).find(p=>p.lat!=null);if(p)return{c:x.c,n:p.city,lat:p.lat,lng:p.lng,mio:!!p.mio};
+    const S_=VJ.paradas(x.c,d,IT.n(x.c,d)),s=S_.find(y=>y.d.includes(x.j))||[...S_].reverse().find(y=>y.d[0]<=x.j)||S_[0];if(s&&s.lat!=null)return{c:x.c,n:s.c,lat:s.lat,lng:s.lng};
+    const z=d.places.find(y=>y.lat!=null);return z?{c:x.c,n:z.city,lat:z.lat,lng:z.lng,mio:!!z.mio}:null},
+  ciu:(g,t='b')=>HER.nt(t,g.n?R6.ciu(g.n,g.mio,g.c):IDM.nom(g.c)),
+  grupo(G,x){return(G||[]).find(g=>g.X.some(y=>y.c===x.c&&y.j===x.j))},
+  /* el día con que se abre: hoy, el primero que viene o el primero */
+  ini(P){const i=P.x?P.Q.indexOf(P.x):P.Q[0]&&P.Q[0].f?P.Q.findIndex(x=>x.f>=FZ.hoy()):0;return Math.max(0,i)},
+  fecha:x=>x.f?FZ.corta(x.f):IDM.nom(x.c)+' · '+(x.j+1),
+  anota(f){document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(S.tab!=='viaje'){VIS.abre('reservas')}BUS.anota(f)},
+  ficha(c,id){document.querySelectorAll('dialog[open]').forEach(d=>d.close());openPlace(c,id).catch(()=>toast('No se pudo cargar. Revisa tu conexión.'))},
+  mapa:p=>R4.mapa(p.q||p.n),
+  fuente:()=>R6.fuente('fichas del Atlas de cada país, revisadas el 29 de diciembre de 2026.'),
+  mas:(L,f)=>f(L[0])+(L.length>1?' +'+(L.length-1):''),
+  nom:p=>p.mio?p.n:IDM.t(p.n)
+};
+
+/* 1. Hora de comer: un rato libre para almorzar y cenar, y qué probar en esa ciudad */
+const HDC={
+  k:'r7-comer',D:[30,45,60,90],O:[-60,-30,0,30,60],
+  C:[['a','Almuerzo',720,900,'No te queda rato libre para almorzar','almuerz|lunch'],['c','Cena',1140,1320,'No te queda rato libre para cenar','\\bcena|dinner|supper']],
+  de(x,q,V=R5.lee(HDC.k)){
+    const du=R5.num(V.op.d,HDC.D,45),o=R5.num(V.op.o,HDC.O,0),L=R5.items(x,q),hoy=x.f===FZ.hoy(),n=R5.ahora();
+    return HDC.C.map(([id,t,a0,b0,sin,re])=>{const a=a0+o,b=b0+o,R=new RegExp(re,'i'),en=L.filter(y=>y.s<b&&y.e>a),
+      ya=en.find(y=>y.r?y.r.k==='comida':y.a?R.test(y.a.t)||/restauran|comida|food|meal/i.test(y.a.t):/comida|gastronom|caf[eé] o bar/i.test(y.p.cat||'')),
+      G=[];let m=hoy?Math.max(a,Math.ceil(n/5)*5):a;
+      en.forEach(y=>{if(y.s-m>=du)G.push([m,y.s]);m=Math.max(m,y.e)});if(b-m>=du)G.push([m,b]);
+      /* si el rato libre de hoy ya pasó, no es un día sin tiempo para comer */
+      let m0=a,hubo=false;en.forEach(y=>{if(y.s-m0>=du)hubo=true;m0=Math.max(m0,y.e)});if(b-m0>=du)hubo=true;
+      return{id,t,a,b,sin,du,en,ya,g:G[0]||null,pas:hoy&&(n>b-du||hubo&&!G.length),key:(x.f||x.c+x.j)+'|'+id}})},
+  pend(x,q,V){const n=R5.ahora();return HDC.de(x,q,V).find(c=>!c.ya&&!c.g&&!c.pas&&!V.ok[c.key]&&n>=c.a-60&&c.en.length)},
+  aviso(X){if(!X.x||!X.q)return[];const c=HDC.pend(X.x,X.q,R5.lee(HDC.k));return c?R7.av('c'+c.id,'🍽️',c.sin,MNO.hm(c.a)+'–'+MNO.hm(c.b),()=>HDC.abre(),{h:FZ.mom(X.x.f,MNO.hm(c.a)),b:['Está bien así',()=>R7.marca(HDC.k,c.key,1,null,'Aviso silenciado')]}):[]},
+  igual:(a,b)=>{a=norm(a).split(',')[0].trim();b=norm(b).split(',')[0].trim();return!!a&&!!b&&(a===b||a.includes(b)&&b.length>3||b.includes(a)&&a.length>3)},
+  ideas(c,d,g){const F=d.food||[],z=g&&g.n||'',L=PLT.lista(c,d).filter(x=>!x.e||x.e.e!==2),pe=x=>(x.e&&x.e.e===1?0:2)+(x.z&&HDC.igual(x.z,z)?0:1);
+    return{P:L.filter(x=>!x.z||HDC.igual(x.z,z)||x.e&&x.e.e===1).sort((a,b)=>pe(a)-pe(b)).slice(0,4),M:(F[4]||[]).filter(x=>HDC.igual(x[1],z)).slice(0,3)}},
+  plato(c,x,pin){const A=JSON.stringify(PLT.lee());if(PLT.pon(c,x,e=>{e.e=2;e.f=FZ.hoy()})){R5.refresca();pin();HER.deshacer('Plato marcado como probado',()=>{HER.graba('platos',JSON.parse(A));R5.refresca();pin()})}},
+  abre(){let i=null;return R7.abre('Hora de comer','Busca un rato libre para almorzar y cenar entre tus planes con hora, y te propone qué probar ahí.',HDC.k,(P,pin,pon)=>{
+    if(i==null)i=R7.ini(P);const x=P.Q[i],d=P.q.D[x.c],V=R5.lee(HDC.k),g=R7.donde(x,P.q),I=HDC.ideas(x.c,d,g),sinH=AGE.lista(x.c,d,x.j).filter(y=>!y.h).length,donde=g?BUS.lug(g):IDM.nom(x.c);pon(x.c,x.f);
+    const C=HDC.de(x,P.q,V).map(c=>{const ok=!!V.ok[c.key],pc=v=>Math.max(0,Math.min(100,(v-c.a)/(c.b-c.a)*100)),tr=(s,e,cl)=>h('i',{class:cl||null,style:`left:${pc(s)}%;width:${pc(e)-pc(s)}%`}),li=c.g&&!c.ya?tr(c.g[0],c.g[1],'li'):null;
+      if(li&&ACM6.nuevo('c'+c.id,i+'|'+c.g))ACM6.abre(li);
+      const est=c.ya?R5.et('Ya tienes plan para comer','bien'):ok?R5.et('Resuelto'):c.pas?R5.et('Ya pasó'):c.g?R5.et('Hay rato libre','bien'):R5.et('Sin rato libre','ojo');
+      return h('div',{class:'r5c'},h('div',{class:'r5h'},h('b',null,c.t),est),
+        c.ya?h('div',{class:'r5l'},HER.nt('b',c.ya.h),R5.nom(c.ya,'span')):c.g&&!ok?h('div',null,h('strong',{class:'r5t','data-nt':true},MNO.hm(c.g[0])+' – '+MNO.hm(c.g[1]))):null,
+        c.ya||ok?null:h('div',{class:'r7ven','aria-hidden':'true'},...c.en.map(y=>tr(y.s,y.e)),li),c.ya||ok?null:h('div',{class:'r7esc'},HER.nt('span',MNO.hm(c.a)),HER.nt('span',MNO.hm(c.b))),
+        !c.ya&&!c.g&&!c.pas&&c.en.length?h('div',{class:'r5par'},...c.en.map(y=>h('div',null,HER.nt('b',y.h),R5.nom(y,'span')))):null,
+        c.ya?null:h('div',{class:'links'},c.g&&!ok?HER.btn('Reservar este rato',()=>R5.cambia(x.c,d,W=>W.act.push({id:HER.id(),c:x.c,j:x.j,t:IDM.t(c.t),h:MNO.hm(c.g[0])}),'Pausa agregada a tu día',pin),'sm'):null,
+          !c.g&&!ok&&!c.pas?HER.btn('Abrir este día',()=>R5.dia(P.Q,x),'sm'):null,
+          c.pas&&!ok?null:HER.btn(ok?'Quitar marca':'Ya lo tengo resuelto',()=>R7.marca(HDC.k,c.key,!ok,pin),'ghost sm')))});
+    return[R5.dias(P.Q,i,v=>{i=v;pin()}),h('div',{class:'form'},FZ.campo('Tiempo para comer',R5.sel(R7.num(HDC.D,R5.du),R5.num(V.op.d,HDC.D,45),v=>R7.aj(HDC.k,'d',v,pin))),FZ.campo('Horario de comidas',R7.sel([[-60,'Una hora antes'],[-30,'Media hora antes'],[0,'Habitual'],[30,'Media hora después'],[60,'Una hora después']],R5.num(V.op.o,HDC.O,0),v=>R7.aj(HDC.k,'o',v,pin)))),
+      sinH?h('div',{class:'r6avi'},h('p',null,h('span',null,'Planes sin hora que no se cuentan:'),HER.nt('b',' '+sinH))):null,...C,
+      R7.tit('Qué probar'),g?h('div',{class:'r5l'},R7.ciu(g,'b'),R6.mapa(donde)):null,
+      I.P.length?h('div',{class:'fzl'},...I.P.map(p=>h('div',{class:'fzi'},h('div',null,p.mio?HER.nt('b',p.n):h('b',null,p.n),p.d?h('small',null,p.d):null,R6.mapa((p.mio?p.n:IDM.t(p.n))+' '+donde,'Buscar dónde probarlo')),HER.btn('Ya lo probé',()=>HDC.plato(x.c,p,pin),'ghost sm')))):h('p',{class:'m'},'No quedan platos por probar en tu lista.'),
+      I.M.length?R7.tit('Mercados y calles de comida'):null,
+      I.M.length?h('div',{class:'fzl'},...I.M.map(m=>h('div',{class:'fzi'},h('div',null,h('b',null,m[0]),m[2]?h('small',null,m[2]):null,R6.mapa(m[0]+' '+m[1]+' '+(IDM.es[x.c]||''),'Abrir en Google Maps'))))):null,
+      h('div',{class:'links'},HER.btn('Abrir mi lista de platos',()=>R5.ir('platos'),'ghost sm'))]},
+    {n:[R6.fuente('platos y mercados de la sección Comer de cada país en el Atlas, revisados el 29 de diciembre de 2026. Confirma horarios antes de ir.'),FZ.nota('El horario habitual es de 12:00 a 15:00 y de 19:00 a 22:00. Solo cuenta planes con hora. Avisa desde una hora antes si no queda un rato libre.')]})}
+};
+
+/* 2. ¿En cuánto termino? Proyecta el gasto diario hasta el final del viaje */
+const PRY={
+  k:'r7-proyeccion',
+  de(q,Q){
+    const V=HER.lee('gastos'),A=PRE.arma(q,V),hoy=FZ.hoy(),ini=Q[0].f,fin=Q[Q.length-1].f,B={},s=L=>L.reduce((a,e)=>a+e.k,0);
+    A.P.forEach(p=>{const b=R7.clp(p.F.filter(GDI.F).reduce((a,y)=>a+y.v,0));B[p.c]={b,d:p.n?b/p.n:0,n:p.n}});
+    const b=Object.values(B).reduce((a,y)=>a+y.b,0),G=V.L.filter(e=>GDI.F(e)&&B[e.c]),D={};G.forEach(e=>D[e.f]=(D[e.f]||0)+e.k);
+    const W=R5.lee(GSV.k),O=Q.filter(x=>x.f<hoy&&(D[x.f]>0||W.ok[x.f])),go=O.reduce((a,x)=>a+(D[x.f]||0),0),bo=O.reduce((a,x)=>a+B[x.c].d,0),r=O.length?go/O.length:0,fa=bo?go/bo:0,
+      est=x=>bo?B[x.c].d*fa:r,R=Q.filter(x=>x.f>=hoy),g=s(G),fu=R.reduce((a,x)=>a+Math.max(0,est(x)-(D[x.f]||0)),0),
+      F=A.P.map(p=>p.F.find(y=>y.cat==='Alojamiento')).concat(A.vu),fijo=F.reduce((a,y)=>a+R7.clp(Math.max(y.v,y.g)),0)+R7.clp(A.ot);
+    return{b,g,fu,t:g+fu,r,n:O.length,R:R.length,ok:O.length>=2&&go>0,fijo,tot:g+fu+fijo,pre:R7.clp(A.b),ini,fin,queda:R.length?Math.max(0,b-g)/R.length:0}},
+  aviso(X){if(!X.x||!X.q)return[];const id=X.Q[0].f;if(R5.lee(PRY.k).ok[id])return[];const o=PRY.de(X.q,X.Q);if(!o.ok||!o.b||o.t<=o.b*1.1)return[];
+    return R7.av('p','📈','A este ritmo te pasarías por',R7.$m(o.t-o.b),()=>PRY.abre(),{b:['Está bien así',()=>R7.marca(PRY.k,id,1,null,'Aviso silenciado')]})},
+  abre:()=>R7.abre('¿En cuánto termino?','Proyecta cuánto habrás gastado al terminar el viaje si sigues a este ritmo.',PRY.k,(P,pin)=>{
+    const o=PRY.de(P.q,P.Q),ir=h('div',{class:'links'},HER.btn('Abrir presupuesto',()=>R5.ir('presupuesto'),'ghost sm'),HER.btn('Abrir gastos',()=>R5.ir('gastos'),'ghost sm'));
+    if(!o.ok)return[R5.vacio('📈','Faltan días con gastos','Para proyectar hacen falta al menos dos días completos del viaje con gastos anotados.'),ir];
+    const dif=o.t-o.b,ojo=o.b>0&&dif>0,mx=Math.max(o.t,o.b,1),fu=h('i',{class:'fu',style:`width:${o.fu/mx*100}%`}),ok=!!R5.lee(PRY.k).ok[o.ini];
+    if(ACM6.nuevo('p',Math.round(o.t)))ACM6.avanza(fu);
+    return[h('div',{class:'fzt'+(ojo?' ojo':'')},h('small',null,o.R?'Terminarías gastando':'Gastaste en el día a día'),HER.nt('strong',R7.$m(o.t)),o.b?h('span',null,h('span',null,dif>0?'Sobre el presupuesto:':'Bajo el presupuesto:'),HER.nt('b',' '+R7.$m(Math.abs(dif)))):null),
+      h('div',{class:'r7pr'+(ojo?' ojo':''),'aria-hidden':'true'},h('div',null,h('i',{style:`width:${o.g/mx*100}%`}),fu),o.b?h('b',{style:`left:${o.b/mx*100}%`}):null),
+      h('div',{class:'r7ley'+(ojo?' ojo':'')},h('span',null,h('i'),h('span',null,'Gastado')),o.fu?h('span',null,h('i',{class:'fu'}),h('span',null,'Proyectado')):null,o.b?h('span',null,h('i',{class:'li'}),h('span',null,'Presupuesto')):null),
+      h('div',{class:'r6cif'},R7.cif('Gastado',R7.$m(o.g)),R7.cif('Presupuesto diario total',R7.$m(o.b))),
+      h('div',{class:'dzr'},DZ.fila('Tu gasto promedio por día',R7.$m(o.r)),DZ.fila('Días usados para el promedio',String(o.n)),o.R?DZ.fila('Días que quedan, con hoy',String(o.R)):null,o.R&&o.b?DZ.fila('Para no pasarte, gasta por día hasta',R7.$m(o.queda)):null),
+      R7.tit('Viaje completo'),h('div',{class:'dzr'},DZ.fila('Vuelos, alojamiento y otros países',R7.$m(o.fijo)),DZ.fila('Total proyectado',R7.$m(o.tot)),DZ.fila('Presupuesto total con imprevistos',R7.$m(o.pre))),
+      ir,o.R&&o.t>o.b*1.1||ok?h('div',{class:'links'},R7.calla(PRY.k,o.ini,ok,pin,'No avisar en este viaje')):null]},
+    {f:1,n:[R6.fuente('tus gastos anotados y tu presupuesto del Atlas, que parte de los costos estimados de cada país, revisados el 29 de diciembre de 2026.'),R7.cambio(),FZ.nota('La cifra principal deja fuera vuelos y alojamiento. El promedio usa los días completos con gastos o marcados sin gasto. En los demás países se ajusta según lo que cuesta cada uno. Para vuelos y alojamiento se toma lo mayor entre lo presupuestado y lo gastado. Avisa si la proyección supera el presupuesto en más de 10 %.')]})
+};
+
+/* 3. Gastos repetidos: mismo día, monto, moneda, categoría y pagador */
+const GRP={
+  k:'r7-repetidos',
+  lista(){const M=new Map();HER.lee('gastos').L.forEach(e=>{if(!(e.m>0))return;const k=[e.f,e.m,e.cur,e.cat,e.c||'',e.pg||''].join('|');(M.get(k)||M.set(k,[]).get(k)).push(e)});
+    return[...M].filter(([,L])=>L.length>1).map(([k,L])=>({key:(k+'|'+L.length).slice(0,190),L,f:L[0].f})).sort((a,b)=>a.f<b.f?1:a.f>b.f?-1:0)},
+  aviso(X){if(!X.Q||!X.fin)return[];const hoy=FZ.hoy();if(hoy>mas1(X.fin,7))return[];const V=R5.lee(GRP.k),L=GRP.lista().filter(g=>g.f>=mas1(hoy,-3)&&g.f<=hoy&&g.f>=X.Q[0].f&&!V.ok[g.key]);if(!L.length)return[];
+    const e=L[0].L[0];return R7.av('g','👯','¿Anotaste dos veces este gasto?',R7.mas(L,()=>GAS.plata(e.m,e.cur)+' · '+FZ.corta(e.f)),()=>GRP.abre(),L.length>1?{}:{b:['Son distintos',()=>R7.marca(GRP.k,L[0].key,1,null,'Aviso silenciado')]})},
+  quita(e,pin){const V=HER.lee('gastos'),i=V.L.findIndex(y=>y.id===e.id);if(i<0)return pin();const[y]=V.L.splice(i,1);if(HER.graba('gastos',V)){R5.refresca();pin();HER.deshacer('Gasto borrado',()=>{const W=HER.lee('gastos');if(!W.L.some(z=>z.id===y.id))W.L.splice(Math.min(i,W.L.length),0,y);HER.graba('gastos',W);R5.refresca();pin()})}},
+  abre:()=>R7.abre('Gastos repetidos','Gastos del mismo día con igual monto, moneda y categoría. Revisa si alguno se anotó dos veces.',GRP.k,(P,pin)=>{
+    const V=R5.lee(GRP.k),L=GRP.lista().filter(g=>!V.ok[g.key]),C=new Set(CPR.lee().L.map(x=>x.g).filter(Boolean));
+    if(!L.length)return[R5.vacio('✅','No hay gastos repetidos','Si dos gastos del mismo día coinciden, aparecerán aquí.',HER.btn('Abrir gastos',()=>R5.ir('gastos'),'ghost sm'))];
+    return L.slice(0,30).map(g=>{const e=g.L[0],F=g.L.map(y=>{const fijo=y.bo?'Tiene una boleta adjunta':C.has(y.id)?'Viene de tu lista de compras':'';
+        return h('div',{class:'fzi'},h('div',null,y.t?HER.nt('b',String(y.t)):h('b',null,'Sin descripción'),h('small',null,h('span',null,y.cat),y.c?HER.nt('span',' · '+IDM.nom(y.c)):null),fijo?h('small',null,fijo):null),fijo?HER.btn('Abrir gastos',()=>R5.ir('gastos'),'ghost sm'):HER.btn('Borrar este',()=>GRP.quita(y,pin),'ghost sm'))});
+      if(ACM6.nuevo(g.key,1))ACM6.separa(F);
+      return h('div',{class:'r5c'},h('div',{class:'r5h'},HER.nt('b',GAS.plata(e.m,e.cur)+' × '+g.L.length),HER.nt('span',FZ.corta(e.f))),e.cur!=='CLP'?R5.lin('Cada uno:',R7.$(e.k)):null,...F,h('div',{class:'links'},HER.btn('Son gastos distintos',()=>R7.marca(GRP.k,g.key,1,pin),'sm')))})},
+    {libre:1,n:[FZ.nota('Nada se borra solo. Avisa por gastos de los últimos tres días, hasta una semana después del viaje. Los gastos con boleta o ligados a una compra se borran desde Gastos.')]})
+};
+
+/* 4. Ritmo de tus días: horas de visita y traslado */
+const RIT={
+  k:'r7-ritmo',T:[360,480,600],
+  carga(L,c){let v=0,t=0,a=null;L.forEach(y=>{v+=y.p?HRR.dura(c,y.p):60;if(y.p&&y.p.lat!=null){if(a)t+=HRR.via(a,y.p);a=y.p}});return{v,t,m:v+t}},
+  de(x,q,V=R5.lee(RIT.k)){const L=AGE.lista(x.c,q.D[x.c],x.j),lim=R5.num(V.op.t,RIT.T,480),o=RIT.carga(L,x.c);return{x,L,lim,...o,pe:o.m>lim,su:o.m<=lim/2,key:x.c+'|'+x.j+'|'+(x.f||'')}},
+  /* tres o más días seguidos sobre el 80 % del límite */
+  racha(L){let n=0,m=0;L.forEach(o=>{n=o.m>=o.lim*.8?n+1:0;m=Math.max(m,n)});return m},
+  aviso(X){if(!X.Q||!X.q||R5.ahora()<17*60)return[];const x=X.Q.find(y=>y.f===mas1(FZ.hoy(),1));if(!x)return[];const V=R5.lee(RIT.k),o=RIT.de(x,X.q,V);if(!o.pe||V.ok[o.key])return[];
+    return R7.av('r','🥵','Mañana tienes un día pesado:',R5.du(o.m),()=>RIT.abre(x.c,x.j),{b:['Está bien así',()=>R7.marca(RIT.k,o.key,1,null,'Aviso silenciado')]})},
+  /* el día cercano del mismo país donde ese lugar suma menos y cabe */
+  destino(o,y,A){const H=HER.lee('hechos');if(H[o.x.c+'|'+y.p.id])return null;return A.filter(z=>z!==o&&z.x.c===o.x.c&&Math.abs(z.x.j-o.x.j)<=2).map(z=>{const P=z.L.filter(w=>w.p&&w.p.lat!=null),K=P.map(w=>RUD.km(w.p,y.p)).filter(k=>k!=null),n=RIT.carga([...z.L,y],z.x.c).m;return{z,n,s:n-z.m,k:K.length?Math.min(...K):0}}).filter(w=>w.n<=w.z.lim&&w.k<=60).sort((a,b)=>a.s-b.s||a.n-b.n)[0]||null},
+  abre(c0,j0){let i=null;return R7.abre('Ritmo de tus días','Suma el tiempo de visita y de traslado de cada día para que veas cuáles vienen pesados.',RIT.k,(P,pin,pon)=>{
+    const V=R5.lee(RIT.k),Q=R5.prox(P.Q),A=(Q.length?Q:P.Q).map(x=>RIT.de(x,P.q,V));
+    if(!A.some(o=>o.m))return[R5.vacio('🌿','Tus días aún están vacíos','Pon lugares en los días de tu plan y aquí verás cuánto carga cada uno.',HER.btn('Ir al plan',()=>R5.ir('plan')))];
+    if(i==null){i=c0?A.findIndex(o=>o.x.c===c0&&o.x.j===j0):-1;if(i<0)i=Math.max(0,A.findIndex(o=>o.pe))}i=Math.min(i,A.length-1);
+    const o=A[i],x=o.x,d=P.q.D[x.c],mx=Math.max(o.lim*1.25,...A.map(z=>z.m)),B=[],ra=RIT.racha(A),ok=!!V.ok[o.key];pon(x.c,x.f);
+    const col=h('div',{class:'r7col',role:'group','aria-label':'Carga de cada día'},...A.map((z,n)=>{const b=h('i',{style:`height:${Math.max(3,z.m/mx*100)}%`});B.push(b);
+      return h('button',{type:'button',class:z.pe?'pe':z.su?'su':null,'aria-pressed':n===i,'aria-label':R7.fecha(z.x)+' · '+R5.du(z.m),'data-nt':true,on:{click:()=>{i=n;pin()}}},h('span',null,b,h('em',{style:`bottom:${z.lim/mx*100}%`})),document.createTextNode(z.x.f?String(+z.x.f.slice(8)):String(z.x.j+1)))}));
+    if(ACM6.nuevo('r',A.map(z=>z.m).join()+o.lim))ACM6.sube(B);
+    requestAnimationFrame(()=>{const b=col.children[i];if(b)col.scrollLeft=b.offsetLeft-col.offsetLeft-col.clientWidth/2});
+    return[FZ.campo('Un día es pesado sobre',R5.sel(R7.num(RIT.T,R5.du),o.lim,v=>R7.aj(RIT.k,'t',v,pin))),
+      h('div',{class:'r6cif'},R7.cif('Días pesados',A.filter(z=>z.pe).length),R7.cif('Días livianos',A.filter(z=>z.su).length),R7.cif('Promedio por día',R5.du(Math.round(A.reduce((a,z)=>a+z.m,0)/A.length/5)*5))),col,
+      ra>=3?h('div',{class:'r6avi'},h('p',null,h('span',null,'Días intensos seguidos:'),HER.nt('b',' '+ra+'. '),h('span',null,'Conviene dejar uno más tranquilo entre medio.'))):null,
+      R5.cab(x),h('div',{class:'r5c'},h('div',{class:'r5h'},h('strong',{class:'r5t','data-nt':true},R5.du(o.m)),o.pe?R5.et('Día pesado','ojo'):o.su?R5.et('Día liviano','bien'):R5.et('Día equilibrado')),
+        R5.lin('Visitas:',R5.du(o.v)),R5.lin('Traslados:',R5.du(o.t)),
+        ...o.L.map(y=>{const w=y.p&&o.pe?RIT.destino(o,y,A):null;return h('div',{class:'fzi'},h('div',null,R5.nom(y),h('small',null,HER.nt('span',(y.h?y.h+' · ':'')+R5.du(y.p?HRR.dura(x.c,y.p):60))),y.p?R6.mapa(y.p.q||y.p.n,'Abrir en Google Maps'):null),
+          w?h('div',{class:'links'},HER.btn('Pasar a otro día',()=>QPD.mueve(P.q,{x,y},w.z.x.j,pin),'ghost sm'),HER.nt('small','→ '+R7.fecha(w.z.x))):null)}),
+        h('div',{class:'links'},HER.btn('Abrir este día',()=>R5.dia(P.Q,x),'ghost sm'),A.filter(z=>z.x.c===x.c).length>1?HER.btn('Intercambiar dos días',()=>ICD.abre(x.c,x.j),'ghost sm'):null,o.pe&&x.f?R7.calla(RIT.k,o.key,ok,pin):null))]},
+    {n:[R6.fuente('duraciones aproximadas por tipo de lugar y distancias entre fichas del Atlas, revisadas el 29 de diciembre de 2026.'),FZ.nota('Cada actividad propia cuenta una hora. Se sugiere pasar un lugar a un día del mismo país, a dos días o menos, donde quede a 60 km o menos de lo demás. Al moverlo se borra su hora. Avisa desde las 17:00 del día anterior.')]})}
+};
+
+/* 5. Próximo traslado */
+const PTR={
+  k:'r7-traslado',T:null,s:'',
+  firma:q=>JSON.stringify([PLAN.ini,PLAN.it,PLAN.days,PLAN.pers,q.C,q.C.map(favsOf),LUG.n]),
+  async carga(q){const s=PTR.firma(q);if(PTR.T&&PTR.s===s)return PTR.T;await Promise.all([TRS.lee(),MNO.lee().catch(()=>{})]);const T=(await TRS.tramos(q)).filter(t=>!t.a.casa&&!t.b.casa);T.forEach(t=>t.R=TRS.op(t.a,t.b));PTR.T=T;PTR.s=s;return T},
+  de(t){const x=HER.lee('traslados').k[t.k]||{},o=t.R.O.find(y=>y.k===x.m)||t.R.O.find(y=>y.k===t.R.de)||null,R=t.f?HER.lee('reservas').L:[],
+      r=R.find(r=>/^(vuelo|tren)$/.test(r.k)&&r.f===t.f)||R.find(r=>r.k==='auto'&&r.f<=t.f&&t.f<=(r.f2||r.f))||(o&&o.k==='avion'?R.find(r=>r.k==='vuelo'&&Math.abs(FZ.entre(r.f,t.f))===1):null)||null;
+    return{...t,o,u:x.u,r,key:(t.k+'|'+t.f).slice(-190)}},
+  pide:(t,V)=>!t.r&&!V.ok[t.key]&&(t.R.d>=80||t.a.c!==t.b.c),
+  ruta:t=>IDM.t(t.a.n)+' → '+IDM.t(t.b.n),
+  aviso(X){if(!X.Q||!X.q||!PTR.T||PTR.s!==PTR.firma(X.q))return[];const hoy=FZ.hoy(),V=R5.lee(PTR.k);if(V.ok[hoy])return[];const t=PTR.T.filter(t=>t.f===hoy&&R5.ahora()<18*60||t.f===mas1(hoy,1)).map(PTR.de).find(t=>PTR.pide(t,V));if(!t)return[];
+    return R7.av('t','🧳',t.f===hoy?'Hoy cambias de ciudad y no hay traslado anotado:':'Mañana cambias de ciudad y no hay traslado anotado:',PTR.ruta(t),()=>PTR.abre(),{b:['Hoy no avisar',()=>R7.marca(PTR.k,hoy,1,null,'Aviso silenciado')]})},
+  precio(t){if(t.u)return R7.$(t.u.k);const r=u=>R6.clp(Math.max(1000,R6.mil(u)));return r(t.o.u[0])+' – '+r(t.o.u[1])},
+  abre(){let T=[];return R7.abre('Próximo traslado','El siguiente cambio de ciudad de tu viaje, cómo hacerlo y si ya lo tienes reservado.',PTR.k,(P,pin,pon)=>{
+    const V=R5.lee(PTR.k),hoy=FZ.hoy(),L=T.filter(t=>!t.f||t.f>=hoy).map(PTR.de),ir=HER.btn('Abrir traslados',()=>R5.ir('traslados'),'ghost sm');
+    if(!L.length)return[R5.vacio('🧳',T.length?'No quedan traslados':'Tu plan tiene una sola parada',T.length?'Ya pasaron todos los cambios de ciudad de este viaje.':'Pon lugares de otra ciudad en tus días y aparecerá el traslado.',ir)];
+    pon(L[0].b.c,L[0].f);
+    const t=L[0],o=t.o,ok=!!V.ok[t.key],K=o?TRS.K[o.k]:['','🧭'],v=h('span',null,HER.nt('i',K[1]));if(ACM6.nuevo('t',t.key))ACM6.viaja(v);
+    const es=p=>encodeURIComponent((p.n.replace(/\s*\(.*?\)|\s*\/.*$/g,'')+(IDM.es[p.c]&&p.c!=='XI'?' '+IDM.es[p.c]:'')).replace(/[\s,]+/g,'-'));
+    return[t.f?R5.cab({c:t.b.c,f:t.f}):null,h('div',{class:'r5c'},h('div',{class:'r7tra'},h('b',null,t.a.n),h('div',{class:'r7via','aria-hidden':'true'},v),h('b',null,t.b.n)),
+        h('div',{class:'r7tag'},t.r?R5.et('Con reserva','bien'):ok?R5.et('Resuelto','bien'):R5.et('Sin reserva anotada','ojo')),
+        t.r?R5.lin('Reserva:',t.r.t+(t.r.h?' · '+t.r.h:'')):null,R5.lin('Distancia en línea recta:',RUD.fkm(t.R.d)),
+        o?h('div',{class:'r5l'},h('span',null,'Cómo ir:'),h('b',null,o.si?o.k==='tren'?'Tren, si hay línea':'Barco, si hay servicio':K[0])):h('p',{class:'m'},'No encontramos una forma directa. Revisa las opciones en Rome2Rio.'),
+        o?R5.lin('Tiempo estimado:',TRS.horas(o.h)):null,o?R5.lin(t.u?'Precio anotado por persona:':o.v?'Costo estimado por auto, sin arriendo:':'Costo estimado por persona:',PTR.precio(t)):null,
+        h('div',{class:'links'},t.r?HER.btn('Abrir reservas',()=>R5.ir('reservas'),'sm'):HER.btn('Anotar reserva',()=>R7.anota({k:o?{avion:'vuelo',tren:'tren',bus:'tren',auto:'auto'}[o.k]||'otro':'tren',t:PTR.ruta(t).slice(0,80),f:t.f||hoy,c:t.b.c}),'sm'),
+          o&&/^(avion|barco)$/.test(o.k)?R4.mapa(BUS.lug(t.b)):BUS.ir('Abrir ruta en Google Maps',RUD.url([t.a,t.b],o&&o.k==='auto'?'driving':'transit'),' ghost'),
+          o&&o.k==='avion'?HER.btn('Skyscanner y LATAM',()=>BVU.abre({a:t.a,b:t.b,f:t.f}),'ghost sm'):BUS.ir('Rome2Rio','https://www.rome2rio.com/map/'+es(t.a)+'/'+es(t.b),' ghost'),
+          t.r?null:R7.calla(PTR.k,t.key,ok,pin,'Ya lo tengo resuelto'))),
+      L.length>1?R7.tit('Después'):null,
+      L.length>1?h('div',{class:'fzl'},...L.slice(1,8).map(z=>h('div',{class:'fzi'},HER.nt('i',z.o?TRS.K[z.o.k][1]:'🧭'),h('div',null,HER.nt('b',PTR.ruta(z)),h('small',null,HER.nt('span',(z.f?FZ.corta(z.f)+' · ':'')+(z.o?TRS.horas(z.o.h)+' · ':'')),h('span',null,z.r||V.ok[z.key]?'Resuelto':'Sin reserva anotada')),h('a',{class:'lnk',href:z.o&&/^(avion|barco)$/.test(z.o.k)?maps(BUS.lug(z.b)):RUD.url([z.a,z.b],z.o&&z.o.k==='auto'?'driving':'transit'),target:'_blank',rel:'noopener'},'Abrir en Google Maps'))))):null,
+      h('div',{class:'links'},ir)]},
+    {pre:async P=>{T=await PTR.carga(P.q)},n:[R6.fuente('estimaciones por distancia de la sección Traslados del Atlas, revisadas el 29 de diciembre de 2026. No son precios en venta.'),R7.cambio(),FZ.nota('Cuenta como resuelto un vuelo, tren o bus reservado ese día, o un auto arrendado en esas fechas. Avisa el día anterior y el mismo día hasta las 18:00 por tramos de 80 km o más, o entre países.')]})}
+};
+
+/* 6. Noches por resolver */
+const NOC={
+  k:'r7-noches',
+  faltan:(q,V=R5.lee(NOC.k))=>(RSV.noches(HER.lee('reservas'),q)||[]).filter(x=>x.f>=FZ.hoy()&&!V.ok[x.f]),
+  aviso(X){if(!X.Q||!X.q||!X.fin)return[];const hoy=FZ.hoy(),V=R5.lee(NOC.k);if(V.ok['dia'+hoy])return[];const L=NOC.faltan(X.q,V);if(!L.length||FZ.entre(hoy,L[0].f)>2)return[];const x=L[0],n=FZ.entre(hoy,x.f),g=R7.donde(x,X.q);
+    return R7.av('n','🛏️',n===0?'Esta noche no tienes alojamiento anotado':n===1?'Mañana en la noche no tienes alojamiento anotado':'En dos días no tienes alojamiento anotado',g&&g.n?R6.ciu(g.n,g.mio,g.c):IDM.nom(x.c),()=>NOC.abre(),{u:n===0,b:['Hoy no avisar',()=>R7.marca(NOC.k,'dia'+hoy,1,null,'Aviso silenciado')]})},
+  /* solo alojamientos con fuente y fecha de consulta de 2026 en adelante */
+  vale:a=>{const m=/consultad[oa]s? (?:el )?\d{1,2}[-/]\d{1,2}[-/](\d{4})/.exec(a.s||'');return!!m&&+m[1]>=2026&&/^https:\/\//.test(a.u||'')&&a.p>0},
+  hoteles(g,d,lv){const N=NEAR&&NEAR[g.c]||{},L=(d.aloj||[]).filter(a=>a.lv===lv&&NOC.vale(a)&&N[a.z]).map(a=>({a,k:kmd([g.lat,g.lng],[N[a.z][1],N[a.z][2]])})).filter(o=>o.k<=30).sort((a,b)=>a.k-b.k||a.a.p-b.a.p);return L.filter(o=>o.k<=L[0].k+10).slice(0,3)},
+  url(u,a,z){try{const U=new URL(u);if(U.searchParams.has('checkin')){U.searchParams.set('checkin',a);U.searchParams.set('checkout',z)}return U.href}catch(e){return u}},
+  abre(){let G=[];return R7.abre('Noches por resolver','Las noches que te quedan sin alojamiento anotado, agrupadas por ciudad.',NOC.k,(P,pin,pon)=>{
+    const V=R5.lee(NOC.k),hoy=FZ.hoy(),N=P.Q.slice(0,-1).filter(x=>x.f>=hoy),lv=R6.nv(V.op.lv),sin=new Set((RSV.noches(HER.lee('reservas'),P.q)||[]).map(x=>x.f));
+    if(!N.length)return[R5.vacio('🛏️','No quedan noches por delante','La última fecha del viaje se toma como día de regreso.')];
+    const B=[],tira=h('div',{class:'r7noc','aria-hidden':'true'},...N.map(x=>{const no=sin.has(x.f),e=h('i',{class:no?V.ok[x.f]?'ok':'no':null});if(no&&!V.ok[x.f])B.push(e);return e}));
+    if(ACM6.nuevo('n',1))ACM6.asienta(B);
+    const L=[];N.filter(x=>sin.has(x.f)&&!V.ok[x.f]).forEach(x=>{const g=R7.grupo(G,x)||{c:x.c,n:'',lat:null,lng:null},u=L[L.length-1];if(u&&u.g===g&&mas1(u.z,1)===x.f){u.z=x.f;u.F.push(x.f)}else L.push({g,a:x.f,z:x.f,F:[x.f]})});
+    const cab=[h('div',{class:'r6cif'},R7.cif('Noches con alojamiento',N.filter(x=>!sin.has(x.f)).length,'bien'),R7.cif('Noches por resolver',B.length)),tira];
+    if(!L.length)return[...cab,R5.vacio('✅','Todas tus noches están resueltas','Cada noche que queda tiene alojamiento o está marcada como resuelta.')];
+    pon(L[0].g.c,L[0].a);
+    return[...cab,FZ.campo('Nivel de alojamiento',R6.niveles(lv,v=>R7.aj(NOC.k,'lv',v,pin))),...L.map(({g,a,z,F})=>{const s=mas1(z,1),d=P.q.D[g.c],H=g.lat!=null?NOC.hoteles(g,d,lv):[],ce=g.lat!=null?BUS.cerca(g,P.q):null,an=t=>R7.anota({k:'hotel',t:(t||'').slice(0,80),f:a,f2:s,c:g.c}),fuera=/^(RU|CU)$/.test(g.c);
+      return h('div',{class:'r5c'},h('div',{class:'r5h'},g.n?h('b',null,g.n):HER.nt('b',IDM.nom(g.c)),R5.et(F.length===1?'1 noche':F.length+' noches','ojo')),
+        R5.lin('Entrada:',FZ.corta(a)),R5.lin('Salida:',FZ.corta(s)),
+        ...H.map(({a:o,k})=>h('div',{class:'fzi'},h('div',null,h('a',{class:'lnk',href:NOC.url(o.u,a,s),target:'_blank',rel:'noopener'},h('b',null,o.n)),h('small',null,HER.nt('span',R6.clp(R6.mil(o.p))+' '),h('span',null,'por noche, 2 adultos'),HER.nt('span',' · '+RUD.fkm(k))),h('small',null,o.s),R6.mapa(o.n+' '+o.z,'Abrir en Google Maps')),HER.btn('Anotar este',()=>an(IDM.t(o.n)),'ghost sm'))),
+        H.length?null:h('p',{class:'m'},'El Atlas no tiene alojamientos cercanos con fuente reciente en este nivel.'),
+        h('div',{class:'links'},HER.btn('Anotar reserva',()=>an(''),'sm'),fuera?null:BUS.ir('Booking.com',BUS.hotel({...g,n:g.n||IDM.nom(g.c),...(ce||{})},a,s),' ghost'),R4.mapa(g.n?BUS.lug(g):IDM.nom(g.c)),HER.btn('Ya lo tengo resuelto',()=>R7.marca(NOC.k,F,1,pin),'ghost sm')))})]},
+    {f:1,pre:async P=>{G=await BUS.paradas(P.q)},n:[R6.fuente('alojamientos de las fichas del Atlas. Cada precio trae su fuente y la fecha en que se consultó; puede cambiar para tus fechas.'),R7.cambio(),FZ.nota('La distancia es en línea recta hasta la zona del alojamiento. Avisa desde dos días antes de una noche sin alojamiento.')]})}
+};
+
+/* 7. Antes de cada parada: consejos prácticos y época */
+const CNS={
+  k:'r7-consejos',F:/^(Reserva|Cómo llegar|Entrada|Reglas|Horarios|Horarios y precios|Horario|Cierre|Tiempo|Equipo|Consejo|Permisos)$/,
+  RE:/reserv|anticip|antelaci|temprano|madrug|amanecer|atardecer|evita|lleva|efectivo|cierr|cerrad|entrada|permiso|cubr|hombro|rodilla|zapat|calzado|fila|multitud|cuidado|ojo con|conviene|solo se|únicamente|unicamente|no se permite|prohib/i,
+  de(x,q){const d=q.D[x.c],H=HER.lee('hechos'),m=x.f?+x.f.slice(5,7)-1:-1,e=m<0?null:(d.est||[]).find(e=>mesesDe(e.m).includes(m));
+    return{e,L:R7.lugares(x,q).filter(p=>!p.mio&&!H[x.c+'|'+p.id]).map(p=>{const F=(p.facts||[]).filter(f=>CNS.F.test(f[0])),tip=!!p.note&&CNS.RE.test(p.note),E=Object.values(p.est||{}),fuera=!!e&&!!p.est&&p.est[e.k]<=1&&Math.max(...E)>=2;
+      return{p,F,tip,fuera,u:p.unc||[],pr:tip||F.some(f=>/^(Reserva|Reglas|Cierre|Equipo|Consejo|Permisos)$/.test(f[0])&&!/^no hace falta/i.test(f[1])),key:x.c+'|'+p.id+'|'+(x.f||x.j)}}).filter(o=>o.pr||o.fuera||o.u.length||o.p.note)}},
+  pend(x,q,V){return CNS.de(x,q).L.filter(o=>{if(!o.pr||V.ok[o.key])return false;const t=x.f===FZ.hoy()&&AGE.hora(x.c,o.p.id);return!t||HRR.min(t)>R5.ahora()})},
+  aviso(X){if(!X.Q||!X.q)return[];const n=R5.ahora(),hoy=FZ.hoy(),V=R5.lee(CNS.k);if(n<7*60)return[];
+    for(const f of n<12*60?[hoy]:n>=17*60?[mas1(hoy,1)]:[]){const x=X.Q.find(y=>y.f===f),L=x?CNS.pend(x,X.q,V):[];if(L.length)return R7.av('k','💡',f===hoy?'Antes de salir hoy, revisa:':'Para mañana, revisa:',R7.mas(L,o=>IDM.t(o.p.n)),()=>CNS.abre(x.c,x.j),{b:['Ya lo leí',()=>R7.marca(CNS.k,L.map(o=>o.key),1,null,'Aviso silenciado')]})}
+    return[]},
+  abre(c0,j0){let i=null;return R7.abre('Antes de cada parada','Los consejos, horarios y la época que traen las fichas de los lugares de tu día.',CNS.k,(P,pin,pon)=>{
+    if(i==null){i=c0?P.Q.findIndex(x=>x.c===c0&&x.j===j0):-1;if(i<0){i=R7.ini(P);if(!CNS.de(P.Q[i],P.q).L.length){const j=P.Q.findIndex((x,n)=>n>i&&CNS.de(x,P.q).L.length);if(j>=0)i=j}}}
+    const x=P.Q[i],V=R5.lee(CNS.k),{e,L}=CNS.de(x,P.q),T=[];pon(x.c,x.f);L.sort((a,b)=>(!!V.ok[a.key])-(!!V.ok[b.key])||b.pr-a.pr||b.fuera-a.fuera);
+    const C=L.map(o=>{const p=o.p,ok=!!V.ok[o.key],G=[o.pr?R5.et('Consejo práctico'):null,o.fuera?R5.et('Fuera de su mejor época','ojo'):null,o.u.length?R5.et('Sin confirmar','ojo'):null].filter(Boolean);T.push(...G);
+      return h('div',{class:'r5c'+(ok?' apagada':'')},h('div',{class:'r5h'},h('b',null,p.n),ok?R5.et('Leído','bien'):null),G.length?h('div',{class:'r7tag'},...G):null,p.note?h('p',null,p.note):null,
+        ...o.F.map(([a,b])=>h('p',{class:'m'},h('b',null,a),HER.nt('span',': '),h('span',null,b))),...o.u.map(u=>h('p',{class:'m'},u)),
+        o.fuera&&p.mejor?h('p',{class:'m'},'Mejor época: '+p.mejor):null,
+        p.src&&/^https:\/\//.test(p.src[1])?h('p',{class:'nota2'},h('span',null,'Fuente:'),HER.nt('span',' '),h('a',{class:'lnk r7src',href:p.src[1],target:'_blank',rel:'noopener'},p.src[0])):null,
+        h('div',{class:'links'},HER.btn(ok?'Quitar marca':'Ya lo leí',()=>R7.marca(CNS.k,o.key,!ok,pin),ok?'ghost sm':'sm'),HER.btn('Abrir ficha',()=>R7.ficha(x.c,p.id),'ghost sm'),R7.mapa(p)))});
+    if(ACM6.nuevo('k',i))ACM6.gira(T);
+    return[R5.dias(P.Q,i,v=>{i=v;pin()}),e&&e.j&&e.j[1]?h('div',{class:'r6avi'},h('p',null,h('b',null,e.n),HER.nt('span',' · '),h('span',null,e.j[1]))):null,
+      ...(C.length?C:[R5.vacio('💡','No hay consejos para este día','Aquí aparecen los lugares del Atlas que pusiste en el día y aún no marcas como hechos.')])]},
+    {n:[R7.fuente(),FZ.nota('Los horarios y las condiciones pueden cambiar: confírmalos antes de ir. Avisa en la mañana por lo de hoy y desde las 17:00 por lo de mañana, solo si hay un consejo práctico.')]})}
+};
+
+/* 8. Guardados que te faltan */
+const GCH={
+  k:'r7-guardados',D:[10,25,50,100],
+  sueltos(c,q){const d=q.D[c],H=HER.lee('hechos');return IT.sueltos(c,d).map(id=>d.places.find(p=>p.id===id)).filter(p=>p&&!H[c+'|'+p.id])},
+  cerca(x,q,r){const g=R7.donde(x,q);return g?GCH.sueltos(x.c,q).map(p=>({p,k:RUD.km(g,p)})).filter(o=>o.k!=null&&o.k<=r).sort((a,b)=>a.k-b.k):[]},
+  /* lugares que hoy quedan cerca y ningún día posterior vuelve a tener cerca */
+  ultimos(X,V){const x=X.x,r=R5.num(V.op.r,GCH.D,25),D=X.Q.filter(y=>y.c===x.c&&y.j>x.j).map(y=>R7.donde(y,X.q));return GCH.cerca(x,X.q,r).filter(o=>!V.ok[x.c+'|'+o.p.id]&&!D.some(g=>{const k=RUD.km(g,o.p);return k!=null&&k<=r}))},
+  aviso(X){if(!X.x||!X.q)return[];const n=R5.ahora();if(n<8*60||n>=13*60)return[];const L=GCH.ultimos(X,R5.lee(GCH.k));if(!L.length)return[];
+    return R7.av('s','⭐','Último día cerca de un lugar guardado:',R7.mas(L,o=>R7.nom(o.p)),()=>GCH.abre(),L.length>1?{}:{b:['Dejarlo ir',()=>R7.marca(GCH.k,X.x.c+'|'+L[0].p.id,1,null,'Aviso silenciado')]})},
+  abre(){let i=null;return R7.abre('Guardados que te faltan','Lugares que guardaste y todavía no tienen día, ordenados por cercanía a donde estarás.',GCH.k,(P,pin,pon)=>{
+    if(i==null)i=R7.ini(P);const x=P.Q[i],d=P.q.D[x.c],V=R5.lee(GCH.k),r=R5.num(V.op.r,GCH.D,25),g=R7.donde(x,P.q),pas=x.f&&x.f<FZ.hoy(),H=[];pon(x.c,x.f);
+    const L=GCH.sueltos(x.c,P.q).filter(p=>!V.ok[x.c+'|'+p.id]).map(p=>({p,k:g?RUD.km(g,p):null})).sort((a,b)=>(a.k==null?1e9:a.k)-(b.k==null?1e9:b.k)),A=L.filter(o=>o.k!=null&&o.k<=r),B=L.filter(o=>!A.includes(o));
+    const fila=o=>{const a=h('i');if(o.k!=null&&o.k<=r)H.push(a);return h('div',{class:'fzi'},h('span',{class:'r7pt'+(o.k!=null&&o.k<=r?'':' le'),'aria-hidden':'true'},a),h('div',null,R5.lug(o.p),h('small',null,R5.ciu(o.p),o.k!=null?HER.nt('span',(o.p.city?' · ':'')+RUD.fkm(o.k)):null),R6.mapa(o.p.q||o.p.n,'Abrir en Google Maps')),
+      h('div',{class:'links'},pas?null:HER.btn('Sumar a este día',()=>R5.cambia(x.c,d,(W,I)=>{I[x.j].push(o.p.id)},'Agregado a este día',pin),'sm'),HER.btn('Dejarlo ir',()=>R7.marca(GCH.k,x.c+'|'+o.p.id,1,pin),'ghost sm')))};
+    const fa=A.map(fila),fb=B.slice(0,20).map(fila);if(ACM6.nuevo('s',i+'|'+r))ACM6.halo(H);
+    return[h('div',{class:'form'},R5.dias(P.Q,i,v=>{i=v;pin()}),FZ.campo('Distancia máxima',R5.sel(R7.num(GCH.D,n=>n+' km'),r,v=>R7.aj(GCH.k,'r',v,pin)))),
+      g?h('div',{class:'r5l'},h('span',null,'Ese día estás en:'),R7.ciu(g,'b'),R6.mapa(BUS.lug(g))):h('p',{class:'m'},'Pon al menos un lugar en los días de este país para medir distancias.'),
+      !L.length?R5.vacio('⭐','No te faltan lugares guardados','Todos los lugares que guardaste en este país ya tienen día.'):null,
+      A.length?h('div',{class:'fzl'},...fa):L.length&&g?h('p',{class:'m'},'No hay lugares guardados sin día a esa distancia.'):null,
+      B.length?R7.tit(g?'Más lejos o sin ubicación':'Sin día asignado'):null,B.length?h('div',{class:'fzl'},...fb):null]},
+    {n:[R6.fuente('ubicaciones de las fichas del Atlas, revisadas el 29 de diciembre de 2026, y los lugares que agregaste tú.'),FZ.nota('Distancias en línea recta. «Dejarlo ir» solo lo oculta aquí: sigue guardado. Avisa entre las 8:00 y las 13:00 cuando es el último día de tu viaje cerca de ese lugar.')]})}
+};
+
+/* 9. Intercambiar dos días */
+const ICD={
+  k:'r7-intercambio',
+  clima(G,x){const g=R7.grupo(G,x),V=CLI.mem||store.get('pronostico',null),y=g&&x.f&&V&&V.P&&V.P[CLI.k(g)];return y&&y.D&&y.D[x.f]?{v:y.D[x.f],t:y.t}:null},
+  abre(c0,j0){let a=null,b=null,G=[],mov=0;return R7.abre('Intercambiar dos días','Cambia los lugares y actividades de un día por los de otro del mismo país.',ICD.k,(P,pin,pon)=>{
+    const Q=R5.prox(P.Q),C=[...new Set(Q.map(x=>x.c))].filter(c=>Q.filter(x=>x.c===c).length>1),A=Q.filter(x=>C.includes(x.c));
+    if(!A.length)return[R5.vacio('🔀','No hay dos días para intercambiar','Necesitas al menos dos días por delante en un mismo país.',HER.btn('Ir al plan',()=>R5.ir('plan')))];
+    const V=R5.lee(ICD.k),bu=(c,j)=>A.findIndex(x=>x.c===c&&x.j===j);
+    if(a==null){a=c0?bu(c0,j0):bu(V.op.c,V.op.a);if(a<0)a=0;b=c0?-1:bu(V.op.c,V.op.b)}
+    const x=A[a],d=P.q.D[x.c],O=A.map((y,n)=>[y,n]).filter(([y,n])=>y.c===x.c&&n!==a);if(!O.some(([,n])=>n===b))b=O[0][1];const y=A[b];pon(x.c,x.f);
+    const rec=()=>{const W=R5.lee(ICD.k);W.op={c:A[a].c,a:A[a].j,b:A[b]?A[b].j:-1};R5.gr(ICD.k,W);pin()},op=([z,n])=>[n,R7.fecha(z)+(z.f?' · '+IDM.nom(z.c):'')];
+    const Lx=AGE.lista(x.c,d,x.j),Ly=AGE.lista(x.c,d,y.j),R=[x,y].flatMap(z=>z.f?RSV.dia(z.f).filter(r=>r.k!=='hotel'&&r.f===z.f):[]),W=[ICD.clima(G,x),ICD.clima(G,y)];
+    const col=(z,L,w)=>h('div',{class:'r5c'},h('div',{class:'r5h'},HER.nt('b',R7.fecha(z)),HER.nt('span',R5.du(RIT.carga(L,z.c).m))),w?h('div',{class:'r5l'},HER.nt('span',CLI.cod(w.v[0])[1]),h('span',null,CLI.cod(w.v[0])[2]),w.v[3]!=null?HER.nt('span','· 💧'+w.v[3]+' %'):null):null,
+      L.length?h('ul',null,...L.map(e=>h('li',null,e.h?HER.nt('small',e.h):null,R5.nom(e,'span'),e.p?R6.mapa(e.p.q||e.p.n):null))):h('p',{class:'m'},'Día libre'));
+    const K=[col(x,Lx,W[0]),col(y,Ly,W[1])];if(mov){mov=0;ACM6.cruza(K)}
+    const gx=R7.donde(x,P.q),gy=R7.donde(y,P.q),lejos=Lx.length&&Ly.length&&RUD.km(gx,gy)>60,w=W.find(Boolean);
+    return[h('div',{class:'form'},FZ.campo('Este día',R5.sel(A.map((z,n)=>op([z,n])),a,v=>{a=v;rec()})),FZ.campo('Se cambia por',R5.sel(O.map(op),b,v=>{b=v;rec()}))),
+      h('div',{class:'r7dos'},...K),
+      R.length?h('div',{class:'r6avi'},h('p',null,'Tus reservas con fecha no se mueven: revísalas antes.'),...R.map(r=>h('p',null,HER.nt('b',FZ.corta(r.f)+(r.h?' '+r.h:'')+' · '+r.t)))):null,
+      lejos?h('div',{class:'r6avi'},h('p',null,'Estos días están en zonas lejanas entre sí. Revisa que calcen con tu alojamiento y tus traslados.')):null,
+      h('div',{class:'links'},Lx.length||Ly.length?HER.btn('Intercambiar estos días',()=>{mov=1;R5.cambia(x.c,d,(Z,I)=>{const n=I.length;[I[x.j],I[y.j]]=[I[y.j],I[x.j]];Z.act.forEach(t=>{if(t.c!==x.c)return;const j=Math.min(t.j,n-1);if(j===x.j)t.j=y.j;else if(j===y.j)t.j=x.j})},'Días cambiados',pin)}):h('p',{class:'m'},'Los dos días están vacíos.')),
+      w?h('p',{class:'nota2'},h('span',null,'Pronóstico:'),HER.nt('span',' '),h('a',{class:'lnk',href:'https://open-meteo.com/',target:'_blank',rel:'noopener','data-nt':true},'Open-Meteo'),HER.nt('span',' (CC BY 4.0)'+(w.t?' · '+FZ.corta(HER.iso(new Date(w.t))):''))):null]},
+    {pre:async P=>{G=await CLI.grupos(P.q)},n:[FZ.nota('Cada lugar y actividad conserva su hora. El pronóstico aparece solo si ya lo cargaste en Clima.')]})}
+};
+
+/* 10. Cuentas al volver */
+const CVU={
+  k:'r7-volver',
+  de(q,Q){const ini=Q[0].f,fin=Q[Q.length-1].f,G=HER.lee('gastos'),A=PRE.arma(q,G),T=[],id=s=>(fin+'|'+s).slice(0,190),
+      en=f=>f>=mas1(ini,-30)&&f<=mas1(fin,60);
+    PAG.lee().L.filter(p=>p.k==='pago'&&!p.ok&&en(p.f)).sort(PAG.ord).forEach(p=>T.push({id:id('p'+p.id),i:'💳',t:'Pago pendiente',d:p.t+(p.p?' · '+R7.$(p.p.k):''),go:()=>R5.ir('pagos')}));
+    RCP.lee().filter(r=>!r.ya).forEach(r=>{const g=GAS.arma(r.m,r.cur);T.push({id:id('r'+r.id),i:'💰',t:'Plata por recuperar',d:r.t+' · '+(g?R7.$(g.k):GAS.plata(r.m,r.cur)),go:()=>RCP.abre()})});
+    if((G.gente||[]).length>1)DIV.cuentas(DIV.saldos(G).P).forEach(([a,b,v])=>T.push({id:id('d'+a+'>'+b+'|'+Math.round(R7.clp(v)/1000)),i:'🤝',t:'Cuenta del grupo',d:DIV.nom(G,a)+' → '+DIV.nom(G,b)+' · '+R7.$(R7.clp(v)),go:()=>R5.ir('gastos',()=>{DIV.ab=true})}));
+    EFE.saldos(EFE.lee(),G.L).filter(s=>s.q>0&&s.c!=='CLP').forEach(s=>{const g=GAS.arma(s.q,s.c);T.push({id:id('e'+s.c+'|'+Math.round(s.q)),i:'💵',t:'Efectivo que sobró',d:GAS.plata(s.q,s.c)+(g?' ≈ '+R7.$(g.k):''),go:()=>R5.ir('efectivo')})});
+    const RG=GRP.lista().filter(g=>!R5.lee(GRP.k).ok[g.key]),rep=RG.length;if(rep)T.push({id:id('g'+RG.map(g=>g.key).sort().join('·')),i:'👯',t:'Gastos repetidos por revisar',d:String(rep),go:()=>GRP.abre()});
+    if(G.L.length)T.push({id:id('banco'),i:'🏦',t:'Comparar tus gastos con la cartola del banco',d:'',go:()=>BNK.abre()});
+    const C=GAS.C.map(c=>[c,G.L.filter(e=>e.cat===c).reduce((a,e)=>a+e.k,0)]).filter(c=>c[1]>0).sort((a,b)=>b[1]-a[1]);
+    return{T,C,fin,g:G.L.reduce((a,e)=>a+e.k,0),b:R7.clp(A.b),dia:G.L.filter(GDI.F).reduce((a,e)=>a+e.k,0)/Q.length}},
+  aviso(X){if(!X.Q||!X.q||!X.fin)return[];const n=FZ.entre(X.fin,FZ.hoy());if(n<1||n>7)return[];const V=R5.lee(CVU.k),id=X.fin+'|calla';if(V.ok[id])return[];const L=CVU.de(X.q,X.Q).T.filter(t=>!V.ok[t.id]);if(!L.length)return[];
+    return R7.av('v','🧮','Cuentas por cerrar del viaje:',String(L.length),()=>CVU.abre(),{b:['No avisar más',()=>R7.marca(CVU.k,id,1,null,'Aviso silenciado')]})},
+  abre(){let ult='';return R7.abre('Cuentas al volver','Cuánto costó el viaje y lo que queda por cerrar al volver a casa.',CVU.k,(P,pin)=>{
+    const o=CVU.de(P.q,P.Q),V=R5.lee(CVU.k),antes=FZ.hoy()<=o.fin,id=o.fin+'|calla',n=o.T.filter(t=>!V.ok[t.id]).length;
+    const F=o.T.map(t=>{const ok=!!V.ok[t.id],c=h('input',{type:'checkbox',checked:ok?'':null,'aria-label':t.t,on:{change:()=>{ult=ok?'':t.id;R7.marca(CVU.k,t.id,!ok,pin)}}}),e=h('div',{class:'fzi'+(ok?' he':'')},c,h('div',{on:{click:()=>c.click()}},h('b',null,HER.nt('span',t.i+' '),h('span',null,t.t)),t.d?HER.nt('small',t.d):null),HER.btn('Abrir',t.go,'ghost sm'));if(ult===t.id)ACM6.pliega(e);return e});ult='';
+    return[antes?h('div',{class:'r6avi'},h('p',null,'Tu viaje aún no termina. Estas cifras son parciales.')):null,
+      o.g?h('div',{class:'fzt'},h('small',null,'Total gastado'),HER.nt('strong',R7.$(o.g)),o.b?h('span',null,h('span',null,o.g>o.b?'Sobre el presupuesto:':'Bajo el presupuesto:'),HER.nt('b',' '+R7.$m(Math.abs(o.g-o.b)))):null):R5.vacio('🧮','No anotaste gastos','Si anotas tus gastos, aquí verás el balance del viaje.',HER.btn('Abrir gastos',()=>R5.ir('gastos'),'ghost sm')),
+      o.g?h('div',{class:'r6cif'},R7.cif('Presupuesto total',R7.$m(o.b)),R7.cif('Gasto diario promedio',R7.$m(o.dia))):null,
+      R7.tit('Por cerrar'),o.T.length?n?R5.lin('Pendientes:',n+' / '+o.T.length):h('p',null,'Todo cerrado. Buen viaje.'):h('p',{class:'m'},'No hay pagos, devoluciones ni cuentas pendientes.'),
+      o.T.length?h('div',{class:'fzl'},...F):null,
+      o.C.length?R7.tit('Por categoría'):null,o.C.length?h('div',{class:'dzr'},...o.C.map(([c,v])=>DZ.fila(c,R7.$(v)))):null,
+      !antes&&(n||V.ok[id])?h('div',{class:'links'},R7.calla(CVU.k,id,!!V.ok[id],pin,'No avisar más')):null]},
+    {f:1,n:[R6.fuente('lo que anotaste en este equipo y tu presupuesto del Atlas, que parte de los costos estimados de cada país, revisados el 29 de diciembre de 2026.'),R7.cambio(),FZ.nota('Marcar una tarea solo la cierra en esta lista. El gasto diario promedio deja fuera vuelos y alojamiento. Avisa durante los siete días siguientes al viaje.')]})}
+};
+
+{
+  const F=[['hdc',HDC,'🍽️','Hora de comer'],['pry',PRY,'📈','¿En cuánto termino?'],['grp',GRP,'👯','Gastos repetidos'],['rit',RIT,'🥵','Ritmo de tus días'],['ptr',PTR,'🧳','Próximo traslado'],['noc',NOC,'🛏️','Noches por resolver'],['cns',CNS,'💡','Antes de cada parada'],['gch',GCH,'⭐','Guardados que te faltan'],['cvu',CVU,'🧮','Cuentas al volver']];
+  F.forEach(([k,o])=>{AVI.M.push(o);NTF.A[k]=()=>o.abre()});
+  VJ.propias.push(...R7.K.map(k=>'atlas-'+k));
+  /* los tramos se calculan antes, porque los avisos se arman sin esperar */
+  const vi=AVI.viaje;AVI.viaje=async()=>{const X=await vi();if(X.q&&X.fin&&FZ.hoy()<=X.fin&&FZ.hoy()>=mas1(X.Q[0].f,-8))try{await PTR.carga(X.q)}catch(e){}return X};
+  const ab=AVI.abre;AVI.abre=function(...a){const r=ab.apply(AVI,a),D_=[...document.querySelectorAll('dialog[open]')].pop(),z=D_&&D_.querySelector('.fzk');if(z&&!z.dataset.r7){z.dataset.r7=1;z.append(...F.map(([,o,i,n])=>h('button',{type:'button',on:{click:()=>o.abre()}},HER.nt('i',i),h('span',null,n))))}return r};
+  const ag=NTF.agenda;NTF.agenda=async(a,b)=>{const o=await ag(a,b),p=(g,k,t,i,n,x,f)=>{if(t>=a&&t<=b)o.push({g,k:'r7'+k+'|'+t,t,i,n,x:x||'',f,s:0})};
+    try{const X=await AVI.viaje();if(X.Q&&X.q&&X.fin){const d0=mas1(HER.iso(new Date(a)),-1),d1=mas1(HER.iso(new Date(b)),2),C=R5.lee(HDC.k),R=R5.lee(RIT.k),N=R5.lee(CNS.k),S_=R5.lee(GCH.k),T=R5.lee(PTR.k);
+      X.Q.filter(x=>x.f>=d0&&x.f<=d1).forEach(x=>{
+        HDC.de(x,X.q,C).forEach(c=>{if(!c.ya&&!c.g&&c.en.length&&!C.ok[c.key])p('via','c'+c.id,FZ.mom(x.f,MNO.hm(c.a-60)),'🍽️',c.sin,MNO.hm(c.a)+'–'+MNO.hm(c.b),'hdc')});
+        const r=RIT.de(x,X.q,R);if(r.pe&&!R.ok[r.key])p('via','r',FZ.mom(mas1(x.f,-1),'18:00'),'🥵','Mañana tienes un día pesado:',R5.du(r.m),'rit');
+        const k=CNS.pend(x,X.q,N);if(k.length)p('man','k',FZ.mom(x.f,'08:00'),'💡','Antes de salir hoy, revisa:',R7.mas(k,e=>IDM.t(e.p.n)),'cns');
+        const s=GCH.ultimos({...X,x},S_);if(s.length)p('man','s',FZ.mom(x.f,'09:00'),'⭐','Último día cerca de un lugar guardado:',R7.mas(s,e=>R7.nom(e.p)),'gch')});
+      if(PTR.T&&PTR.s===PTR.firma(X.q))PTR.T.filter(t=>t.f>=d0&&t.f<=d1).map(PTR.de).filter(t=>PTR.pide(t,T)).forEach(t=>p('via','t'+t.key,FZ.mom(mas1(t.f,-1),'12:00'),'🧳','Mañana cambias de ciudad y no hay traslado anotado:',PTR.ruta(t),'ptr'));
+      const n=NOC.faltan(X.q).find(x=>FZ.mom(mas1(x.f,-1),'12:00')>=a);if(n)p('via','n',FZ.mom(mas1(n.f,-1),'12:00'),'🛏️','Mañana en la noche no tienes alojamiento anotado',IDM.nom(n.c),'noc');
+      const W=R5.lee(CVU.k),t=FZ.mom(mas1(X.fin,1),'10:00');if(t>=a&&t<=b&&!W.ok[X.fin+'|calla']){const L=CVU.de(X.q,X.Q).T.filter(e=>!W.ok[e.id]);if(L.length)p('pla','v',t,'🧮','Cuentas por cerrar del viaje:',String(L.length),'cvu')}}}catch(e){console.error(e)}
+    return o.sort((x,y)=>x.t-y.t)};
+  /* accesos desde las vistas que esta ronda amplía */
+  const AC={presupuesto:[PRE,[['📈 ¿En cuánto termino?',PRY]]],gastos:[GAS,[['👯 Gastos repetidos',GRP]]],traslados:[TRS,[['🧳 Próximo traslado',PTR]]],revision:[REV,[['🥵 Ritmo de tus días',RIT],['🛏️ Noches por resolver',NOC],['⭐ Guardados que te faltan',GCH]]],buscar:[BUS,[['🛏️ Noches por resolver',NOC]]],platos:[PLT,[['🍽️ Hora de comer',HDC]]],resumen:[ALB,[['🧮 Cuentas al volver',CVU]]],hoy:[HOY,[['💡 Antes de cada parada',CNS],['🔀 Intercambiar dos días',ICD]]]};
+  Object.entries(AC).forEach(([v,[M,L]])=>{const pi=M.pinta;M.pinta=async function(b,q,...r){const out=await pi.call(this,b,q,...r);try{if(VIS.v!==v||!b||!q||!q.C.length||b.querySelector('[data-r7]'))return;const x=v==='hoy'?HER.dias(q)[HOY.k]:null,z=h('div',{class:'links','data-r7':1,style:'margin:0 0 14px'},...L.map(([t,o])=>HER.btn(t,()=>x?o.abre(x.c,x.j):o.abre(),'ghost sm'))),c=b.querySelector('.cab');if(c)c.after(z);else b.append(z)}catch(e){console.error(e)}return out}});
+}
+
 /* ===== Mi viaje ordenado: un inicio que dice qué hacer ahora y todas las funciones repartidas en diez temas =====
    Cada función está en un solo tema. Las pestañas de antes siguen siendo las mismas vistas; ahora se muestran solo las del tema abierto. */
 const ORG={
@@ -12876,17 +13309,19 @@ const ORG={
     ['','Cambios de hora','Cuándo cambias de zona y qué ajustar','🕐','huso horario reloj zona alarma',()=>CDH.abre()],['','Cerca de mí','Baños, farmacias, carga, cajeros y agua','🚻','bano wc toilet farmacia turno cajero cargar fuente',()=>CMI.abre()],['','Remedios allá','Cómo se llaman, para pedirlos en la farmacia','🏥','medicamento paracetamol ibuprofeno nombre farmacia',()=>RMA.abre()],['','Objetos perdidos','A quién llamar según dónde fue','🔦','perdi olvide taxi metro hotel aeropuerto',()=>OBP.abre()],
     ['','Tiempo libre','Los ratos sin plan y qué hacer','🌴','hueco libre aburrido ideas cerca',()=>TLB.abre()],['','Vacunas','Qué pide y recomienda cada país','💉','salud fiebre amarilla inmunizacion',()=>VIS.ver('guia')],
     ['','Tax-free y devolución de IVA','Registra boletas y reglas 2026 de devolución','🧾','iva impuesto devolucion tax free reembolso boleta aeropuerto',()=>TXF.abre()],['','Aduana y regreso a Chile','Franquicia de obsequios, Duty Free y lista SAG','🛃','aduana chile sag declaracion jurada franquicia duty free alcohol tabaco',()=>ACL.abre()],['','Apps y pagos antes de aterrizar','Checklist de pagos, mapas y conexión por país','📲','alipay wechat naver suica esim apps pagos china japon corea',()=>APP.abre()],['','Reservas que abren con fecha','Agenda entradas y trenes con día y hora exacta','🎟️','ghibli ciudad prohibida shibuya sky shinkansen cupos apertura entradas',()=>VNT.abre()],['','Vigencia del pasaporte','Revisa la regla de 6 meses y 3 meses sin guardar tu número','🛂','pasaporte vencimiento vigencia 6 meses 3 meses schengen china',()=>PPV.abre()],['','Baterías y power banks en vuelo','Calcula Wh, reglas IATA y sello 3C de China','🔋','power bank bateria litio wh mah iata 3c cabina vuelo',()=>PWB.abre()],['','Tallas de ropa y calzado','Convierte tallas CL, US, UK, Japón, Corea y China','👟','tallas zapatos zapatillas ropa calzado cm mm eu us uk',()=>TLL.abre()],['','Conversor rápido de medidas','Temperatura, distancia, peso y volumen sin internet','🌡️','celsius fahrenheit km millas libras onzas galones medidas conversor',()=>UND.abre()],['','Costumbres y etiqueta local','Modales cotidianos y reglas de respeto por país','🙇','etiqueta costumbres modales palillos zapatos onsen templos respeto',()=>ETL.abre()],['','Salida de metro y punto de encuentro','Estación, salida exacta, puerta y aviso 15 min antes','🚪','metro salida estacion encuentro puerta mapa quedar',()=>SMT.abre()],['','Permisos electrónicos de entrada','ESTA, UK ETA, Visit Japan Web, K-ETA y ETIAS','🪪','esta eta etias keta visit japan permiso autorizacion visa digital',()=>PRM.abre()],['','Trenes de alta velocidad y andén','Ruta, coche, asiento, andén y equipaje grande','🚄','tren shinkansen ave 12306 anden via asiento boleto ferrocarril',()=>TRN.abre()],['','Envío de maletas entre hoteles','Despacho, entrega estimada y seguimiento','📦','takkyubin yamato envio maleta equipaje hotel despacho',()=>ENM.abre()],['','Cosas prestadas y arriendos','Equipos, depósitos y fecha límite de devolución','🔑','arriendo prestamo pocket wifi deposito garantia devolver',()=>ARD.abre()],['','Tarjeta de alergias y dieta','Pantalla grande en 7 idiomas para restaurantes','🍽️','alergia dieta gluten mani mariscos vegano vegetariano comida',()=>DTA.abre()],['','Pases y abonos por horas o días','Calcula la hora exacta de vencimiento de tus pases','⌛','pase abono jr pass metro 72h 48h horas dias vencimiento',()=>PSS.abre()],['','Seguro de viaje y asistencia','Póliza, teléfono 24/7 y comparación con tus fechas','🛡️','seguro poliza asistencia medica emergencia viaje cobertura',()=>SGR.abre()],['','Tarjetas bancarias y aviso de viaje','Alias, respaldo, bloqueo y estado de aviso de viaje','🏧','tarjeta banco credito debito bloqueo aviso viaje limite',()=>TBK.abre()],['','Plan B para días de lluvia','Alternativas bajo techo por ciudad y Google Maps','☔','lluvia plan b museo cafe techo mal tiempo panorama',()=>PLB.abre()],['','Respaldo de fotos y espacio','Último respaldo, destino y espacio libre del teléfono','📸','fotos respaldo backup nube ssd memoria espacio telefono',()=>RFT.abre()],['','Semana y cronograma','Tu ruta por semana con arrastrar y soltar y en cronograma','🗓️','semana cronograma gantt calendario arrastrar mover vista',()=>{CAL.modo='semana';VIS.ver('calendario')}],['','Tablero de ideas','Ordena tus lugares en Sin decidir, Imprescindible, Opcional y Ya tiene día','🧩','tablero kanban ideas prioridad imprescindible opcional columnas',()=>TBI.abre()],['','Pasar a Google Calendar','Abre cada día, reserva y actividad directo en Google Calendar','📆','google calendar exportar agenda enlace evento plantilla',()=>GCL.abre()],['','Llevar a Notion','Descarga un ZIP con CSV y notas del diario para importar en Notion','📓','notion exportar csv markdown zip diario itinerario',()=>NOT.abre()],['','Buscar un vuelo','Abre Skyscanner, LATAM y Google Flights con aeropuertos cercanos','🛫','vuelo skyscanner latam google flights pasaje aeropuerto iata',()=>BVU.abre()],['','Tus bancos','Accesos oficiales a Banco Falabella y Banco de Chile para tu viaje','🏛️','banco falabella cmr banco de chile viajes aviso tarjeta debito credito',()=>BNK.abre()],['','Tiendas de conveniencia','Cadenas por país, qué comprar al viajar y mapa cerca de ti','🏪','tiendas conveniencia konbini 7-eleven familymart lawson oxxo snacks',()=>TND.abre()],['','Horarios de cierre y último acceso','Anota la última entrada de museos o templos y recibe aviso antes','⏳','horario cierre ultimo acceso museo templo puerta hora',()=>HRC.abre()],['','Recibos y garantías de compras','Controla plazos de cambio o devolución sin guardar datos bancarios','🏷️','recibo boleta garantia cambio devolucion compra tienda',()=>RCB.abre()],['','Maletas despachadas y reclamo','Guarda etiqueta, señas y plazos del Convenio de Montreal con PIR','🛄','maleta despachada bodega etiqueta pir reclamo montreal equipaje',()=>MDP.abre()],['','Desayuno del hotel','El horario de este hotel y aviso antes de que cierre','🥐','desayuno buffet ryokan ultimo pedido manana',()=>DSY.abre()],['','Cierra este día','Anota el día de descanso de un local y te aviso','🚪','teikyubi cerrado lunes martes miercoles restorán museo',()=>TKY.abre()],['','Efectivo que sobra','El último día, gasta monedas que casi nadie cambia','🪙','monedas billetes cambio leftover cash aeropuerto',()=>EFS.abre()],['','Último pedido','Hasta qué hora puedes pedir, que no es la de cierre','🍜','last order lo rasuto oda cena cocina',()=>UPD.abre()],['','Llegada tarde al hotel','Si llegas de noche, llama para que no suelten la pieza','🌙','late check in no show recepcion medianoche',()=>LLT.abre()],['','Recoger la lavandería','Día y hora en que te entregan la ropa','🧺','lavanderia laundry retiro ropa limpia',()=>RLV.abre()],['','¿Me alcanzan los remedios?','Cuenta los días que te quedan, sin indicar dosis','💊','pastillas stock medicina dias tratamiento',()=>MAR.abre()],['','Mañana cambias de hotel','Aviso la noche anterior para dejar la maleta lista','🧳','checkout cambio alojamiento packing noche',()=>HCM.abre()],['','Código de acceso','Portón o caja de llaves, solo en este equipo','🔢','pin puerta airbnb keybox codigo entrada',()=>CAC.abre()],['','Encuentro del tour','Punto, hora y aviso 45 minutos antes','📍','tour guia punto encuentro actividad',()=>ETR.abre()],['','¿A qué hora salgo?','Cuándo salir hacia cada plan del día','🚶','salir traslado llegar puntual aviso hora camino leave',()=>HSA.abre()],['','Horarios que chocan','Planes demasiado juntos o imposibles','⚠️','choque conflicto solape cruce misma hora agenda conflict',()=>CHO.abre()],['','Lo que quedó pendiente','Pasa a otro día lo que no hiciste','↩️','pendiente mover reprogramar falto ayer missed',()=>QPD.abre()],['','Voy atrasado','Corre de una vez las horas que quedan','🏃','atraso tarde demora correr mover horas late delay',()=>ATR.abre()],['','Planes sin luz de día','Lugares al aire libre agendados de noche','🌇','atardecer anochecer oscuro sol amanecer luz sunset',()=>OSC.abre()],['','Espera con maletas','Las horas entre dejar la pieza y partir','🧳','checkout espera maletas equipaje vuelo tarde luggage',()=>HUE.abre()],['','Qué cambia en el próximo país','Moneda, enchufe, idioma y más al cruzar','🛂','frontera cambio pais moneda enchufe idioma border',()=>CPA.abre()],['','Antes de dejar el país','Compras y platos que te faltan','🛍️','ultimo dia compras platos regalos pendientes souvenir',()=>ULP.abre()],['','Días sin gastos anotados','Completa los gastos que olvidaste','🧾','olvide gastos ayer falta anotar expenses',()=>GSV.abre()],['','¿Me alcanza el efectivo?','Aviso antes de quedarte sin billetes','🏧','efectivo cajero billetes plata cash atm',()=>EFA.abre()],
-    ['','Ordenar mi día','Recorre menos sin mover tus horas fijas','🧭','ordenar ruta cercania optimizar caminar reorder route',()=>ODI.abre()],['','¿Para dónde me alcanza?','Destinos según tu presupuesto en pesos','💰','presupuesto plata destinos barato pesos budget affordable',()=>ALC.abre()],['','Comparar dos destinos','Costo, clima, visa y mejor época','⚖️','comparar versus clima visa epoca compare',()=>CDO.abre()],['','Modo en la calle','Tu próximo plan en pantalla grande','🚶','siguiente proximo calle grande direccion next street',()=>CLL.abre()],['','Película del viaje','Recorre tus ciudades, fotos y notas','🎬','pelicula video recorrido recuerdos fotos movie slideshow',()=>PEL.abre()]],
+    ['','Ordenar mi día','Recorre menos sin mover tus horas fijas','🧭','ordenar ruta cercania optimizar caminar reorder route',()=>ODI.abre()],['','¿Para dónde me alcanza?','Destinos según tu presupuesto en pesos','💰','presupuesto plata destinos barato pesos budget affordable',()=>ALC.abre()],['','Comparar dos destinos','Costo, clima, visa y mejor época','⚖️','comparar versus clima visa epoca compare',()=>CDO.abre()],['','Modo en la calle','Tu próximo plan en pantalla grande','🚶','siguiente proximo calle grande direccion next street',()=>CLL.abre()],['','Película del viaje','Recorre tus ciudades, fotos y notas','🎬','pelicula video recorrido recuerdos fotos movie slideshow',()=>PEL.abre()],
+    ['','Hora de comer','Un rato libre para comer y qué probar','🍽️','almuerzo cena comer hambre comida mercado lunch dinner meal eat',()=>HDC.abre()],['','¿En cuánto termino?','Cuánto gastarás al final del viaje','📈','proyeccion ritmo gasto presupuesto plata forecast projection spending',()=>PRY.abre()],['','Gastos repetidos','Encuentra gastos anotados dos veces','👯','duplicado duplicados doble repetido duplicate expense',()=>GRP.abre()],['','Ritmo de tus días','Qué días vienen pesados y cómo aliviarlos','🥵','carga cansancio pesado descanso agotador pace heavy busy',()=>RIT.abre()],['','Próximo traslado','Cómo llegar a tu siguiente ciudad','🧳','siguiente tramo tren bus cambio ciudad next transfer leg',()=>PTR.abre()],
+    ['','Noches por resolver','Noches sin alojamiento y dónde dormir','🛏️','hotel falta noches dormir reserva booking missing nights lodging',()=>NOC.abre()],['','Antes de cada parada','Consejos y época de tus lugares','💡','consejos tips recomendaciones epoca temporada advice season',()=>CNS.abre()],['','Guardados que te faltan','Favoritos sin día cerca de ti','⭐','favoritos pendientes sueltos cerca saved favorites nearby',()=>GCH.abre()],['','Intercambiar dos días','Cambia un día por otro','🔀','cambiar mover intercambiar reordenar swap switch days',()=>ICD.abre()],['','Cuentas al volver','El balance y lo pendiente tras el viaje','🧮','balance cierre regreso vuelta postviaje after trip settle',()=>CVU.abre()]],
   /* [clave, icono, tema, qué resuelve, [[grupo, funciones (clave de vista o nombre)]]] */
-  T:[['planear','🗺️','Planear','Tu ruta, tus lugares y el grupo',[['Tu ruta',['plan','calendario','revision','Horarios que chocan','Horario del día','Ordenar mi día','Cuenta regresiva del viaje','Mover el viaje','Mis viajes','Reservas que abren con fecha','Plan B para días de lluvia','Semana y cronograma','Pasar a Google Calendar','Llevar a Notion','Encuentro del tour']],['Lugares',['¿Para dónde me alcanza?','Comparar dos destinos','lugares','Lugares por ciudad','buscar','opciones','Buscar en mi viaje','Tablero de ideas','Buscar un vuelo']],['En grupo',['Compartir tu plan','Votación del grupo','Repartir al grupo']]]],
-    ['papeles','🎫','Reservas y papeles','Códigos, pagos, visas y documentos',[['Reservas y pagos',['reservas','Pegar una reserva','pagos','Llegada tarde al hotel']],['Papeles',['documentos','guia','Días permitidos','tramites','Aduana y regreso a Chile','Vigencia del pasaporte','Permisos electrónicos de entrada']]]],
+  T:[['planear','🗺️','Planear','Tu ruta, tus lugares y el grupo',[['Tu ruta',['plan','calendario','revision','Horarios que chocan','Horario del día','Ordenar mi día','Ritmo de tus días','Intercambiar dos días','Cuenta regresiva del viaje','Mover el viaje','Mis viajes','Reservas que abren con fecha','Plan B para días de lluvia','Semana y cronograma','Pasar a Google Calendar','Llevar a Notion','Encuentro del tour']],['Lugares',['¿Para dónde me alcanza?','Comparar dos destinos','lugares','Lugares por ciudad','Guardados que te faltan','buscar','opciones','Buscar en mi viaje','Tablero de ideas','Buscar un vuelo']],['En grupo',['Compartir tu plan','Votación del grupo','Repartir al grupo']]]],
+    ['papeles','🎫','Reservas y papeles','Códigos, pagos, visas y documentos',[['Reservas y pagos',['reservas','Pegar una reserva','pagos','Llegada tarde al hotel','Noches por resolver']],['Papeles',['documentos','guia','Días permitidos','tramites','Aduana y regreso a Chile','Vigencia del pasaporte','Permisos electrónicos de entrada']]]],
     ['vuelo','✈️','Vuelo y maleta','El avión, el jet lag y qué llevar',[['El vuelo',['vuelo','Check-in del vuelo','Asiento y puerta','¿De qué lado me siento?','Escala larga','Respira']],['Jet lag',['Plan contra el jet lag','Hora de dormir en destino','Cambios de hora','Qué cambia en el próximo país']],['La maleta',['equipaje','¿Cabe en la cabina?','Peso de la maleta','¿Va contigo o en la maleta?','Etiqueta para la maleta','Equipaje en consigna','Baterías y power banks en vuelo','Envío de maletas entre hoteles','Maletas despachadas y reclamo']]]],
-    ['dia','📅','Día a día','Qué toca hoy, mañana y en los ratos libres',[['Hoy y mañana',['hoy','Modo en la calle','Voy atrasado','Preparar mañana','Lo que quedó pendiente','Clima de mañana','clima','Feriados del país','Planes sin luz de día','¿Qué me pongo hoy?']],['Tiempo libre',['Tiempo libre','¿Qué hacemos ahora?','Que decida la ruleta','¿A quién le toca?']],['El hotel y la rutina',['¿Llevo todo?','Dejar el hotel','¿Dónde lo guardé?','¿Cuándo lavo la ropa?','Temporizadores','Sonidos para dormir','Luz de noche','herr','Conversor rápido de medidas','Cosas prestadas y arriendos','Horarios de cierre y último acceso','Desayuno del hotel','Recoger la lavandería','Mañana cambias de hotel','Espera con maletas','Código de acceso']]]],
-    ['moverse','🚇','Moverse','Volver a tiempo y encontrar lo que necesitas',[['Volver a tiempo',['Volver al hotel','Último metro o bus','Hora de volver','¿A qué hora salgo?','Volver aquí']],['Cerca de ti',['Cerca de mí','¿Cuánto me demoro caminando?','¿Cuánto falta en la fila?','¿Qué tan lejos estoy de casa?']],['Transporte',['traslados','Tarjeta de transporte','Viaje en auto','Color y patente del auto','Salida de metro y punto de encuentro','Trenes de alta velocidad y andén','Pases y abonos por horas o días']]]],
+    ['dia','📅','Día a día','Qué toca hoy, mañana y en los ratos libres',[['Hoy y mañana',['hoy','Modo en la calle','Voy atrasado','Preparar mañana','Antes de cada parada','Lo que quedó pendiente','Clima de mañana','clima','Feriados del país','Planes sin luz de día','¿Qué me pongo hoy?']],['Tiempo libre',['Tiempo libre','¿Qué hacemos ahora?','Que decida la ruleta','¿A quién le toca?']],['El hotel y la rutina',['¿Llevo todo?','Dejar el hotel','¿Dónde lo guardé?','¿Cuándo lavo la ropa?','Temporizadores','Sonidos para dormir','Luz de noche','herr','Conversor rápido de medidas','Cosas prestadas y arriendos','Horarios de cierre y último acceso','Desayuno del hotel','Recoger la lavandería','Mañana cambias de hotel','Espera con maletas','Código de acceso']]]],
+    ['moverse','🚇','Moverse','Volver a tiempo y encontrar lo que necesitas',[['Volver a tiempo',['Volver al hotel','Último metro o bus','Hora de volver','¿A qué hora salgo?','Volver aquí']],['Cerca de ti',['Cerca de mí','¿Cuánto me demoro caminando?','¿Cuánto falta en la fila?','¿Qué tan lejos estoy de casa?']],['Transporte',['traslados','Próximo traslado','Tarjeta de transporte','Viaje en auto','Color y patente del auto','Salida de metro y punto de encuentro','Trenes de alta velocidad y andén','Pases y abonos por horas o días']]]],
     ['hablar','💬','Hablar y conectarse','Idioma, internet, batería y tu gente',[['Idioma',['frases','Traducir','Muéstralo con dibujos','Pizarra','Letrero grande','Deletrear','Lupa','Costumbres y etiqueta local','Tarjeta de alergias y dieta']],['Internet y batería',['Wifi guardado','Códigos QR','¿Me alcanzan los datos?','¿Alcanza el internet?','Ahorro de batería','¿Cuántas cargas me quedan?','Enchufes y voltaje','Apps y pagos antes de aterrizar']],['Tu gente',['Avisar en casa','Buena hora para llamar a casa','Contactos del viaje']]]],
-    ['dinero','💳','Dinero','Lo que gastas, lo que queda y si conviene',[['Cada día',['Gasto del día','gastos','Días sin gastos anotados','efectivo','¿Me alcanza el efectivo?','presupuesto','¿Cuánto llevo gastado?','Efectivo que sobra']],['Antes de pagar',['Propinas','Casa de cambio','¿En qué moneda pago?','¿Es caro?','¿Cuál conviene más?','Chuleta de precios','Dividir la cuenta por plato','Tus bancos']],['Compras y devoluciones',['compras','Antes de dejar el país','Regalos pendientes','Plata por recuperar','Ahorrar para el viaje','Tax-free y devolución de IVA','Tallas de ropa y calzado','Tarjetas bancarias y aviso de viaje','Recibos y garantías de compras']]]],
+    ['dinero','💳','Dinero','Lo que gastas, lo que queda y si conviene',[['Cada día',['Gasto del día','gastos','Días sin gastos anotados','Gastos repetidos','efectivo','¿Me alcanza el efectivo?','presupuesto','¿En cuánto termino?','¿Cuánto llevo gastado?','Efectivo que sobra','Cuentas al volver']],['Antes de pagar',['Propinas','Casa de cambio','¿En qué moneda pago?','¿Es caro?','¿Cuál conviene más?','Chuleta de precios','Dividir la cuenta por plato','Tus bancos']],['Compras y devoluciones',['compras','Antes de dejar el país','Regalos pendientes','Plata por recuperar','Ahorrar para el viaje','Tax-free y devolución de IVA','Tallas de ropa y calzado','Tarjetas bancarias y aviso de viaje','Recibos y garantías de compras']]]],
     ['salud','🛟','Salud y seguridad','Si algo pasa y para que no pase',[['Si pasa algo',['Emergencias del país','Si algo sale mal','Señal de ayuda','Objetos perdidos','mano']],['Para evitar problemas',['Estafas comunes','Agua y comida segura']],['Cuidarte',['Vacunas','Remedios','Remedios allá','Protector solar','Agua del día','Seguro de viaje y asistencia','¿Me alcanzan los remedios?']]]],
-    ['recuerdos','📔','Comida y recuerdos','Tu diario, qué probar y tus fotos',[['Tu diario',['Nota rápida','diario','Racha de días de viaje','resumen','Película del viaje','Carta para después']],['Comida y fotos',['platos','Luz para fotos','Reto de fotos','Lo mejor del viaje','Respaldo de fotos y espacio','Tiendas de conveniencia','Cierra este día','Último pedido']],['Logros y juegos',['logros','Cuántos destinos me faltan','Bingo de viaje','¿Cuál es más caro?']]]],
+    ['recuerdos','📔','Comida y recuerdos','Tu diario, qué probar y tus fotos',[['Tu diario',['Nota rápida','diario','Racha de días de viaje','resumen','Película del viaje','Carta para después']],['Comida y fotos',['platos','Hora de comer','Luz para fotos','Reto de fotos','Lo mejor del viaje','Respaldo de fotos y espacio','Tiendas de conveniencia','Cierra este día','Último pedido']],['Logros y juegos',['logros','Cuántos destinos me faltan','Bingo de viaje','¿Cuál es más caro?']]]],
     ['avisos','🔔','Avisos y ajustes','Que el Atlas te avise solo',[['Que te avise',['Avisos de hoy','Recordatorios','Notificaciones','Avisos con el Atlas cerrado']],['Tu teléfono',['Silencio total','Fondo de pantalla']]]]],
   tema:k=>ORG.T.find(t=>t[0]===k),
   claves:t=>t[4].flatMap(g=>g[1]),

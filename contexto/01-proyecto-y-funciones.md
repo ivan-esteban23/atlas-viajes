@@ -6,6 +6,10 @@ A estas 161 se suman 10 (171 en total): Desayuno del hotel (DSY), Cierra este d�
 
 Y 10 más (181 en total, 29-12-2026): ¿A qué hora salgo? (HSA), Horarios que chocan (CHO), Lo que quedó pendiente (QPD), Voy atrasado (ATR), Planes sin luz de día (OSC), Espera con maletas (HUE), Qué cambia en el próximo país (CPA), Antes de dejar el país (ULP), Días sin gastos anotados (GSV) y ¿Me alcanza el efectivo? (EFA). Ayudas comunes en `R5`; animaciones en `ACM4`.
 
+Y 5 más (186, ronda 6): Ordenar mi día (ODI), ¿Para dónde me alcanza? (ALC), Comparar dos destinos (CDO), Modo en la calle (CLL) y Película del viaje (PEL). Ayudas en `R6`; claves `atlas-r6-*`.
+
+Y 10 más (196 en total, ronda 7): Hora de comer (HDC), ¿En cuánto termino? (PRY), Gastos repetidos (GRP), Ritmo de tus días (RIT), Próximo traslado (PTR), Noches por resolver (NOC), Antes de cada parada (CNS), Guardados que te faltan (GCH), Intercambiar dos días (ICD) y Cuentas al volver (CVU). Ayudas en `R7`; animaciones en `ACM6`; claves `atlas-r7-*`. Las ideas descartadas y las que quedan para otra ronda están en `analisis-ronda-7.md`.
+
 ## 2. De qué trata el proyecto
 
 - Es una guía de viajes personal, en una sola página web: **136 destinos** de todos los continentes, más la Antártida, y cinco rankings (islas, montañas y treks, castillos con gótico y museos, termas, música y vinilos).
