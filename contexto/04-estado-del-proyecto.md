@@ -34,3 +34,10 @@
 - Claude corrigió en la ronda 7: «Hora de comer» avisaba que no quedaba rato para almorzar aunque ya había pasado un rato libre ese día; en «Cuentas al volver», una cuenta marcada como cerrada seguía cerrada aunque cambiara el monto o aparecieran otros gastos repetidos; los botones de «Guardados que te faltan» se estiraban en el teléfono.
 - Para no repetirlo: un aviso de «no queda tiempo» debe mirar también lo que ya pasó del día; la marca de una tarea con monto debe incluir el monto; al terminar una ronda, actualiza el número de funciones en `AGENTS.md`, `README.md` y `contexto/`.
 - Lo que estuvo bien y conviene repetir: el análisis previo, el inglés completo, deshacer exacto y ventanas que funcionan sin plan, sin fecha y sin internet.
+
+## Al día (29-12-2026, ronda 8)
+
+- `sitio/` tiene **206 funciones**. La siguiente ronda parte de 206.
+- Nuevas: Liberar un día, ¿Qué alcanzo a hacer?, Descanso entre días, Excursión por el día, Hoja del día sin internet, Ruta sin volver atrás, Lugar en el día equivocado, Plata realmente libre, Reconfirmar reservas y Lecciones para el próximo viaje.
+- Ampliación sin contar: los plazos de «Pagos y plazos» que vencen hoy o mañana, y los pagos vencidos hace hasta 7 días, aparecen en «Avisos de hoy».
+- Las lecciones guardadas viven solo en el equipo (`atlas-r8-lecciones`) y no pasan a otro equipo con la copia cifrada.
