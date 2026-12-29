@@ -14616,6 +14616,8 @@ const R10T={
     O.forEach(x=>{x.d=null;if(f.o==='d'&&x.la!=null&&R.length){const k=x.c+'|'+x.id;x.d=R.some(r=>r.k===k)?-1:Math.min(...R.map(r=>kmd(r.p,[x.la,x.lo])))}});
     const az=(a,b)=>nom(a).localeCompare(nom(b),IDM.loc);
     return O.sort(f.o==='d'&&R.length?(a,b)=>(a.d==null?1e9:a.d)-(b.d==null?1e9:b.d)||az(a,b):az)},
+  /* abre la ficha con la página del país arriba: el desplazamiento suave se cortaba al abrirla */
+  async lugar(c,id){await openCountry(c,'explorar');scrollTo({top:0,behavior:'instant'});if(byId[id])openSheet(id)},
   en:t=>t==='Lagos'&&IDM.l!=='es'?'Lakes':IDM.t(t),
   cuenta:n=>n+(n===1?' lugar':' lugares'),
   tarjetas(donde){
@@ -14645,7 +14647,7 @@ const R10T={
     const mas=HER.btn('Mostrar más',()=>{f.n+=30;pinta()},'ghost');
     const vb=(v,t)=>h('button',{type:'button',class:'chip','data-v':v,'aria-pressed':f.v===v,on:{click:()=>{f.v=v;pinta()}}},t),V=[vb('l','Lista'),vb('m','Mapa')];
     let d,W=null,O=[],elegido=null;
-    const ir=x=>{d.close();R10T.vuelta={c:x.c,id:x.id};openPlace(x.c,x.id)};
+    const ir=x=>{d.close();R10T.vuelta={c:x.c,id:x.id};R10T.lugar(x.c,x.id)};
     const fila=x=>{const ya=R10T.fav(x.c).includes(x.id),s=f.m===''?0:+x.e[+f.m];
       const st=h('button',{type:'button',class:'r10s','aria-pressed':ya,'aria-label':'Guardar '+x.n+' en Mi viaje',on:{click:()=>{const a=R10T.fav(x.c),on=a.includes(x.id);ponFavs(x.c,on?a.filter(i=>i!==x.id):[...a,x.id]);st.setAttribute('aria-pressed',!on);if(so.options[1].disabled){R=R10T.refs(L);if(R.length){so.options[1].disabled=false;const z=d.querySelector('.r10n');if(z)z.remove()}}toast(on?'Quitado de Mi viaje':'Guardado en Mi viaje')}}},'★');
       return h('div',{class:'r10r'},h('button',{type:'button',class:'r10a',on:{click:()=>ir(x)}},h('b',null,x.n),
@@ -14686,7 +14688,7 @@ const R10K={
 };
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-r10]');if(!b)return;e.preventDefault();
   const[a,c,id,q]=b.dataset.r10.split('|');if(a==='r'){rkDet(c,id);return}if($('sheet').classList.contains('on'))closeSheet();
-  if(a==='l')openPlace(c,id);else if(a==='g')openCountry(c,'cuando');else if(a==='p')openCountry(c,'explorar');else if(a==='s')R10K.ir(RK.t,c);else if(a==='k')R10K.ir(c,id,q);else if(a==='t')R10T.abre(c)});
+  if(a==='l')R10T.lugar(c,id);else if(a==='g')openCountry(c,'cuando');else if(a==='p')openCountry(c,'explorar');else if(a==='s')R10K.ir(RK.t,c);else if(a==='k')R10K.ir(c,id,q);else if(a==='t')R10T.abre(c)});
 {
   const rc=regCol;regCol=function(){rc();const c=S.tab==='rankings'&&R10K.C[RK.t];if(c){root.style.setProperty('--rl',c[0]);root.style.setProperty('--rd',c[1])}};
   const ph0=rkPhoto;rkPhoto=function(d,id,n){const b=ph0(d,id,n);if(d&&d.r10)R10K.alt(b,n);return b};
@@ -14713,7 +14715,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   /* volver a la lista desde la ficha de un lugar */
   const os=openSheet;openSheet=function(id,k){const r=os.apply(this,arguments);Object.assign(openSheet,{w:os.w,step:os.step});const v=R10T.vuelta,c=$('sheet').querySelector('.ctl');
     if(v&&c&&v.c===S.c&&v.id===id&&!$('r10V')){const T=R10T.T.find(x=>x[0]===R10T.f.k),b=h('button',{type:'button',class:'irm',id:'r10V',on:{click:()=>{closeSheet();R10T.abre(R10T.f.k,1)}}},h('span',null,'‹ Volver a la lista'),h('span',null,T[1]));c.after(b)}
-    const q=R10K.X[S.c+'|'+id];if(q&&c&&!$('r10X')){const b=h('button',{type:'button',class:'irm',id:'r10X',on:{click:()=>{R10T.vuelta=null;rkDet(q[0],q[1])}}},h('span',null,'Ver en el ranking'),h('span',null,RKT.find(a=>a[0]===q[0])[1]));($('r10V')||c).after(b)}return r};
+    const q=R10K.X[S.c+'|'+id];if(q&&c&&!$('r10X')){const b=h('button',{type:'button',class:'irm',id:'r10X',on:{click:async()=>{R10T.vuelta=null;closeSheet();if(S.tab!=='rankings'||RK.t!==q[0]){R10K.ir(q[0]);await rkLoad(q[0]).catch(()=>0);await new Promise(r=>setTimeout(r,350))}rkDet(q[0],q[1])}}},h('span',null,'Ver en el ranking'),h('span',null,RKT.find(a=>a[0]===q[0])[1]));($('r10V')||c).after(b)}return r};
   const cs=closeSheet;closeSheet=function(){const r=cs.apply(this,arguments);if($('sheet').querySelector('#r10V'))R10T.vuelta=null;return r};
   const ar=VJ.archivos;VJ.archivos=()=>[...new Set([...ar(),'TIPOS',...R10K.T.map(t=>'K-'+t)])];
   TABKW.rankings+=' ciudades playas desiertos cities beaches deserts';
