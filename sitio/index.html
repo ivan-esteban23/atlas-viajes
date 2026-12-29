@@ -13188,7 +13188,7 @@ const CNS={
       return h('div',{class:'r5c'+(ok?' apagada':'')},h('div',{class:'r5h'},h('b',null,p.n),ok?R5.et('Leído','bien'):null),G.length?h('div',{class:'r7tag'},...G):null,p.note?h('p',null,p.note):null,
         ...o.F.map(([a,b])=>h('p',{class:'m'},h('b',null,a),HER.nt('span',': '),h('span',null,b))),...o.u.map(u=>h('p',{class:'m'},u)),
         o.fuera&&p.mejor?h('p',{class:'m'},'Mejor época: '+p.mejor):null,
-        p.src&&/^https:\/\//.test(p.src[1])?h('p',{class:'nota2'},h('span',null,'Fuente:'),HER.nt('span',' '),h('a',{class:'lnk',href:p.src[1],target:'_blank',rel:'noopener'},p.src[0])):null,
+        p.src&&/^https:\/\//.test(p.src[1])?h('p',{class:'nota2'},h('span',null,'Fuente:'),HER.nt('span',' '),h('a',{class:'lnk r7src',href:p.src[1],target:'_blank',rel:'noopener'},p.src[0])):null,
         h('div',{class:'links'},HER.btn(ok?'Quitar marca':'Ya lo leí',()=>R7.marca(CNS.k,o.key,!ok,pin),ok?'ghost sm':'sm'),HER.btn('Abrir ficha',()=>R7.ficha(x.c,p.id),'ghost sm'),R7.mapa(p)))});
     if(ACM6.nuevo('k',i))ACM6.gira(T);
     return[R5.dias(P.Q,i,v=>{i=v;pin()}),e&&e.j&&e.j[1]?h('div',{class:'r6avi'},h('p',null,h('b',null,e.n),HER.nt('span',' · '),h('span',null,e.j[1]))):null,
