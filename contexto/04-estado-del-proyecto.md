@@ -43,3 +43,23 @@
 - Las lecciones guardadas viven solo en el equipo (`atlas-r8-lecciones`) y no pasan a otro equipo con la copia cifrada.
 - Claude corrigió en la ronda 8: «Descanso entre días» mostraba «undefined» y no podía cambiar la hora si el último plan era una actividad propia (`R8.ocupa` pisaba el campo `a`, que guarda la actividad); «Próximo traslado» avisaba «cambias de ciudad» en un día que «Excursión por el día» ya reconocía como ida y vuelta desde el mismo alojamiento; «Hoja del día» mostraba los planes desordenados si sus horas no seguían el orden de la lista; «Descanso entre días» y «Preparar mañana» tomaban el primer plan de la lista y no el más temprano; «Ruta sin volver atrás» avisaba aunque ya hubiera alojamiento reservado en esos días.
 - Para no repetirlo: prueba siempre con actividades propias y reservas, no solo con lugares; no reutilices los campos `p`, `a`, `r` y `h` de un plan para otra cosa; dos avisos no pueden contradecirse, así que revisa los de rondas anteriores al crear uno nuevo; la lista de un día no siempre está en orden de hora, así que ordénala antes de usar «el primero» o de mostrarla.
+
+## Al día (29-12-2026, ronda 9)
+
+- `sitio/` tiene **216 funciones** y 10 animaciones nuevas (`ACM8`). La siguiente ronda parte de 216.
+- Nuevas: Lo que viene, Fechas importantes, Suscripciones y pruebas gratis, Cuentas de la casa, Cuotas del viaje, Vales y créditos por vencer, Archivador de boletas, Compras en tu ruta, Versiones del itinerario e Imprescindibles a salvo.
+- Los datos viven solo en el equipo (`atlas-r9-*` y la base `atlas-r9-boletas`). No entran en el respaldo ni en la copia cifrada. «Llevar a otro equipo» descarga y carga un archivo sin cifrar que une los datos sin borrar ni duplicar.
+- Compras en tu ruta, Versiones e Imprescindibles guardan el identificador del viaje en `v`. Los enlaces a gastos y compras se guardan como `viaje~id`.
+- Las funciones 2 a 7 comparten un solo aviso. Sus fechas entran en `NTF.agenda`, pero quedan fuera del envío de avisos con el Atlas cerrado para que nada salga del equipo.
+- Límites: con 10 versiones guardadas a mano hay que borrar una antes de restaurar. Si al restaurar sale un país del plan, sus lugares guardados se quitan y quedan en la copia automática.
+- Para no repetirlo: los textos dentro de `alt` no se traducen solos (usa `IDM.t`); una palabra suelta como «Luz», «Garantía» o «Entregas» puede tener ya otra traducción, y «Abrir …» u «Hora de …» caen en patrones genéricos.
+
+### Revisión de la ronda 9 (Claude, PR 5)
+
+- Cuentas de la casa: al pasar una cuenta de «Pago automático» a «Pendiente» aparecían como vencidas las de meses anteriores. Ahora lo anterior queda como estaba.
+- Cuentas de la casa: elegir «Pago automático» en la lista rápida valía solo para ese mes, aunque la nota dice que vale para todos. Ahora ambos caminos usan `CSA.fija`.
+- Vales y créditos por vencer: sus palabras de búsqueda eran un emoji («💝») y no se encontraba por «millas» o «cupón».
+- Teléfono: los montos grandes se cortaban en dos líneas («$1.040.0 / 00»).
+- «Llevar a otro equipo» ya no exporta datos de viajes borrados, que en el otro equipo caían en el viaje abierto.
+- Suscripciones: con el viaje en curso ya no dice «antes de viajar». Boletas: sin montos no muestra «$0».
+- Para no repetirlo: si un dato se puede cambiar por dos caminos (formulario y lista rápida), prueba los dos; prueba los montos con pesos chilenos de siete cifras a 390 px; revisa las palabras de búsqueda de cada función nueva.

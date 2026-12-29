@@ -12,6 +12,8 @@ Y 10 más (196 en total, ronda 7): Hora de comer (HDC), ¿En cuánto termino? (P
 
 Y 10 más (206 en total, ronda 8): Liberar un día (LBD), ¿Qué alcanzo a hacer? (QAL), Descanso entre días (DED), Excursión por el día (EXD), Hoja del día sin internet (HSR), Ruta sin volver atrás (RVA), Lugar en el día equivocado (LEQ), Plata realmente libre (PRL), Reconfirmar reservas (RCR) y Lecciones para el próximo viaje (LEC). Ayudas en `R8`; animaciones en `ACM7`; claves `atlas-r8-*`. `R8P` amplía «Pagos y plazos» con un aviso en «Avisos de hoy» y no cuenta como función. Las ideas descartadas y las que quedan para otra ronda están en `analisis-ronda-8.md`.
 
+Y 10 más (216 en total, ronda 9): Lo que viene (LQV), Fechas importantes (FIM), Suscripciones y pruebas gratis (SUS), Cuentas de la casa (CSA), Cuotas del viaje (CUO), Vales y créditos por vencer (VCR), Archivador de boletas (ABO), Compras en tu ruta (CRU), Versiones del itinerario (VER) e Imprescindibles a salvo (IMS). Ayudas en `R9`; animaciones en `ACM8`; claves `atlas-r9-*`; archivos de boletas en la base IndexedDB `atlas-r9-boletas`. `R9A` agrupa los avisos y `R9L` («Llevar a otro equipo») exporta y une los datos; ninguno cuenta como función. Detalle en `analisis-ronda-9.md`.
+
 ## 2. De qué trata el proyecto
 
 - Es una guía de viajes personal, en una sola página web: **136 destinos** de todos los continentes, más la Antártida, y cinco rankings (islas, montañas y treks, castillos con gótico y museos, termas, música y vinilos).
