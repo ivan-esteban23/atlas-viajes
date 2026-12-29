@@ -2098,6 +2098,7 @@ li>a.lnk,p.nota2>a.lnk:only-child,.rk details.cred a{display:inline-block;paddin
 .r8d .r6avi .links{margin:8px 0 0}
 .r8sello{display:inline-block;transform-origin:right center}
 .r8ida{overflow:hidden}
+@media(max-width:600px){.r8d .r6cif b{font-size:15.5px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 </head>
@@ -7117,7 +7118,7 @@ const MNN={
   lee(){const v=store.get('manana',{});return v&&typeof v==='object'&&!Array.isArray(v)?v:{}},
   /* lo primero con hora; si es un vuelo, manda la hora de levantarse del Día del vuelo */
   sale(x,q){
-    const y=HOY.lista(x,q).find(y=>y.h);if(!y)return null;const t=y.r?y.r.t:y.p?IDM.t(y.p.n):y.a.t;
+    const y=HOY.lista(x,q).filter(y=>y.h).sort((a,b)=>a.h<b.h?-1:a.h>b.h?1:0)[0];if(!y)return null;const t=y.r?y.r.t:y.p?IDM.t(y.p.n):y.a.t;
     if(y.r&&y.r.k==='vuelo'){const o=VLO.dato(y.r.id),P=VLO.pasos(x.f||HER.iso(new Date()),y.h,o);return{t,h:y.h,d:P[0][0],vu:1}}
     const[a,m,d]=(x.f||HER.iso(new Date())).split('-').map(Number),[H,M]=y.h.split(':').map(Number);return{t,h:y.h,d:new Date(a,m-1,d,H,M-MNN.p-MNN.v)}},
   ropa(v){const o=[];if(LLU.hay(v))o.push(LLU.nie(v)?'Botas y guantes':'Paraguas o impermeable');if(v[1]<=10)o.push('Abrigo grueso');else if(v[2]<=14)o.push('Una capa más para la mañana y la noche');if(v[1]>=27)o.push('Gorro, agua y protector solar');if(!o.length)o.push('Ropa cómoda, sin nada especial');return o},
@@ -13379,8 +13380,8 @@ const R8={
   peso:p=>p==='imp'?0:p==='opc'?2:1,
   pts:(x,q)=>R7.lugares(x,q).filter(p=>p.lat!=null),
   cerca(p,L){const K=L.map(z=>RUD.km(p,z)).filter(k=>k!=null);return K.length?Math.min(...K):null},
-  /* lo que ocupa un plan con hora; un vuelo ocupa desde que hay que salir al aeropuerto */
-  ocupa(y){if(y.r&&y.r.k==='vuelo'){const d=VLO.dato(y.r.id);let e=y.s+180;if(d.h&&(!d.f||d.f===y.r.f)&&HRR.min(d.h)>y.s)e=HRR.min(d.h)+45;else if(d.f>y.r.f)e=1440;return{...y,a:y.s-VLO.ant(d)-d.g,z:e}}return{...y,a:y.s,z:y.e}},
+  /* lo que ocupa un plan con hora, de ia a z (a es la actividad propia, no se pisa); un vuelo ocupa desde que hay que salir al aeropuerto */
+  ocupa(y){if(y.r&&y.r.k==='vuelo'){const d=VLO.dato(y.r.id);let e=y.s+180;if(d.h&&(!d.f||d.f===y.r.f)&&HRR.min(d.h)>y.s)e=HRR.min(d.h)+45;else if(d.f>y.r.f)e=1440;return{...y,ia:y.s-VLO.ant(d)-d.g,z:e}}return{...y,ia:y.s,z:y.e}},
   mueve(V,I,c,y,j){R5.hora(V,c,y,null);if(y.p){I.forEach((L,i)=>I[i]=L.filter(id=>id!==y.p.id));if(j>=0)I[j].push(y.p.id)}else if(j>=0){const t=V.act.find(t=>t.id===y.a.id);if(t)t.j=j}},
   copia(t){const no=()=>toast('No se pudo copiar');if(navigator.clipboard)return navigator.clipboard.writeText(t).then(()=>{toast('Copiado');return true},no);no();return Promise.resolve()},
   /* selector con textos ya traducidos */
@@ -13429,8 +13430,8 @@ const QAL={
   k:'r8-alcanzo',Z:[1140,1200,1260,1320,1380],
   de(x,q,V=R5.lee(QAL.k),des){
     const Z=R5.num(V.op.z,QAL.Z,1260),hoy=x.f===FZ.hoy(),ini=des!=null?des:hoy?Math.max(540,Math.ceil(R5.ahora()/15)*15):540,
-      F=R5.items(x,q).map(R8.ocupa).sort((a,b)=>a.a-b.a),S_=R8.lista(x,q).filter(y=>!y.r&&!y.h&&!y.he).sort((a,b)=>R8.peso(R8.pri(x.c,a))-R8.peso(R8.pri(x.c,b))),G=[];
-    let t=ini,ant=null;F.forEach(y=>{if(Math.min(y.a,Z)>t)G.push({a:t,b:Math.min(y.a,Z),ant,sig:y});if(y.z>=t||!ant)ant=y;t=Math.max(t,y.z)});if(Z>t)G.push({a:t,b:Z,ant,sig:null});
+      F=R5.items(x,q).map(R8.ocupa).sort((a,b)=>a.ia-b.ia),S_=R8.lista(x,q).filter(y=>!y.r&&!y.h&&!y.he).sort((a,b)=>R8.peso(R8.pri(x.c,a))-R8.peso(R8.pri(x.c,b))),G=[];
+    let t=ini,ant=null;F.forEach(y=>{if(Math.min(y.ia,Z)>t)G.push({a:t,b:Math.min(y.ia,Z),ant,sig:y});if(y.z>=t||!ant)ant=y;t=Math.max(t,y.z)});if(Z>t)G.push({a:t,b:Z,ant,sig:null});
     const si=[],no=[],via=(a,b)=>a&&b?R5.via(a,b)||(a.r||b.r?15:0):0;
     G.forEach(g=>{g.t=g.a;g.u=g.ant});
     S_.forEach(y=>{const du=R8.du(x.c,y);for(const g of G){const v=via(g.u,y),s=Math.ceil((g.t+v)/5)*5;if(s+du+via(y,g.sig)<=g.b){si.push({y,s,e:s+du,v});g.t=s+du;g.u=y;return}}no.push(y)});
@@ -13449,7 +13450,7 @@ const QAL={
     if(ACM7.nuevo('q',R8.dk(x)+o.Z))ACM7.encaja(B);
     const dest=y=>{const e={x,y};return x.f?QPD.destinos(P.q,P.Q,e)[0]:null};
     return[cab,h('div',{class:'r6cif'},R7.cif('Caben',o.si.length,'bien'),R7.cif('No caben',o.no.length),R7.cif('Tiempo sin planes fijos',R5.du(o.libre))),
-      h('div',{class:'r8dia','aria-hidden':'true'},...o.F.filter(y=>y.z>a0&&y.a<o.Z).map(y=>bl(y.a,y.z,'fi')),...B),h('div',{class:'r7esc r8esc'},HER.nt('span',MNO.hm(a0)),HER.nt('span',MNO.hm(o.Z))),
+      h('div',{class:'r8dia','aria-hidden':'true'},...o.F.filter(y=>y.z>a0&&y.ia<o.Z).map(y=>bl(y.ia,y.z,'fi')),...B),h('div',{class:'r7esc r8esc'},HER.nt('span',MNO.hm(a0)),HER.nt('span',MNO.hm(o.Z))),
       h('div',{class:'r7ley r8ley'},h('span',null,h('i'),h('span',null,'Propuesto')),o.F.length?h('span',null,h('i',{class:'fi'}),h('span',null,'Con hora fija')):null),
       o.si.length?R7.tit('Lo que alcanzas'):null,
       o.si.length?h('div',{class:'fzl'},...o.si.map(w=>h('div',{class:'fzi'},HER.nt('b',MNO.hm(w.s)+'–'+MNO.hm(w.e)),h('div',null,R5.nom(w.y),w.v?h('small',null,h('span',null,'Traslado antes:'),HER.nt('span',' '+R5.du(w.v))):null,w.y.p?R8.lugar(w.y.p):null)))):h('p',{class:'m'},'No queda un rato suficiente para estos planes.'),
@@ -13511,6 +13512,10 @@ const EXD={
       lle=pz?Math.max(pz.e+tr(pz.p,B.p),sal+tot):sal+tot,tope=R5.num(V.op.v,EXD.V,1320);
     return{x,B,L,lejos,km,o,a,b,ida,vue,vis:c.m,tot,sal,lle,fijo:!!p1,tope,tarde:lle>tope,key:R8.dk(x)+'|'+R8.hu([L.map(p=>p.id),H.map(y=>y.h)])}},
   lista:(Q,q,V)=>R5.prox(Q).map(x=>EXD.de(x,q,Q,V)).filter(Boolean),
+  /* con el alojamiento anotado, la ida y la vuelta de una excursión no son un cambio de ciudad */
+  X:null,
+  cubre(t){const X=EXD.X;if(!X||!X.Q||!X.q||!t.f||t.a.c!==t.b.c)return false;const i=X.Q.findIndex(x=>x.f===t.f&&x.c===t.b.c);if(i<0)return false;
+    const de=x=>{const o=x&&EXD.de(x,X.q,X.Q);return o&&o.B.r?o:null},h=de(X.Q[i]),a=de(X.Q[i-1]),k=a&&RUD.km(a.B.p,t.b);return!!h||k!=null&&k<=25},
   aviso(X){if(!X.Q||!X.q)return[];const n=R5.ahora(),V=R5.lee(EXD.k),hoy=FZ.hoy();
     for(const d of[0,1]){if(d&&n<16*60)continue;const x=X.Q.find(y=>y.f===mas1(hoy,d)),o=x&&EXD.de(x,X.q,X.Q,V);if(!o||V.ok[o.key]||!d&&n>=Math.max(o.sal,600))continue;
       return R8.av('e','🏞️',d?'Mañana tienes una excursión por el día:':'Hoy tienes una excursión por el día:',R7.nom(o.lejos[0]),()=>EXD.abre(),R8.no(EXD.k,o.key,'Entendido'))}return[]},
@@ -13535,8 +13540,10 @@ const EXD={
 const HSR={
   k:'r8-hoja',
   /* secciones: [título, [{n texto propio o nombre, t etiqueta traducible, d detalle, m mapa, tel}]] */
+  /* los planes con hora salen en orden de hora; los demás conservan su lugar */
+  orden(L){const K=L.map((y,i)=>y.h?i:-1).filter(i=>i>=0),S_=K.map(i=>L[i]).sort((a,b)=>a.h<b.h?-1:a.h>b.h?1:0),o=[...L];K.forEach((i,n)=>o[i]=S_[n]);return o},
   de(x,q,V=R5.lee(HSR.k),F){
-    const cod=V.op.cod!==0,L=HOY.lista(x,q).filter(y=>!(y.r&&y.r.k==='hotel')),r=x.f?VHT.noche(x.f):null,sale=x.f?HER.lee('reservas').L.find(y=>y.k==='hotel'&&(y.f2||mas1(y.f,1))===x.f):null,
+    const cod=V.op.cod!==0,L=HSR.orden(HOY.lista(x,q).filter(y=>!(y.r&&y.r.k==='hotel'))),r=x.f?VHT.noche(x.f):null,sale=x.f?HER.lee('reservas').L.find(y=>y.k==='hotel'&&(y.f2||mas1(y.f,1))===x.f):null,
       dir=y=>{const d=CLL.dir({...y,x});return d&&d.mia?d.mia:''},res=y=>[cod&&y.cod?'#'+y.cod:'',dir({r:y}),y.nota].filter(Boolean).join(' · '),mq=y=>y.k==='vuelo'?'':dir({r:y}).replace(/\s*\n\s*/g,', ')||y.t+', '+IDM.nom(y.c||x.c),
       S_=[['Plan del día',L.map(y=>({h:y.h,n:R5.txt(y),d:y.r?res(y.r):y.p?[y.p.city?R6.ciu(y.p.city,y.p.mio,x.c):'',dir(y)].filter(Boolean).join(' · '):'',m:y.r?mq(y.r):y.p?y.p.q||y.p.n:''}))],
         ['Dónde duermes',r?[{n:r.t,d:res(r),m:mq(r)}]:[]],['Dejas este alojamiento',sale?[{n:sale.t,d:sale.nota,m:mq(sale)}]:[]],
@@ -13585,7 +13592,7 @@ const RVA={
     const N=arma(O),ah=a-best;
     return{c,D,N,a,b:best,ah,n:M.length,vale:ah>=Math.max(40,a*.1),fijos:M.length-S_.length,H:D.length&&D[0].x.f?R.filter(r=>/^(hotel|tren|vuelo)$/.test(r.k)&&r.f>=D[0].x.f&&r.f<=D[D.length-1].x.f):[],key:c+'|'+R8.hu(D.map(e=>[e.x.f,e.p&&e.p.id]))}},
   aplica(o,q,pin){R5.cambia(o.c,q.D[o.c],(W,I)=>{const n=I.length,A=I.map(L=>[...L]),map={};o.D.forEach((e,i)=>{const de=o.N[i].x.j;I[e.x.j]=A[de];map[de]=e.x.j});W.act.forEach(t=>{if(t.c!==o.c)return;const j=Math.min(t.j,n-1);if(map[j]!=null)t.j=map[j]})},'Orden de los días cambiado',pin)},
-  aviso(X){if(!X.Q||!X.q)return[];const d=FZ.entre(FZ.hoy(),X.Q[0].f);if(d<1||d>60)return[];const V=R5.lee(RVA.k),o=X.q.C.map(c=>RVA.de(c,X.q,X.Q,V)).find(o=>o.vale&&o.ah>=100&&!V.ok[o.key]);
+  aviso(X){if(!X.Q||!X.q)return[];const d=FZ.entre(FZ.hoy(),X.Q[0].f);if(d<1||d>60)return[];const V=R5.lee(RVA.k),o=X.q.C.map(c=>RVA.de(c,X.q,X.Q,V)).find(o=>o.vale&&o.ah>=100&&!V.ok[o.key]&&!o.H.some(r=>r.k==='hotel'));
     return o?R8.av('r','🪢','Otro orden de tus días ahorraría',RUD.fkm(o.ah)+' · '+IDM.nom(o.c),()=>RVA.abre(o.c),R8.no(RVA.k,o.key)):[]},
   abre(c0){let i=null;return R8.abre('Ruta sin volver atrás','Busca un orden de tus días con menos kilómetros entre una ciudad y la siguiente.',RVA.k,(P,pin,pon)=>{
     if(!R5.prox(P.Q).length)return[R8.fin()];const V=R5.lee(RVA.k),C=P.q.C.filter(c=>P.Q.some(x=>x.c===c&&(!x.f||x.f>FZ.hoy())));
@@ -13601,7 +13608,7 @@ const RVA={
       h('div',{class:'fzl'},...o.D.map((e,n)=>{const z=o.N[n],mv=z!==e,L=AGE.lista(c,P.q.D[c],z.x.j);return h('div',{class:'fzi'},h('div',null,HER.nt('b',R7.fecha(e.x)),L.length?h('small',null,HER.nt('span',L.map(R5.txt).join(' · '))):h('small',null,'Día libre'),mv?h('small',null,h('span',null,'Viene del día:'),HER.nt('span',' '+R7.fecha(z.x))):null,z.p?R8.lugar(z.p):null),mv?R5.et('Cambia'):null)})),
       o.H.length?h('div',{class:'r6avi'},h('p',null,'Tus alojamientos y traslados reservados no se mueven. Revisa que calcen con el orden nuevo.'),...o.H.slice(0,6).map(r=>h('p',null,HER.nt('b',FZ.corta(r.f)+' · '+r.t),r.k==='vuelo'?null:HER.nt('span',' · '),R8.res(r,c)))):null,
       h('div',{class:'links'},HER.btn('Aplicar el orden nuevo',()=>RVA.aplica(o,P.q,pin)),R7.calla(RVA.k,o.key,ok,pin))]},
-    {n:[R6.fuente('ubicaciones de las fichas del Atlas, revisadas el 29 de diciembre de 2026, y los lugares que agregaste tú.'),FZ.nota('Distancias en línea recta entre el primer lugar de cada día. El primer día, los días sin lugares y los que tienen un tour o restaurante reservado quedan fijos. Cada día se mueve completo, con sus horas. Avisa antes de partir si el ahorro es de 100 km o más.')]})}
+    {n:[R6.fuente('ubicaciones de las fichas del Atlas, revisadas el 29 de diciembre de 2026, y los lugares que agregaste tú.'),FZ.nota('Distancias en línea recta entre el primer lugar de cada día. El primer día, los días sin lugares y los que tienen un tour o restaurante reservado quedan fijos. Cada día se mueve completo, con sus horas. Avisa antes de partir si el ahorro es de 100 km o más y aún no reservas alojamiento en esos días.')]})}
 };
 
 /* 7. Lugar en el día equivocado */
@@ -13749,7 +13756,8 @@ const R8P={
   const F=[['r8qal',QAL,'🧩','¿Qué alcanzo a hacer?'],['r8ded',DED,'🛌','Descanso entre días'],['r8exd',EXD,'🏞️','Excursión por el día'],['r8hsr',HSR,'📄','Hoja del día sin internet'],['r8rva',RVA,'🪢','Ruta sin volver atrás'],['r8leq',LEQ,'📍','Lugar en el día equivocado'],['r8prl',PRL,'👛','Plata realmente libre'],['r8rcr',RCR,'☑️','Reconfirmar reservas'],['r8lec',LEC,'🎓','Lecciones para el próximo viaje']];
   F.forEach(([k,o])=>{AVI.M.push(o);NTF.A[k]=()=>o.abre()});AVI.M.push(R8P);
   VJ.propias.push(...R8.K.map(k=>'atlas-'+k));
-  const vi=AVI.viaje;AVI.viaje=async()=>{const X=await vi();if(X.q&&X.fin&&!TRS.J&&FZ.hoy()<=X.fin&&FZ.hoy()>=mas1(X.Q[0].f,-30))try{await TRS.lee()}catch(e){}return X};
+  const vi=AVI.viaje;AVI.viaje=async()=>{const X=await vi();if(X.q&&X.fin&&!TRS.J&&FZ.hoy()<=X.fin&&FZ.hoy()>=mas1(X.Q[0].f,-30))try{await TRS.lee()}catch(e){}EXD.X=X;return X};
+  const pide=PTR.pide;PTR.pide=(t,V)=>pide(t,V)&&!EXD.cubre(t);
   const ab=AVI.abre;AVI.abre=function(...a){const r=ab.apply(AVI,a),D_=[...document.querySelectorAll('dialog[open]')].pop(),z=D_&&D_.querySelector('.fzk');if(z&&!z.dataset.r8){z.dataset.r8=1;z.append(...F.map(([,o,i,n])=>h('button',{type:'button',on:{click:()=>o.abre()}},HER.nt('i',i),h('span',null,n))))}return r};
   const ag=NTF.agenda;NTF.agenda=async(a,b)=>{const o=await ag(a,b),p=(g,k,t,i,n,x,f)=>{if(t>=a&&t<=b)o.push({g,k:'r8'+k+'|'+t,t,i,n,x:x||'',f,s:0})};
     try{const C=R5.lee(RCR.k),lim=R5.num(C.op.d,RCR.D,2),vistos=new Set();RCR.lista(C).filter(e=>!e.ok).forEach(e=>{const f=mas1(e.r.f,-lim);if(vistos.has(f))return;vistos.add(f);p('via','c',FZ.mom(f,'10:00'),'☑️','Reconfirma tu próxima reserva:',e.r.t,'r8rcr')});
