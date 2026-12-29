@@ -53,3 +53,13 @@
 - Las funciones 2 a 7 comparten un solo aviso. Sus fechas entran en `NTF.agenda`, pero quedan fuera del envío de avisos con el Atlas cerrado para que nada salga del equipo.
 - Límites: con 10 versiones guardadas a mano hay que borrar una antes de restaurar. Si al restaurar sale un país del plan, sus lugares guardados se quitan y quedan en la copia automática.
 - Para no repetirlo: los textos dentro de `alt` no se traducen solos (usa `IDM.t`); una palabra suelta como «Luz», «Garantía» o «Entregas» puede tener ya otra traducción, y «Abrir …» u «Hora de …» caen en patrones genéricos.
+
+### Revisión de la ronda 9 (Claude, PR 5)
+
+- Cuentas de la casa: al pasar una cuenta de «Pago automático» a «Pendiente» aparecían como vencidas las de meses anteriores. Ahora lo anterior queda como estaba.
+- Cuentas de la casa: elegir «Pago automático» en la lista rápida valía solo para ese mes, aunque la nota dice que vale para todos. Ahora ambos caminos usan `CSA.fija`.
+- Vales y créditos por vencer: sus palabras de búsqueda eran un emoji («💝») y no se encontraba por «millas» o «cupón».
+- Teléfono: los montos grandes se cortaban en dos líneas («$1.040.0 / 00»).
+- «Llevar a otro equipo» ya no exporta datos de viajes borrados, que en el otro equipo caían en el viaje abierto.
+- Suscripciones: con el viaje en curso ya no dice «antes de viajar». Boletas: sin montos no muestra «$0».
+- Para no repetirlo: si un dato se puede cambiar por dos caminos (formulario y lista rápida), prueba los dos; prueba los montos con pesos chilenos de siete cifras a 390 px; revisa las palabras de búsqueda de cada función nueva.
