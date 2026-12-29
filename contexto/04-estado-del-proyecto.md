@@ -63,3 +63,12 @@
 - «Llevar a otro equipo» ya no exporta datos de viajes borrados, que en el otro equipo caían en el viaje abierto.
 - Suscripciones: con el viaje en curso ya no dice «antes de viajar». Boletas: sin montos no muestra «$0».
 - Para no repetirlo: si un dato se puede cambiar por dos caminos (formulario y lista rápida), prueba los dos; prueba los montos con pesos chilenos de siete cifras a 390 px; revisa las palabras de búsqueda de cada función nueva.
+
+## Al día (29-12-2026, ronda 10, fase 1)
+
+- `sitio/` tiene **136 destinos, 1.708 lugares, 8 rankings** más la Antártida y **216 funciones**. La Fase 2 parte de esas cifras y empieza cuando este pull request esté unido a `main`.
+- Rankings nuevos: ciudades (30), playas (30) y desiertos (25), en `K-<tema>.json` y `F-<tema>-ranking.json`, con la marca `r10`. 34 lugares son nuevos y tienen identificadores como `cl-r10-santiago`.
+- «Viajar por tipo de lugar» (`R10T`) lee el campo `tipos` de cada lugar. `R10K` conecta los rankings nuevos con las fichas de país y `ACM9` tiene las cinco animaciones.
+- Cada vez que se agreguen o cambien lugares, hay que darles `tipos` y ejecutar `python3 ronda-10/genera-tipos.py` para rehacer `sitio/data/TIPOS.json`. Si un lugar nuevo se conecta con un ranking, también se suma a `R10K.X`.
+- `sitio/` tiene 392 archivos de un máximo de 480.
+- Para no repetirlo: «Lagos» ya tenía traducción propia por la ciudad, así que las claves `@@.r10t` mandan sobre la traducción general; una búsqueda larga en Google Maps puede abrir otro lugar, por eso conviene probarla; las animaciones de lo que queda bajo el borde de la pantalla deben empezar al verse.
