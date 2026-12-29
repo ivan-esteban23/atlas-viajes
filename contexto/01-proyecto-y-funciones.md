@@ -10,6 +10,8 @@ Y 5 más (186, ronda 6): Ordenar mi día (ODI), ¿Para dónde me alcanza? (ALC),
 
 Y 10 más (196 en total, ronda 7): Hora de comer (HDC), ¿En cuánto termino? (PRY), Gastos repetidos (GRP), Ritmo de tus días (RIT), Próximo traslado (PTR), Noches por resolver (NOC), Antes de cada parada (CNS), Guardados que te faltan (GCH), Intercambiar dos días (ICD) y Cuentas al volver (CVU). Ayudas en `R7`; animaciones en `ACM6`; claves `atlas-r7-*`. Las ideas descartadas y las que quedan para otra ronda están en `analisis-ronda-7.md`.
 
+Y 10 más (206 en total, ronda 8): Liberar un día (LBD), ¿Qué alcanzo a hacer? (QAL), Descanso entre días (DED), Excursión por el día (EXD), Hoja del día sin internet (HSR), Ruta sin volver atrás (RVA), Lugar en el día equivocado (LEQ), Plata realmente libre (PRL), Reconfirmar reservas (RCR) y Lecciones para el próximo viaje (LEC). Ayudas en `R8`; animaciones en `ACM7`; claves `atlas-r8-*`. `R8P` amplía «Pagos y plazos» con un aviso en «Avisos de hoy» y no cuenta como función. Las ideas descartadas y las que quedan para otra ronda están en `analisis-ronda-8.md`.
+
 ## 2. De qué trata el proyecto
 
 - Es una guía de viajes personal, en una sola página web: **136 destinos** de todos los continentes, más la Antártida, y cinco rankings (islas, montañas y treks, castillos con gótico y museos, termas, música y vinilos).

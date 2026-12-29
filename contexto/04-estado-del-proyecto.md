@@ -34,3 +34,12 @@
 - Claude corrigió en la ronda 7: «Hora de comer» avisaba que no quedaba rato para almorzar aunque ya había pasado un rato libre ese día; en «Cuentas al volver», una cuenta marcada como cerrada seguía cerrada aunque cambiara el monto o aparecieran otros gastos repetidos; los botones de «Guardados que te faltan» se estiraban en el teléfono.
 - Para no repetirlo: un aviso de «no queda tiempo» debe mirar también lo que ya pasó del día; la marca de una tarea con monto debe incluir el monto; al terminar una ronda, actualiza el número de funciones en `AGENTS.md`, `README.md` y `contexto/`.
 - Lo que estuvo bien y conviene repetir: el análisis previo, el inglés completo, deshacer exacto y ventanas que funcionan sin plan, sin fecha y sin internet.
+
+## Al día (29-12-2026, ronda 8)
+
+- `sitio/` tiene **206 funciones**. La siguiente ronda parte de 206.
+- Nuevas: Liberar un día, ¿Qué alcanzo a hacer?, Descanso entre días, Excursión por el día, Hoja del día sin internet, Ruta sin volver atrás, Lugar en el día equivocado, Plata realmente libre, Reconfirmar reservas y Lecciones para el próximo viaje.
+- Ampliación sin contar: los plazos de «Pagos y plazos» que vencen hoy o mañana, y los pagos vencidos hace hasta 7 días, aparecen en «Avisos de hoy».
+- Las lecciones guardadas viven solo en el equipo (`atlas-r8-lecciones`) y no pasan a otro equipo con la copia cifrada.
+- Claude corrigió en la ronda 8: «Descanso entre días» mostraba «undefined» y no podía cambiar la hora si el último plan era una actividad propia (`R8.ocupa` pisaba el campo `a`, que guarda la actividad); «Próximo traslado» avisaba «cambias de ciudad» en un día que «Excursión por el día» ya reconocía como ida y vuelta desde el mismo alojamiento; «Hoja del día» mostraba los planes desordenados si sus horas no seguían el orden de la lista; «Descanso entre días» y «Preparar mañana» tomaban el primer plan de la lista y no el más temprano; «Ruta sin volver atrás» avisaba aunque ya hubiera alojamiento reservado en esos días.
+- Para no repetirlo: prueba siempre con actividades propias y reservas, no solo con lugares; no reutilices los campos `p`, `a`, `r` y `h` de un plan para otra cosa; dos avisos no pueden contradecirse, así que revisa los de rondas anteriores al crear uno nuevo; la lista de un día no siempre está en orden de hora, así que ordénala antes de usar «el primero» o de mostrarla.
