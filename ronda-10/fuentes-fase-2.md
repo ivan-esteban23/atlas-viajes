@@ -152,3 +152,74 @@ Las imágenes de Kolombangara, Tetepare, Tofua y Ebeye son vistas desde el espac
 **Sin foto libre que muestre el lugar (24):** Rendezvous Bay (AG); Aldea de Laya (BT); fRUITYSHOP Record Store (CN); Gagil-Tamil (Yap) (FM); Tenzan Tōji-kyō (JP); Disk Union Shinjuku (JP); Anse Cochon: snorkel y naufragio (LC); Lago Anony (MG); Arno y Maloelap: atolones locales (MH); Gorges de la Falaise (MQ); Maalhos (MV); Ballenas jorobadas y delfines (NU); Cueva Vaikona (NU); Anaana Cave Hike (NU); Mapu Lookout (NU); Isla Kiriwina y las Trobriand (PG); Munda: pecios y arrecifes (SB); ZudRangMa Records (TH); Isla Fafa (TO); Playa de Ha'atafu (TO); Thap Ba Hot Spring y barro mineral (VN); Cueva del Milenio (VU); Barrio Moto Moto en Mbala (ZM); Poblado cultural Chapungu (ZW). En Dhigurah tampoco apareció una mejor que la actual.
 
 Las de «También valen la pena» y las de las tres montañas nuevas son copias reducidas de fotos que el Atlas ya tenía en cada país, con el mismo autor, licencia y enlace. Fernando de Noronha, Huayhuash, Monte Kenia y Drakensberg usan la foto que ya tenían en su ranking.
+
+
+## Segundo grupo: Centroamérica y Caribe (leídas el 29-12-2026)
+
+| Lugar | Fuente |
+| --- | --- |
+| Oranjestad (AW) | <https://en.wikipedia.org/wiki/Oranjestad,_Aruba> |
+| Palm Beach (AW) | <https://en.wikipedia.org/wiki/Palm_Beach,_Aruba> |
+| Playa Arashi (AW) | <https://en.wikipedia.org/wiki/Arashi_Beach> |
+| Rocas de Casibari y Ayo (AW) | <https://en.wikipedia.org/wiki/Ayo_Rock_Formations> |
+| Capilla Alto Vista (AW) | <https://en.wikipedia.org/wiki/Alto_Vista_Chapel> |
+| San Nicolás y sus murales (AW) | <https://en.wikipedia.org/wiki/San_Nicolaas> |
+| Abadía de San Nicolás (BB) | <https://en.wikipedia.org/wiki/St_Nicholas_Abbey> |
+| Oistins (BB) | <https://en.wikipedia.org/wiki/Oistins> |
+| Playa Crane (BB) | <https://en.wikipedia.org/wiki/Crane_Bay,_Barbados> |
+| Speightstown (BB) | <https://en.wikipedia.org/wiki/Speightstown> |
+| Barranco Welchman Hall (BB) | <https://www.sandals.co.uk/blog/welchman-hall-gully-barbados/> |
+| Bimini (BS) | <https://en.wikivoyage.org/wiki/Bimini> |
+| Parque Nacional Lucayan (BS) | <https://en.wikipedia.org/wiki/Lucayan_National_Park> |
+| Cat Island y el monte Alvernia (BS) | <https://en.wikipedia.org/wiki/Cat_Island,_Bahamas> |
+| Parque Nacional Inagua (BS) | <https://en.wikipedia.org/wiki/Inagua_National_Park> |
+| Cayo Caulker (BZ) | <https://en.wikivoyage.org/wiki/Caye_Caulker> |
+| Altun Ha (BZ) | <https://en.wikipedia.org/wiki/Altun_Ha> |
+| Placencia (BZ) | <https://en.wikivoyage.org/wiki/Placencia> |
+| San Ignacio y Cahal Pech (BZ) | <https://en.wikivoyage.org/wiki/San_Ignacio_(Belize)> |
+| Volcán Poás (CR) | <https://ticotimes.net/2026/11/22/costa-rica-poas-rincon-de-la-vieja-volcano-activity-2026> |
+| Cahuita (CR) | <https://en.wikivoyage.org/wiki/Cahuita> |
+| Parque Christoffel (CW) | <https://en.wikipedia.org/wiki/Christoffelpark> |
+| Museo Kura Hulanda (CW) | <https://en.wikipedia.org/wiki/Kura_Hulanda_Museum> |
+| Pietermaai (CW) | <https://en.wikipedia.org/wiki/Pietermaai> |
+| Playa Cas Abao (CW) | <https://www.sandals.com/blog/cas-abao-beach-curacao/> |
+| Playa Porto Mari (CW) | <https://www.fodors.com/world/caribbean/curacao/things-to-do/sights/reviews/playa-portomari-449633> |
+| Punta Cana y Bávaro (DO) | <https://en.wikipedia.org/wiki/Punta_Cana> |
+| Cabarete (DO) | <https://en.wikivoyage.org/wiki/Cabarete> |
+| Jarabacoa (DO) | <https://en.wikipedia.org/wiki/Jarabacoa> |
+| Altos de Chavón (DO) | <https://en.wikipedia.org/wiki/Altos_de_Chav%C3%B3n> |
+| Quiriguá (GT) | <https://en.wikipedia.org/wiki/Quirigu%C3%A1> |
+| Mercado de Chichicastenango (GT) | <https://en.wikipedia.org/wiki/Chichicastenango> |
+| Quetzaltenango (Xela) (GT) | <https://en.wikipedia.org/wiki/Quetzaltenango> |
+| Isla de Flores (GT) | <https://en.wikipedia.org/wiki/Flores,_El_Pet%C3%A9n> |
+| Comayagua (HN) | <https://en.wikipedia.org/wiki/Comayagua> |
+| Punta Sal (Parque Jeannette Kawas) (HN) | <https://en.wikipedia.org/wiki/Jeanette_Kawas_National_Park> |
+| Refugio Cuero y Salado (HN) | <https://www.audleytravel.com/honduras/things-to-do/cuero-y-salado-wildlife-refuge> |
+| Parque Nacional La Tigra (HN) | <https://en.wikipedia.org/wiki/La_Tigra_National_Park> |
+| Parque Nacional Celaque (HN) | <https://en.wikipedia.org/wiki/Celaque_National_Park> |
+| Port Antonio (JM) | <https://en.wikipedia.org/wiki/Port_Antonio> |
+| Port Royal (JM) | <https://en.wikipedia.org/wiki/Port_Royal> |
+| Casa Rose Hall (JM) | <https://rosehall.com/ufaq/what-are-the-costs-of-the-tour-tickets/> |
+| Balsas del río Martha Brae (JM) | <https://www.jamaicaobserver.com/2025/12/05/rafting-resume-martha-brae/> |
+| León (NI) | <https://en.wikipedia.org/wiki/Le%C3%B3n,_Nicaragua> |
+| San Juan del Sur y La Flor (NI) | <https://en.wikipedia.org/wiki/San_Juan_del_Sur> |
+| Mercado de Artesanías de Masaya (NI) | <https://en.wikipedia.org/wiki/Masaya> |
+| Islas Solentiname (NI) | <https://en.wikipedia.org/wiki/Solentiname_Islands> |
+| El Castillo y el río San Juan (NI) | <https://en.wikipedia.org/wiki/Fortress_of_the_Immaculate_Conception> |
+| Parque Nacional Soberanía (PA) | <https://en.wikipedia.org/wiki/Soberan%C3%ADa_National_Park> |
+| Portobelo (PA) | <https://whc.unesco.org/en/list/135/> |
+| El Valle de Antón (PA) | <https://en.wikipedia.org/wiki/El_Valle_de_Ant%C3%B3n> |
+| Ponce (PR) | <https://en.wikipedia.org/wiki/Ponce,_Puerto_Rico> |
+| Faro Los Morrillos, Cabo Rojo (PR) | <https://en.wikipedia.org/wiki/Los_Morrillos_Light> |
+| Rincón (PR) | <https://en.wikipedia.org/wiki/Rinc%C3%B3n,_Puerto_Rico> |
+| La Parguera (PR) | <https://www.discoverpuertorico.com/profile/la-parguera-bioluminescent-bay> |
+| Suchitoto (SV) | <https://en.wikipedia.org/wiki/Suchitoto> |
+| Centro histórico de San Salvador (SV) | <https://en.wikipedia.org/wiki/San_Salvador> |
+| El Boquerón (SV) | <https://en.wikipedia.org/wiki/San_Salvador_(volcano)> |
+| Playa Las Flores y El Cuco (SV) | <https://visitcentroamerica.com/en/visitar/playa-las-flores> |
+
+Seguridad: avisos de GOV.UK de Guatemala, Honduras, Nicaragua, Jamaica y Cuba (28-12-2026). Cuba: también la recomendación de EASA sobre su espacio aéreo, vigente hasta el 4-1-2027.
+
+Sin confirmar: horarios y precios actuales, el estado del Museo Kura Hulanda (CW) y si volvieron las balsas de Martha Brae (JM) tras el huracán Melissa. Las fichas piden confirmarlo. Las Cavernas de Camuy (PR) no se agregaron porque estaban cerradas.
+
+Ubicaciones confirmadas: artículo de Wikipedia de cada lugar, en `ronda-10/fase-2/ubicaciones.py`.
