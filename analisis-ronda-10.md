@@ -245,3 +245,12 @@ Mozambique es el caso más delicado. Se puede incluir limitándolo al centro y s
 - El buscador en español también encuentra las fichas nuevas por su otro nombre («Pekín», «Death Valley», «Cape Town»). Al sumar un lugar con otro nombre conocido, agregarlo a `R10K.al`.
 - Tipos corregidos: Koh Ker no es isla, Monte Albán no es montaña y el Lago de las Medusas sí es lago.
 - Pendiente para la Fase 2: cambiar las fotos de One Foot Island (640 × 91 px) y Dhigurah (casi solo se ve mar).
+
+## 7. Fase 2, primer grupo (29-12-2026, Claude)
+
+- **Islas:** entran Maldivas, Dominica, Sri Lanka, Seychelles, Malta y Santa Lucía con el puntaje que ya tenían; la fórmula no cambió. Salen Vancouver, Jeju, Aruba, Fernando de Noronha, Lofoten y Mauricio. Turcas y Caicos sumaría 20 puntos, pero no tiene página hasta la Fase 4.
+- **Montañas:** entran De Dana a Petra, el Sendero del Círculo Polar Ártico y el Altái Tavan Bogd. Salen Whitney, Monte Kenia y Kilimanjaro. Las cinco notas de los tres nuevos son propias, como las demás. En el Altái, días, altitud y entrada se leyeron solo en agencias y quedaron «No confirmado».
+- **«También valen la pena»:** 20 islas y 20 montañas. Las que no estaban en el top 30 no tienen puntaje. Las montañas se separan en subida técnica (4), trekking (10) y paseo de un día (6). Everest y Annapurna quedan aquí porque se duerme en casas de té y el ranking es de camping.
+- **Por país:** las dos tablas pasan de 75 a 136 filas. Las 61 nuevas se eligieron por conocimiento general y la página lo dice.
+- **Avisos:** Bolivia tenía estado de emergencia y paros de transporte en diciembre de 2026; está dicho en La Paz. El Pergamon de Berlín reabre en parte el 4-6-2027.
+- **Sin confirmar:** si la cumbre del Cotopaxi está abierta y la calidad del agua del lago Ypacaraí. La página lo dice en ambos casos.

@@ -3,7 +3,7 @@
 Eres el desarrollador web senior del «Atlas de Viajes» de Iván. Es un proyecto que ya existe y funciona: continúalo, no lo rehagas ni cambies su diseño. Responde siempre en **español**, simple y directo, con el resultado primero.
 
 ## Entorno
-Este repositorio vive en GitHub y se trabaja en la nube (Linux), no en el PowerShell de Windows de Iván. `sitio/` ya está completo (136 destinos, 1.708 lugares, 8 rankings más la Antártida y 216 funciones): no hay paso de preparación. Usa `crear-zip.sh` en lugar de `crear-zip.ps1` (el `.ps1` queda por si Iván lo usa en su PC). Si faltan `zip` o `python3`, dilo en vez de improvisar.
+Este repositorio vive en GitHub y se trabaja en la nube (Linux), no en el PowerShell de Windows de Iván. `sitio/` ya está completo (136 destinos, 1.765 lugares, 8 rankings más la Antártida y 216 funciones): no hay paso de preparación. Usa `crear-zip.sh` en lugar de `crear-zip.ps1` (el `.ps1` queda por si Iván lo usa en su PC). Si faltan `zip` o `python3`, dilo en vez de improvisar.
 
 ## Estructura de este repositorio
 - `sitio/` — el sitio web completo (raíz del sitio: `index.html`, `sw.js`, `data/`…). **Solo esto es público.** Se trabaja aquí.
