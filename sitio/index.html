@@ -1851,6 +1851,157 @@ li>a.lnk,p.nota2>a.lnk:only-child,.rk details.cred a{display:inline-block;paddin
 .orq{padding:0 14px;gap:6px;font-size:14px}
 .orq span{display:inline}
 }
+/* ===== ronda 6: ordenar el día, presupuesto, comparar, en la calle y película ===== */
+.r6d .r6g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0;align-items:end}
+.r6d .r6g .field{min-width:0;margin:0}
+.r6d .r6g .r6w{grid-column:1/-1}
+.r6map{position:relative;border-radius:20px;overflow:hidden;background:var(--sea);margin:12px 0;isolation:isolate}
+.r6map svg{display:block;width:100%;height:auto}
+.r6map .r6tie{fill:var(--land);stroke:var(--landline);stroke-width:1px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.r6map .r6rej{stroke:var(--landline);stroke-width:1;opacity:.45;fill:none}
+.r6map .r6old{fill:none;stroke:var(--mut);stroke-width:2.5;stroke-dasharray:6 7;stroke-linejoin:round;opacity:.7}
+.r6map .r6rut{fill:none;stroke:var(--ac);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.r6map .r6pt circle{fill:var(--ac);stroke:var(--card);stroke-width:3}
+.r6map .r6pt.fi circle{fill:var(--ink)}
+.r6map .r6pt.ot circle{fill:var(--mut)}
+.r6map .r6pt text{fill:var(--card);font:700 15px var(--sf);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.r6map .r6esc{fill:var(--mut);font:600 14px var(--sf)}
+.r6map .r6cer{fill:var(--mut);opacity:.4}
+.r6map .r6reg{fill:none;stroke:var(--mut);stroke-width:2}
+.r6map .r6nor{position:absolute;right:12px;top:10px;font:700 12px/1 var(--sf);color:var(--mut);pointer-events:none}
+.r6dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.r6dos .r6map{position:sticky;top:0}
+.r6lis{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
+.r6lis li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--fill);border-radius:16px;padding:8px 10px}
+.r6lis li.ext{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.r6n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:var(--card);font:700 15px/1 var(--sf);font-style:normal;overflow:hidden}
+.r6n.fi{background:var(--ink)}
+.r6n>span{display:block}
+.r6lis b{display:block;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.r6lis small{display:flex;flex-wrap:wrap;gap:0 8px;color:var(--mut);font-size:13.5px}
+.r6lis small .lnk{font-size:13.5px;min-height:28px}
+.r6lock{min-width:44px;min-height:44px;border:0;border-radius:50%;background:var(--card);font-size:17px;padding:0}
+.r6lock[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.r6cif{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.r6cif>div{flex:1 1 110px;background:var(--fill);border-radius:16px;padding:10px 14px;display:grid}
+.r6cif span{color:var(--mut);font-size:14px}
+.r6cif b{font:700 22px/1.25 var(--sf);font-variant-numeric:tabular-nums}
+.r6cif .bien b{color:var(--ok)}
+.r6avi{background:var(--fill);border-radius:16px;padding:12px 16px;margin:12px 0;font-size:15px;line-height:1.45;border-left:4px solid var(--ac)}
+.r6avi p{margin:0}.r6avi p+p{margin-top:4px}
+.r6map .r6on{fill:var(--ac);stroke:var(--card);stroke-width:.35}
+.r6map .r6on.sel{fill:var(--ink)}
+.r6map circle.r6on{stroke-width:.8}
+.r6cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;margin:14px 0 8px}
+.r6cab h4{margin:0}
+.r6res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
+.r6res .r5c{margin:0;align-content:start}
+.r6res .r5c.sel{box-shadow:inset 0 0 0 2px var(--ac)}
+.r6res .r5h>b{display:flex;align-items:center}
+.r6bar{height:8px;border-radius:99px;background:var(--card);overflow:hidden}
+.r6bar i{display:block;height:100%;border-radius:99px;background:var(--ac);transform-origin:left}
+.r6par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end}
+.r6par .field{min-width:0;margin:0}
+.r6lado{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:14px}
+.r6lado>div{display:grid;gap:6px;min-width:0;align-content:start}
+.r6lado>div:first-child{text-align:right;justify-items:end}
+.r6lado>div:last-child{justify-items:start}
+.r6lado .r6fo{width:100%;aspect-ratio:16/6;border-radius:16px;background:var(--fill) center/cover}
+.r6lado b{font:700 20px/1.2 var(--sf);overflow-wrap:anywhere}
+.r6fila{border-top:1px solid var(--line);padding:14px 0}
+.r6fila h4{margin:0 0 8px;text-align:center;font-size:15px;color:var(--mut);font-weight:600}
+.r6esp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.r6esp>div{display:grid;gap:6px;align-content:start;min-width:0;overflow-wrap:anywhere;font-size:15px;line-height:1.4}
+.r6esp>div:first-child{text-align:right;justify-items:end;padding-right:4px}
+.r6esp>div:last-child{justify-items:start;padding-left:4px}
+.r6esp strong{font:700 19px/1.25 var(--sf);font-variant-numeric:tabular-nums}
+.r6esp p,.r6esp .lt{margin:0}
+.r6esp .r6b{width:100%;height:12px;display:flex;background:var(--fill);border-radius:99px;overflow:hidden;margin:0 -4px 0 0}
+.r6esp>div:first-child .r6b{justify-content:flex-end;border-radius:99px 0 0 99px;width:calc(100% + 4px)}
+.r6esp>div:last-child .r6b{border-radius:0 99px 99px 0;margin:0 0 0 -4px;width:calc(100% + 4px)}
+.r6b i{display:block;height:100%;background:var(--ac);transform-origin:left center;border-radius:0 99px 99px 0}
+.r6esp>div:first-child .r6b i{transform-origin:right center;border-radius:99px 0 0 99px}
+.r6esp small{color:var(--mut);font-size:13.5px}
+.r6esp details{margin:0;max-width:100%}
+.r6esp summary{font-size:14px;min-height:36px;color:var(--ac)}
+.r6esp>div:first-child summary{justify-content:flex-end}
+.r6esp ul{margin:0;padding:0;list-style:none;font-size:13.5px}
+.r6esp li{margin:4px 0}
+.r6esp .gub{margin:0;font-size:14px}
+.r6mes{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;width:100%}
+.r6mes i{height:10px;border-radius:3px;background:var(--fill)}
+.r6mes i.on{background:var(--ac)}
+.r6mes i.ya{box-shadow:0 0 0 1.5px var(--ink)}
+.r6d.r6big{width:min(1180px,calc(100vw - 24px));max-width:none}
+.r6cg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}.r6cg>div{min-width:0}.r6cm .r6map{margin-top:10px}
+.r6calle{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin:10px 0 18px}
+.r6ring{position:relative;width:240px;height:240px;flex:none}
+.r6ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+.r6ring circle{fill:none;stroke-width:12}
+.r6ring .f{stroke:var(--fill)}
+.r6ring .v{stroke:var(--ac);stroke-linecap:round}
+.r6ring.ojo .v{stroke:var(--warn)}
+.r6ring>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:30px}
+.r6ring small{font:600 16px/1.3 var(--sf);color:var(--mut)}
+.r6ring strong{font:700 46px/1.15 var(--sf);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.r6ring.lg strong{font-size:32px}
+.r6ring span{font:600 18px/1.3 var(--sf);color:var(--mut)}
+.r6info{display:grid;gap:10px;min-width:0}
+.r6info .r6et{font:600 18px/1.3 var(--sf);color:var(--ac);display:flex;gap:10px;flex-wrap:wrap}
+.r6info .r6tit{font:700 clamp(30px,5vw,52px)/1.1 var(--sf);letter-spacing:-.03em;overflow-wrap:anywhere}
+.r6info .r6dir{margin:0;font:500 clamp(20px,2.6vw,28px)/1.3 var(--sf);overflow-wrap:anywhere;white-space:pre-line}
+.r6info .r6dir small{display:block;font:600 14px/1.4 var(--sf);color:var(--mut)}
+.r6info .links{margin:4px 0 0}
+.r6info .btn{min-height:52px;font-size:17px;padding:10px 20px}
+.r6nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.r6nav .links{margin:0}
+.r6cine{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.r6cine .r6map{margin:0;min-height:400px}
+.r6cine .r6map svg{position:absolute;inset:0;width:100%;height:100%}
+.r6map .r6vis{fill:color-mix(in srgb,var(--ac) 22%,var(--land))}
+.r6map .r6lab{fill:var(--ink);stroke:var(--card);stroke-width:4px;paint-order:stroke;stroke-linejoin:round;font:700 16px var(--sf);text-anchor:middle}
+.r6map .r6halo{fill:var(--ac);opacity:.25;transform-box:fill-box;transform-origin:center}
+.r6esc2{display:grid;gap:10px;align-content:start;min-width:0}
+.r6foto{position:relative;border-radius:20px;overflow:hidden;background:var(--fill);aspect-ratio:4/3}
+.r6foto img{width:100%;height:100%;object-fit:cover;display:block}
+.r6esc2 h4{margin:0;font:700 28px/1.15 var(--sf);letter-spacing:-.02em;overflow-wrap:anywhere}
+.r6esc2 p{margin:0}
+.r6nota{white-space:pre-line;overflow-wrap:anywhere;font-size:17px;line-height:1.5;max-height:11em;overflow:auto}
+.r6prog{height:6px;border-radius:99px;background:var(--fill);overflow:hidden;margin:14px 0 10px}
+.r6prog i{display:block;height:100%;background:var(--ac);transform-origin:left}
+.r6pie{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.r6pie .links{margin:0}
+@media(max-width:1000px){.r6cg{grid-template-columns:minmax(0,1fr);gap:0}.r6cm .r6map{max-width:560px}}
+@media(max-width:760px){
+  .r6d .r6g{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .r6dos,.r6cine,.r6calle{grid-template-columns:minmax(0,1fr)}
+  .r6dos .r6map{position:relative}
+  .r6calle{justify-items:center;gap:14px;text-align:center}
+  .r6info,.r6info .links,.r6info .r6et{justify-content:center;justify-items:center}
+  .r6ring{width:210px;height:210px}.r6ring strong{font-size:42px}.r6ring.lg strong{font-size:30px}
+  .r6cine .r6map{min-height:230px}
+  .r6d.r6big{width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
+}
+@media(max-width:600px){
+  .r6esp strong{font-size:16px}.r6esp>div{font-size:14px}.r6lado b{font-size:17px}
+  .r6par{gap:8px}.r6cif b{font-size:19px}.r6cif>div{flex-basis:80px;padding:8px 10px}
+  .r6info .btn{flex:1 1 auto;justify-content:center}
+}
+.r6map .r6fx{vector-effect:non-scaling-stroke}
+.r6map .r6dot{fill:var(--card);stroke:var(--ac);stroke-width:3}
+.r6map .r6dot.ya{fill:var(--ac);stroke:var(--card)}
+.r6map .r6lab{font-size:20px}
+.r6pas{align-items:center}
+.r6ed{margin-top:12px}.r6ed textarea{width:100%;box-sizing:border-box}
+.r6esc2 .links{margin:0}
+.r6esc2 .reu{margin:0}
+.r6d .r6g .field select,.r6par select{text-overflow:ellipsis}
+.r6d summary{cursor:pointer}
+.r6lado b .bfn,.r6lado .bfn{margin:0}
+.r6cine{min-height:480px}
+.r6foto{aspect-ratio:16/10}
+.r6lado,.r6cab,.r6avi{scroll-margin-top:16px}
+@media(max-width:760px){.r6cine{min-height:0}.r6cine .r6map{min-height:190px}.r6map .r6lab{font-size:28px;stroke-width:6px}.r6foto{aspect-ratio:16/9}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 </head>
@@ -2264,13 +2415,14 @@ function setCol(k){const c=RCOL[k]||RCOL.atlas;root.style.setProperty('--rl',c[0
 function regCol(){const t=S.tab;setCol(t==='rankings'?(RK.t==='antartida'?'antartida':'atlas'):['mundo','confirmar','viaje'].includes(t)?'atlas':contOf((byCode[S.c]||{}).reg))}
 
 const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-function mejorEpoca(){
-  const t={P:0,V:0,O:0,I:0};PL.forEach(p=>{for(const k in t)t[k]+=(p.est&&p.est[k])||0});
-  const mx=Math.max(...Object.values(t)),ks=Object.keys(t).filter(k=>t[k]>=mx*.85),on=Array(12).fill(false),es=D.est.filter(e=>ks.includes(e.k));
-  if(!mx||ks.length===4||!es.length)return['Todo el año','Sin una estación claramente mejor'];
+/* sin argumento usa el país abierto; el tercero son los meses marcados */
+function mejorEpoca(d){
+  const t={P:0,V:0,O:0,I:0};(d?d.places:PL).forEach(p=>{for(const k in t)t[k]+=(p.est&&p.est[k])||0});
+  const mx=Math.max(...Object.values(t)),ks=Object.keys(t).filter(k=>t[k]>=mx*.85),on=Array(12).fill(false),es=(d||D).est.filter(e=>ks.includes(e.k));
+  if(!mx||ks.length===4||!es.length)return['Todo el año','Sin una estación claramente mejor',Array(12).fill(true)];
   es.forEach(e=>{const [a,b]=e.m.split(' a ').map(x=>MES.indexOf(x));for(let i=a,n=0;n<12;i=(i+1)%12,n++){on[i]=true;if(i===b)break}});
   const out=[];for(let i=0;i<12;i++)if(on[i]&&!on[(i+11)%12]){let j=i;while(on[(j+1)%12]&&(j+1)%12!==i)j=(j+1)%12;out.push(i===j?MES[i]:MES[i]+' a '+MES[j])}
-  const s=out.join(' y ');return[s[0].toUpperCase()+s.slice(1),es.map(e=>e.n.replace(/ en Chile/,'').toLowerCase()).join(' y ').replace(/ y (?=.* y )/,', ').replace(/ y i/,' e i').replace(/^./,x=>x.toUpperCase())]}
+  const s=out.join(' y ');return[s[0].toUpperCase()+s.slice(1),es.map(e=>e.n.replace(/ en Chile/,'').toLowerCase()).join(' y ').replace(/ y (?=.* y )/,', ').replace(/ y i/,' e i').replace(/^./,x=>x.toUpperCase()),on]}
 /* portada grande (data/H-XX.json): primero se ve la foto liviana y se cambia al llegar la grande */
 const HB={};
 async function portada(c){
@@ -12283,6 +12435,432 @@ const ENC={
   salta(e){if(e)e.scrollIntoView({behavior:MOV.quieto()?'auto':'smooth',block:'start'})}
 };
 
+/* ===== Ronda 6: cinco funciones con su animación. Amplían lo que ya había (ARM, RUD, HAL, HOY, VIA y ALB).
+   Lo guardado no cambia solo: cada función usa su propia clave y únicamente «Ordenar mi día» toca el plan, cuando la persona lo aplica ===== */
+const ACM5={
+  an(e,K,o,id){return e.animate(K,Object.assign({duration:420,easing:MOV.curva},o,{id:'acm5-'+id}))},
+  /* 1. la parada cambia de número: el nuevo entra desde arriba o desde abajo */
+  numero(e,de,a,i){
+    if(MOV.quieto())return;
+    if(!e||de===a)return;
+    ACM5.an(e,[{transform:`translateY(${a<de?14:-14}px)`,opacity:0},{transform:'none',opacity:1}],{duration:380,delay:120+Math.min(i,10)*50,fill:'backwards'},'numero')},
+  mueve(e,dy){
+    if(MOV.quieto())return;
+    if(e&&Math.abs(dy)>2)ACM5.an(e,[{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:520,easing:MOV.res},'mueve')},
+  /* la ruta se vuelve a dibujar de la primera parada a la última */
+  ruta(e){
+    if(MOV.quieto())return;
+    if(!e)return;e.setAttribute('pathLength','100');e.style.strokeDasharray='100';
+    const a=ACM5.an(e,[{strokeDashoffset:'100'},{strokeDashoffset:'0'}],{duration:900,delay:150,easing:'ease-in-out',fill:'backwards'},'ruta');a.onfinish=a.oncancel=()=>{e.style.strokeDasharray=''}},
+  /* 2. los países que calzan se encienden uno tras otro */
+  enciende(L){
+    if(MOV.quieto())return;
+    const p=Math.min(40,900/(L.length||1));L.forEach((e,i)=>ACM5.an(e,[{opacity:0},{opacity:1}],{duration:450,delay:150+i*p,easing:'ease-out',fill:'backwards'},'enciende'))},
+  /* 3. las barras crecen desde el centro hacia cada lado */
+  barras(L){
+    if(MOV.quieto())return;
+    L.forEach((e,i)=>ACM5.an(e,[{transform:'scaleX(0)'},{transform:'none'}],{duration:700,delay:100+Math.floor(i/2)*90,fill:'backwards'},'barras'))},
+  /* 4. el anillo parte lleno y se vacía hasta lo que queda */
+  anillo(e,f){
+    if(MOV.quieto())return;
+    if(e)ACM5.an(e,[{strokeDashoffset:'0'},{strokeDashoffset:String(100-f*100)}],{duration:1100,delay:150,fill:'backwards'},'anillo')},
+  /* 5. cada escena de la película entra con un acercamiento suave */
+  escena(t,f,ms){
+    if(MOV.quieto())return;
+    [...t.children].filter(e=>!e.contains(f)).forEach((e,i)=>ACM5.an(e,[{transform:'translateY(10px)',opacity:0},{transform:'none',opacity:1}],{duration:450,delay:i*60,fill:'backwards'},'escena'));
+    if(f){ACM5.an(f.parentNode,[{opacity:0},{opacity:1}],{duration:500},'escena');ACM5.an(f,[{transform:'scale(1.08)'},{transform:'none'}],{duration:ms,easing:'ease-out'},'acerca')}},
+  avance(e,ms,a,b){
+    if(MOV.quieto())return null;
+    return ACM5.an(e,[{transform:`scaleX(${a})`},{transform:`scaleX(${b})`}],{duration:ms,easing:'linear'},'avance')}
+};
+
+/* ayudas comunes de la ronda 6 */
+const R6={
+  K:['r6-orden','r6-alcanza','r6-compara','r6-calle','r6-pelicula'],
+  ent:(v,a,b,d)=>Number.isInteger(v)&&v>=a&&v<=b?v:d,
+  mes:v=>R6.ent(v,0,11,HER.esF(PLAN.ini)?+PLAN.ini.slice(5,7)-1:HAL.f.m),
+  nv:v=>R6.ent(v,0,2,R6.ent(S.lv,0,2,1)),
+  meses(v,fn){const s=h('select',{on:{change:()=>fn&&fn(+s.value)}},...MES.map((m,i)=>h('option',{value:i},m[0].toUpperCase()+m.slice(1))));s.value=v;return s},
+  niveles(v,fn){const s=h('select',{on:{change:()=>fn&&fn(+s.value)}},...LVN.map((n,i)=>h('option',{value:i},n)));s.value=v;return s},
+  /* pesos chilenos, sin tocar la moneda elegida en el resto del Atlas */
+  clp:v=>IDM.l==='es'?'$'+Math.round(v).toLocaleString('es-CL'):'CLP '+Math.round(v).toLocaleString('en-US'),
+  mil:u=>Math.round(u*S.rates.USD/1000)*1000,
+  lee1(s){s=String(s).trim().replace(/^\$|^clp/i,'').replace(/\s/g,'');if(!s)return 0;if(!/^\d{1,3}([.,]\d{3})*$|^\d+$/.test(s))return NaN;return +s.replace(/[.,]/g,'')},
+  dia(t,cl,...x){const d=DZ.dia(t,...x);d.classList.add('r6d');if(cl)d.classList.add(cl);return d},
+  /* accesos a vuelos y bancos que pide cada función nueva */
+  pie(c,f){return h('div',{class:'r6pie'},h('div',{class:'links'},HER.btn('🛫 Buscar un vuelo (Skyscanner / LATAM)',()=>R6.vuelo(typeof c==='function'?c():c,f),'ghost sm'),HER.btn('🏛️ Tus bancos (Falabella / Chile)',()=>BNK.abre(),'ghost sm')))},
+  async vuelo(c,f){if(!c)return BVU.abre();try{await MNO.lee()}catch(e){return BVU.abre()}const o=MNO.J[c];if(!o||c===SCL.c)return BVU.abre();BVU.abre({a:{c:SCL.c,n:SCL.n,lat:SCL[0],lng:SCL[1]},b:{c,n:o.n,lat:o.la,lng:o.lo},f})},
+  fuente:t=>h('p',{class:'nota2'},h('span',null,'Fuente:'),HER.nt('span',' '),h('span',null,t)),
+  mapa:(q,t)=>h('a',{class:'lnk',href:maps(q),target:'_blank',rel:'noopener'},t||'Maps'),
+  txt:(tag,s,a)=>sv(tag,{'data-nt':'',...a},document.createTextNode(s)),
+  /* esquema de las paradas, ajustado a su distancia real aunque estén a pocas cuadras */
+  esquema(P,o={}){
+    const W=480,H=o.alto||360,m=52,L=P.filter(p=>p.lat!=null);if(!L.length)return null;
+    const la=L.map(p=>p.lat),lo=L.map(p=>p.lng),gi=Math.max(...lo)-Math.min(...lo)>180,ln=v=>gi&&v<0?v+360:v,c0=(Math.min(...la)+Math.max(...la))/2,k=Math.cos(c0*Math.PI/180),
+      X=L.map(p=>ln(p.lng)*k),Y=L.map(p=>-p.lat),cx=(Math.min(...X)+Math.max(...X))/2,cy=(Math.min(...Y)+Math.max(...Y))/2,
+      z=Math.min((W-2*m)/Math.max(Math.max(...X)-Math.min(...X),o.min||.004),(H-2*m)/Math.max(Math.max(...Y)-Math.min(...Y),o.min||.004)),
+      Q=new Map(L.map((p,i)=>[p.id,[W/2+(X[i]-cx)*z,H/2+(Y[i]-cy)*z]])),pts=A=>A.filter(p=>Q.has(p.id)).map(p=>Q.get(p.id).map(v=>v.toFixed(1)).join()).join(' ');
+    const s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':o.t||'Mapa de la ruta'});
+    let g='';for(let i=60;i<W;i+=60)g+=`M${i},0V${H}`;for(let i=60;i<H;i+=60)g+=`M0,${i}H${W}`;s.append(sv('path',{d:g,class:'r6rej'}));
+    (o.cerca||[]).forEach(p=>{const x=W/2+(ln(p.lng)*k-cx)*z,y=H/2+(-p.lat-cy)*z;if(x>8&&x<W-8&&y>8&&y<H-8)s.append(sv('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:6,class:'r6cer'}))});
+    if(o.antes)s.append(sv('polyline',{points:pts(o.antes),class:'r6old'}));
+    const r=sv('polyline',{points:pts(L),class:'r6rut'});s.append(r);
+    /* los puntos encimados se separan un poco para poder leer su número */
+    const U=[],T=[];const sep=L.some(p=>p.gr)?42:34;L.forEach((p,i)=>{const[x0,y0]=Q.get(p.id);let x=x0,y=y0;for(let n=0;n<40&&U.some(u=>Math.hypot(u[0]-x,u[1]-y)<sep);n++){const r=sep*(1+Math.floor(n/8)*.7),g=n*Math.PI/4+.4;x=x0+r*Math.cos(g);y=y0+r*Math.sin(g)}U.push([x,y]);
+      const t=R6.txt('text',String(p.num||i+1),{x:0,y:0});T.push([p,t]);s.append(sv('g',{class:'r6pt '+(p.cl||''),transform:`translate(${x.toFixed(1)},${y.toFixed(1)})`},sv('circle',{r:p.gr?22:16}),t))});
+    const km=80/z*111.2,e=[.05,.1,.2,.5,1,2,5,10,20,50,100,200,500,1000,2000].reduce((a,b)=>b<=km*1.4?b:a,.05);
+    const w=e/111.2*z;s.append(sv('path',{d:`M16,${H-20}v6h${w.toFixed(1)}v-6`,class:'r6reg'}),R6.txt('text',e<1?Math.round(e*1000)+' m':e+' km',{x:16,y:H-26,class:'r6esc','data-nt':''}));
+    return{e:h('div',{class:'r6map'},s,h('span',{class:'r6nor','aria-hidden':'true','data-nt':true},'N ↑')),r,T}}
+};
+
+/* 1. Ordenar mi día: amplía «Ordenar por cercanía» (ARM) y el orden corto de «Ruta del día» (RUD) */
+const ODI={
+  k:'r6-orden',
+  /* lo del día: lugares en orden, con las horas en secuencia */
+  base(c,d,j){
+    const H=HER.lee('hechos'),hr=AGE.lee().hr[c]||{},L=IT.dias(c,d)[j].map(id=>({id,p:d.places.find(p=>p.id===id),h:hr[id]||'',he:!!H[c+'|'+id]})),K=L.map((x,i)=>x.h?i:-1).filter(i=>i>=0),S_=K.map(i=>L[i]).sort((a,b)=>a.h<b.h?-1:a.h>b.h?1:0);
+    K.forEach((i,n)=>L[i]=S_[n]);return L},
+  km(L){return RUD.largo(L.map(x=>x.p).filter(p=>p.lat!=null))},
+  /* busca el orden más corto. Cada lugar solo puede ir a un puesto de su grupo (g); sin grupo, queda fijo.
+     Los puestos con hora conservan su hora y cada tramo entre planes fijos conserva su cantidad de paradas */
+  busca(L){
+    const n=L.length,D_=L.map(a=>L.map(b=>RUD.km(a.p,b.p)||0)),con=L.map(x=>x.p.lat!=null),
+      lar=A=>{let s=0,u=-1;for(const i of A){if(!con[i])continue;if(u>=0)s+=D_[u][i];u=i}return s};
+    let A=[...L.keys()],best=lar(A);const G={};L.forEach((x,i)=>{if(x.g)(G[x.g]=G[x.g]||[]).push(i)});const M=Object.values(G).filter(g=>g.length>1);if(!M.length)return L;
+    const ix=new Map(L.map((x,i)=>[x.p,i]));
+    if(M.length===1&&M[0].length===n&&n<8)return ARM.ruta(L.map(x=>x.p)).L.map(p=>L[ix.get(p)]);
+    if(M.length===1&&M[0].length===n-1&&!L[0].g&&n<=8){const r=RUD.corto(L.map(x=>x.p));if(r)return r.P.map(p=>L[ix.get(p)])}
+    const fac=m=>m<2?1:m*fac(m-1);
+    if(M.reduce((s,g)=>s*fac(g.length),1)<=50000){
+      /* exacto: se llena puesto por puesto y se corta lo que ya es más largo */
+      const B=[],lib=M.map(g=>g.slice()),de=new Map();M.forEach((g,q)=>g.forEach(i=>de.set(i,q)));let R=A.slice();
+      const va=(i,s,u)=>{if(s>=best-1e-9)return;if(i===n){best=s;R=B.slice();return}
+        const pon=v=>{B[i]=v;va(i+1,s+(con[v]&&u>=0?D_[u][v]:0),con[v]?v:u)};
+        if(!de.has(i))return pon(i);const F=lib[de.get(i)];for(let z=0;z<F.length;z++){const v=F.splice(z,1)[0];pon(v);F.splice(z,0,v)}};
+      va(0,0,-1);A=R}
+    else{
+      /* con muchos lugares: mejoras por intercambio y por inversión de tramos */
+      for(let it=0,mej=true;mej&&it<30;it++){mej=false;for(const g of M)for(let a=0;a<g.length;a++)for(let b=a+1;b<g.length;b++){
+        const V=g.map(i=>A[i]);for(const W of [V.map((v,z)=>z===a?V[b]:z===b?V[a]:v),V.slice(0,a).concat(V.slice(a,b+1).reverse(),V.slice(b+1))]){const B=A.slice();g.forEach((i,z)=>B[i]=W[z]);const s=lar(B);if(s<best-1e-9){best=s;A=B;mej=true;break}}}}}
+    return A.map(i=>L[i])},
+  plan(c,d,j,lib,uno){
+    const L=ODI.base(c,d,j).map((x,i)=>{const suelta=x.h&&lib.has(x.id),fijo=x.p.lat==null||x.he||(x.h&&!suelta)||(uno&&i===0);return{...x,i,g:fijo?'':x.h?'h':'l'}}),
+      N=ODI.busca(L).map((x,i)=>({...x,h:L[i].h,h0:x.h})),a=ODI.km(L),b=ODI.km(N),ok=a-b>=Math.max(.05,a*.01);
+    return{L,N:ok?N:L,a,b:ok?b:a,ok,mov:L.filter(x=>x.g).length}},
+  /* cambia solo ese día; los demás quedan tal como estaban guardados */
+  pon(c,d,j,ids,hrs){
+    if(Object.keys(hrs).length){const V=AGE.lee();V.hr[c]=Object.assign(V.hr[c]||{},hrs);if(!AGE.graba(V))return false}
+    const raw=IT.crudo(c).map(x=>x.slice()),vis=new Set(IT.dias(c,d)[j]);while(raw.length<=j)raw.push([]);
+    let n=0;const visto=new Set();raw[j]=raw[j].map(id=>vis.has(id)&&!visto.has(id)&&visto.add(id)?ids[n++]:id);IT.guarda(c,raw);R5.refresca();return true},
+  firma:(c,d,j)=>TRI.lee().act+'#'+(PLAN.ini||'')+'#'+IT.dias(c,d)[j].map(id=>id+'@'+AGE.hora(c,id)).join(),
+  /* el último cambio de cada día, para poder deshacerlo también después */
+  previo(c,d,j){const u=R5.lee(ODI.k).op[c+'|'+j];if(!u||!Array.isArray(u.ids)||u.f!==ODI.firma(c,d,j)||u.ids.slice().sort().join()!==IT.dias(c,d)[j].slice().sort().join())return null;
+    const hrs=Object.fromEntries(Object.entries(u.hrs&&typeof u.hrs==='object'?u.hrs:{}).filter(([id,t])=>u.ids.includes(id)&&AGE.RE.test(t)));return{ids:u.ids,hrs}},
+  deshace(c,d,j){const u=ODI.previo(c,d,j);if(!u)return false;if(!ODI.pon(c,d,j,u.ids,u.hrs))return false;R5.op(ODI.k,c+'|'+j,null);return true},
+  aplica(c,d,j,R){
+    const antes=IT.dias(c,d)[j],hrs={},vie={};R.N.forEach(x=>{if(x.h!==x.h0){hrs[x.id]=x.h;vie[x.id]=x.h0}});
+    if(!ODI.pon(c,d,j,R.N.map(x=>x.id),hrs))return false;R5.op(ODI.k,c+'|'+j,{ids:antes,hrs:vie,f:ODI.firma(c,d,j)});return true},
+  async abre(c0,j0){
+    let P;try{P=await PSD.hoy()}catch(e){toast('No se pudo cargar. Revisa tu conexión.');return}
+    const t='Ordenar mi día',intro=h('p',{class:'m'},'Reordena los lugares del día para recorrer menos. Los planes con hora fija se quedan donde están.');
+    if(!P.Q.length)return R6.dia(t,'',intro,R5.vacio('🗺️','Primero arma tu viaje','Esta ayuda usa lo que ya guardaste en tu plan.',HER.btn('Ir al plan',()=>R5.ir('plan'))),R6.pie());
+    const Q=P.Q.filter(x=>IT.dias(x.c,P.q.D[x.c])[x.j].length>=2);
+    if(!Q.length)return R6.dia(t,'',intro,R5.vacio('🧭','Faltan lugares en tus días','Pon al menos dos lugares en un mismo día de tu plan.',HER.btn('Ir al plan',()=>R5.ir('plan'))),R6.pie());
+    const hoy=FZ.hoy(),n=x=>IT.dias(x.c,P.q.D[x.c])[x.j].length;
+    let i=Q.findIndex(x=>x.c===c0&&x.j===j0);if(i<0)i=Q.findIndex(x=>(!x.f||x.f>=hoy)&&n(x)>=3);if(i<0)i=0;
+    let lib=new Set(),uno=false,ver=true;
+    const out=h('div'),pin=anim=>{
+      const x=Q[i],c=x.c,d=P.q.D[c],R=ODI.plan(c,d,x.j,lib,uno),prev=R.ok&&ver,A=prev?R.N:R.L,u=ODI.previo(c,d,x.j),
+        pos=new Map([...out.querySelectorAll('li[data-id]')].map(e=>[e.dataset.id,[e.getBoundingClientRect().top,+e.dataset.n]]));
+      const pt=y=>({id:y.id,lat:y.p.lat,lng:y.p.lng,num:A.indexOf(y)+1,cl:y.g?'':'fi'}),M=R6.esquema(A.map(pt),{antes:prev?R.L.map(pt):null});
+      /* actividades y reservas con hora: se muestran en su lugar y no se mueven */
+      const X=HOY.lista(x,P.q).filter(y=>!y.p&&y.h),F=[];let e=0;const ext=y=>h('li',{class:'ext'},h('i',{class:'r6n fi','aria-hidden':'true'},'🔒'),h('div',null,R5.nom(y),h('small',null,HER.nt('span',y.h),h('span',null,y.r?'Reserva fija':'Actividad fija'))),h('span'));
+      A.forEach((y,k)=>{if(y.h)while(e<X.length&&X[e].h<y.h)F.push(ext(X[e++]));
+        const puede=y.h&&!y.he&&y.p.lat!=null,num=h('span',{'data-nt':true},document.createTextNode(String(k+1)));
+        F.push(h('li',{'data-id':y.id,'data-n':k+1},h('i',{class:'r6n'+(y.g?'':' fi')},num),
+          h('div',null,R5.lug(y.p),h('small',null,y.h?HER.nt('span',y.h):null,y.he?h('span',null,'Ya hecho'):y.p.lat==null?h('span',null,'Sin ubicación: no se mueve'):y.h?h('span',null,y.g?'Hora flexible':'Hora fija'):!y.g?h('span',null,'Punto de partida'):null,prev&&y.i!==k?h('span',null,'Antes era la '+(y.i+1)):null,R6.mapa(y.p.q||y.p.n))),
+          puede?h('button',{type:'button',class:'r6lock','aria-pressed':!lib.has(y.id),'aria-label':'Mantener fija esta hora',title:'Mantener fija esta hora',on:{click:()=>{lib.has(y.id)?lib.delete(y.id):lib.add(y.id);ver=true;pin(1)}}},lib.has(y.id)?'🔓':'🔒'):h('span')))});
+      while(e<X.length)F.push(ext(X[e++]));
+      const cif=(a,b,cl)=>h('div',{class:cl||null},h('span',null,a),HER.nt('b',b)),des=()=>{if(ODI.deshace(c,d,x.j)){DES.oculta();ver=false;pin(1);toast('Listo, quedó como estaba')}},
+        hayH=R.L.some(y=>y.h&&!y.he),ch=h('input',{type:'checkbox',checked:uno?'':null,on:{change:ev=>{uno=ev.target.checked;ver=true;pin(1)}}});
+      out.replaceChildren(...[
+        u?h('div',{class:'r6avi'},h('p',null,'Aplicaste un orden nuevo a este día.'),h('div',{class:'links',style:'margin:8px 0 0'},HER.btn('Deshacer el cambio',des,'ghost sm'))):null,
+        R.ok?h('div',{class:'r6cif'},cif('Ahora',RUD.fkm(R.a)),cif('Con el orden nuevo',RUD.fkm(R.b)),cif('Te ahorras',RUD.fkm(R.a-R.b),'bien'))
+          :h('div',{class:'r6avi',role:'status'},h('p',null,R.mov<2?'No hay suficientes paradas libres para reordenar.':'Este orden ya es de los más cortos.'),h('p',null,h('span',null,'Recorrido actual:'),HER.nt('b',' '+RUD.fkm(R.a)))),
+        R.ok?h('div',{class:'r6cab'},DZ.gr('Qué orden mirar',[[false,'Orden actual'],[true,'Orden nuevo']],ver,v=>{ver=v;pin(1)}),HER.btn('Aplicar el orden nuevo',()=>{if(!ODI.aplica(c,d,x.j,R))return;lib=new Set();pin(0);HER.deshacer('Orden cambiado',()=>{ODI.deshace(c,d,x.j);if(dl.open){ver=false;pin(1)}})})):null,
+        h('div',{class:'r6dos'},M?M.e:h('div'),h('div',null,h('ol',{class:'r6lis'},...F),
+          R.L[0].h||R.L[0].he?null:h('label',{class:'trc'},ch,h('span',null,'Empezar por la misma parada')),
+          hayH?FZ.nota('Toca el candado de un lugar si su hora es flexible. Los lugares flexibles intercambian sus horas entre ellos.'):null))].filter(Boolean));
+      if(anim){F.forEach((f,k)=>{const a=pos.get(f.dataset.id);if(!a)return;ACM5.mueve(f,a[0]-f.getBoundingClientRect().top);ACM5.numero(f.querySelector('.r6n>span'),a[1],+f.dataset.n,k)});
+        if(M){ACM5.ruta(M.r);M.T.forEach(([p,tx],k)=>{const a=pos.get(p.id);if(a&&!MOV.quieto()&&a[1]!==p.num)ACM5.an(tx,[{opacity:0},{opacity:1}],{duration:400,delay:200+k*60,fill:'backwards'},'numero')})}}
+      else if(prev&&M){/* al abrir, primero se ve el orden actual y enseguida el cambio */
+        if(!MOV.quieto()&&anim===undefined){ver=false;pin(0);clearTimeout(ODI.tm);ODI.tm=setTimeout(()=>{if(dl.open&&!ver&&Q[i]===x){ver=true;pin(1)}},700)}}};
+    const sel=R5.dias(Q,i,v=>{clearTimeout(ODI.tm);i=v;lib=new Set();ver=true;out.replaceChildren();pin()});
+    out.addEventListener('click',()=>clearTimeout(ODI.tm),true);
+    const dl=R6.dia(t,'',intro,sel,out,FZ.nota('Distancias en línea recta entre los puntos del Atlas. Cada tramo entre planes fijos conserva su cantidad de paradas. Revisa los horarios de apertura antes de ir.'),R6.pie(()=>Q[i].c));
+    dl.addEventListener('close',()=>clearTimeout(ODI.tm));pin();return dl}
+};
+
+/* 2. ¿Para dónde me alcanza?: amplía «Encuentra tu destino» (HAL) con un monto total en pesos, días y mapa */
+const ALC={
+  k:'r6-alcanza',
+  lee(){const o=R5.lee(ALC.k).op,m=(v,d)=>FZ.nu(v,1e9)!=null?v:d;return{m:m(o.m,1500000)||1500000,d:R6.ent(o.d,1,90,7),mes:R6.mes(o.mes),lv:R6.nv(o.lv),solo:o.solo===0?0:o.solo===1?1:PLAN.pers===1?1:0,v:R6.ent(o.v,0,2,0),vp:m(o.vp,0),todo:o.todo===1?1:0,ord:o.ord===1?1:0}},
+  graba(f){const V=R5.lee(ALC.k);V.op={...f};return HER.graba(ALC.k,V)},
+  /* ida y vuelta desde Santiago con la misma estimación por distancia de Traslados */
+  pasaje(c){const o=MNO.J[c],O=ORI.es;if(c===O[0]||!TRS.J)return 0;const r=TRS.op({c:O[0],lat:O[1],lng:O[2]},{c,lat:o.la,lng:o.lo}),a=r.O.find(x=>x.k==='avion')||r.O.find(x=>x.k===r.de);return a?R6.mil(a.us*2):0},
+  busca(f){
+    return Object.entries(MNO.J).filter(([c,o])=>byCode[c]&&o.d&&o.d[f.lv]>0).map(([c,o])=>{const dia=R6.mil(o.d[f.lv]+(f.solo&&o.u?o.u[f.lv]||0:0)),est=dia*f.d,vu=f.v===1?ALC.pasaje(c):f.v===2?f.vp:0;return{c,dia,est,vu,t:est+vu,s:o.s[HAL.est(o,f.mes)]}})},
+  async abre(mes){
+    if(!await DZ.mapa())return;let W=null;try{[W]=await Promise.all([wLoad(),TRS.lee().catch(()=>null)])}catch(e){}
+    const f=ALC.lee();if(Number.isInteger(mes))f.mes=mes;if(f.v===1&&!TRS.J)f.v=0;
+    let n=8,antes=new Set(),sel='';
+    const fm=v=>v?v.toLocaleString(IDM.loc):'',im=h('input',{type:'text',inputmode:'numeric',autocomplete:'off',maxlength:'13',value:fm(f.m)}),id=h('input',{type:'number',min:'1',max:'90',step:'1',inputmode:'numeric',value:f.d}),
+      sm=R6.meses(f.mes),sl=R6.niveles(f.lv),ss=h('select',null,h('option',{value:1},'Viajo sin compartir pieza'),h('option',{value:0},'Comparto pieza')),
+      sv_=h('select',null,h('option',{value:0},'No incluir vuelo'),TRS.J?h('option',{value:1},'Sumar un vuelo estimado'):null,h('option',{value:2},'Sumar un monto que yo pongo')),
+      iv=h('input',{type:'text',inputmode:'numeric',autocomplete:'off',maxlength:'13',value:fm(f.vp)}),cv=FZ.campo('Vuelo por persona (CLP)',iv),
+      ct=h('input',{type:'checkbox',checked:f.todo?'':null}),err=h('div',{class:'err',role:'alert'}),avi=h('div',{class:'r6avi',role:'status'}),res=h('div'),capa=sv('g');
+    ss.value=f.solo;sv_.value=f.v;cv.hidden=f.v!==2;
+    const mapa=W?h('div',{class:'r6map'},sv('svg',{viewBox:'-170 -80 360 140',role:'img','aria-label':'Mapa de los destinos que calzan'},sv('path',{d:W.land+Object.values(W.c).join(''),class:'r6tie'}),capa)):null;
+    const pinta=()=>{
+      const T=ALC.busca(f),E=T.filter(x=>f.todo||x.s>=2.1),L=E.filter(x=>x.t<=f.m).sort((a,b)=>f.ord?a.t-b.t||b.s-a.s:b.s-a.s||a.t-b.t);
+      avi.replaceChildren(h('p',null,h('b',null,'Son estimaciones por persona.')),h('p',null,['No incluyen el vuelo: solo el gasto en destino.','Incluyen un vuelo de ida y vuelta desde Santiago, estimado por distancia. En Chile no se suma vuelo.','Incluyen el monto de vuelo que escribiste.'][f.v]),h('p',null,'El mes filtra según la época de cada destino. Los precios del Atlas no cambian por mes.'));
+      if(W){const N=[];capa.replaceChildren(...L.slice().sort((a,b)=>W.p[a.c][1]-W.p[b.c][1]).map(x=>{const p=W.p[x.c],a={class:'r6on'+(x.c===sel?' sel':''),'data-c':x.c},e=W.c[x.c]&&x.c!=='SG'&&x.c!=='MV'?sv('path',{d:W.c[x.c],...a}):sv('circle',{cx:p[1],cy:-p[0],r:2.6,...a});
+        e.append(R6.txt('title',IDM.nom(x.c),{}));e.addEventListener('click',()=>{sel=x.c;n=Math.max(n,L.indexOf(x)+1);pinta();const z=res.querySelector('.r5c.sel');if(z)HER.borde(z)});if(!antes.has(x.c))N.push(e);return e}));ACM5.enciende(N);antes=new Set(L.map(x=>x.c))}
+      const so=h('select',{'aria-label':'Orden de los resultados',on:{change:e=>{f.ord=+e.target.value;ALC.graba(f);pinta()}}},h('option',{value:0},'Mejor época primero'),h('option',{value:1},'Más barato primero'));so.value=f.ord;
+      if(!L.length){const b=E.slice().sort((a,z)=>a.t-z.t)[0];res.replaceChildren(R5.vacio('💸','Ningún destino calza con ese monto',b?'Prueba con más presupuesto, menos días u otro nivel.':'Prueba con otro mes o incluye todas las épocas.',b?h('div',{class:'r5l'},h('span',null,'El más barato cuesta cerca de'),HER.nt('b',R6.clp(b.t))):null));return}
+      res.replaceChildren(h('div',{class:'r6cab'},h('h4',{role:'status'},L.length===1?'1 destino calza':L.length+' destinos calzan'),h('div',{class:'field'},so)),
+        h('div',{class:'r6res'},...L.slice(0,n).map(x=>h('div',{class:'r5c'+(x.c===sel?' sel':''),'data-c':x.c},h('div',{class:'r5h'},h('b',null,BAN.n(x.c)),R5.et(HAL.epo(x.s),x.s>=2.6?'bien':x.s<2.1?'ojo':'')),
+          h('div',null,h('strong',{class:'r5t','data-nt':true},document.createTextNode(R6.clp(x.t)))),h('div',{class:'r6bar','aria-hidden':'true'},h('i',{style:`width:${x.t/f.m*100}%`})),
+          R5.lin('Gasto por día:',R6.clp(x.dia)),f.v?R5.lin('Vuelo incluido:',R6.clp(x.vu)):R5.lin('Sin vuelo'),R5.lin('Te sobran:',R6.clp(f.m-x.t)),
+          h('div',{class:'links'},HER.btn('Abrir destino',()=>{dl.close();openCountry(x.c,'costos')},'sm'),HER.btn('Comparar',()=>CDO.abre(x.c,null,f.mes),'ghost sm'),x.c!==SCL.c?HER.btn('Buscar un vuelo',()=>R6.vuelo(x.c),'ghost sm'):null,R6.mapa(IDM.nom(x.c),'Google Maps'))))),
+        L.length>n?h('div',{class:'links',style:'justify-content:center'},HER.btn('Ver más destinos',()=>{n+=12;pinta()},'ghost')):'')};
+    const lee=()=>{const m=R6.lee1(im.value),d=+id.value,v=+sv_.value,vp=R6.lee1(iv.value);cv.hidden=v!==2;
+      const mal=!(m>0&&m<=1e9)?'Escribe un monto en pesos, por ejemplo 1500000.':!(Number.isInteger(d)&&d>=1&&d<=90)?'Escribe entre 1 y 90 días.':v===2&&!(vp>0&&vp<=1e9)?'Escribe cuánto cuesta el vuelo en pesos.':'';err.textContent=mal;if(mal)return false;
+      Object.assign(f,{m,d,mes:+sm.value,lv:+sl.value,solo:+ss.value,v,vp:vp>0?vp:0,todo:ct.checked?1:0});im.value=fm(m);if(vp>0)iv.value=fm(vp);n=8;sel='';ALC.graba(f);pinta();return true};
+    [sm,sl,ss,sv_,ct].forEach(e=>e.addEventListener('change',()=>{if(+sv_.value===2&&!iv.value){cv.hidden=false;iv.focus();return}lee()}));
+    const fo=h('form',{on:{submit:e=>{e.preventDefault();lee()}}},h('div',{class:'r6g'},FZ.campo('Presupuesto por persona (CLP)',im),FZ.campo('Días',id),FZ.campo('Mes del viaje',sm),FZ.campo('Nivel de gasto',sl),FZ.campo('Alojamiento',ss),FZ.campo('Vuelo',sv_),cv),
+      h('label',{class:'trc'},ct,h('span',null,'Incluir destinos aunque no sea su mejor época')),err,h('button',{class:'btn',type:'submit'},'Buscar destinos'));
+    const dl=R6.dia('¿Para dónde me alcanza?','',h('p',{class:'m'},'Escribe cuánto tienes, por cuántos días y en qué mes. El Atlas busca los destinos que caben.'),fo,avi,mapa,res,
+      R6.fuente('presupuestos estimados del Atlas (sección Costos de cada país), revisados el 29 de diciembre de 2026. No incluyen imprevistos.'),
+      h('p',{class:'nota2'},h('span',null,'Cambio usado, pesos por 1 USD:'),HER.nt('span',' '+FZ.n(S.rates.USD))),R6.pie(()=>sel));
+    pinta();return dl}
+};
+
+/* 3. Comparar dos destinos: amplía la comparación de «Encuentra tu destino» (HAL.compara) */
+const CDO={
+  k:'r6-compara',
+  /* rango de temperatura escrito en el clima habitual; sin rango, no hay barra */
+  temp(t){const o=[];for(const m of String(t||'').replace(/−/g,'-').matchAll(/(-?\d+)\s*(?:–|-|a)\s*(-?\d+)\s*°C/g))o.push(+m[1],+m[2]);return o.length?[Math.min(...o),Math.max(...o)]:null},
+  visa(c,G){
+    if(c==='CL')return{k:-1,t:'No necesitas visa',d:0,F:[]};const v=(G[c]||{}).visa;if(!v||!v.t)return{k:3,t:'Sin datos',d:0,F:[]};
+    const F=(v.f||[]).filter(f=>f.u&&/^https:/.test(f.u)&&f.c!==false),k=v.k==null?3:v.k,dud=k<2&&v.ok===false,d=k<3&&!dud&&c!=='XI'?(DIP.S.includes(c)?90:DIP.max(c)):0;
+    return{k,t:k<3?GUI.V[k]:c==='XI'?'Depende de la isla':'Sin confirmar',dud,d,x:v.t,F}},
+  async abre(a0,b0,m0,l0){
+    if(!await DZ.mapa())return;const o=R5.lee(CDO.k).op,ok=c=>typeof c==='string'&&byCode[c]&&MNO.J[c]?c:'',C=planCodes().filter(ok);
+    let a=ok(a0)||ok(o.a)||C[0]||ok(S.c)||'JP',b=[ok(b0),ok(o.b),ok(o.a),...C,'KR','JP','PE'].find(c=>c&&c!==a),mes=R6.mes(Number.isInteger(m0)?m0:o.mes),lv=R6.nv(Number.isInteger(l0)?l0:o.lv),tk=0;
+    const sa=DZ.paises(a,v=>{if(v===b){b=a;sb.value=b}a=v;va()}),sb=DZ.paises(b,v=>{if(v===a){a=b;sa.value=a}b=v;va()}),out=h('div');
+    const va=async()=>{
+      const n=++tk,P=[a,b];HER.graba(CDO.k,{ok:{},op:{a,b,mes,lv}});let D_,G;out.replaceChildren(h('p',{class:'nota2'},'Cargando…'));
+      try{[D_,G]=await Promise.all([Promise.all(P.map(getData)),getG().catch(()=>({}))])}catch(e){if(n===tk)out.replaceChildren(h('p',{class:'nota2'},'No se pudo cargar algún país. Revisa tu conexión.'));return}
+      if(n!==tk)return;
+      const fila=(t,V,max,f)=>{const mx=max||Math.max(...V.map(v=>v||0))||1;return h('div',{class:'r6fila'},h('h4',null,t),h('div',{class:'r6esp'},...V.map((v,i)=>h('div',{'data-c':P[i]},v==null?null:h('div',{class:'r6b','aria-hidden':'true'},h('i',{style:`width:${Math.max(2,Math.min(100,v/mx*100))}%`})),...f(i)))))},
+        gr=s=>HER.nt('strong',s),dia=D_.map(d=>d.dia[lv]),O=P.map(c=>MNO.J[c]),E=D_.map(d=>d.est.find(e=>mesesDe(e.m).includes(mes))),T=E.map(e=>e?CDO.temp(e.j[1]):null),
+        V=P.map(c=>CDO.visa(c,G)),B=D_.map(d=>mejorEpoca(d)),S_=O.map(x=>x.s[HAL.est(x,mes)]),es=IDM.l==='es',
+        /* de −20 a 40 °C, según el punto medio */
+        tv=T.map(t=>t?Math.max(1,(t[0]+t[1])/2+20):null),km=O.map(x=>Math.round(kmd(SCL,[x.la,x.lo])/100)*100),
+        sug=D_.map(d=>d.itin.length),txt=s=>es||IDM.t(s)!==s?h('p',null,s):null,par=(t,v)=>h('small',null,h('span',null,t),HER.nt('b',' '+v));
+      out.replaceChildren(
+        h('div',{class:'r6lado'},...P.map(c=>h('div',{'data-c':c},mini(c,h('div',{class:'r6fo'})),h('b',null,byCode[c].name),R6.mapa(IDM.nom(c),'Google Maps')))),
+        fila('Costo por día y por persona',dia,0,i=>[gr(clp(MON.mil(dia[i]))),h('small',null,'Estimación sin vuelo')]),
+        fila('Costo de la ruta sugerida',D_.map((d,i)=>dia[i]*sug[i]),0,i=>[gr(clp(MON.mil(dia[i]*sug[i]))),h('small',null,sug[i]+(sug[i]===1?' día':' días'))]),
+        fila('Clima habitual del mes',tv,60,i=>{const z=E[i]?txt(E[i].j[1]):null;return[T[i]?gr(T[i][0]+(IDM.l==='es'?' a ':' to ')+T[i][1]+' °C'):null,z||(T[i]?null:h('p',null,'Sin datos'))]}),
+        fila('Visa para chilenos',V.map(v=>v.d||null),0,i=>{const v=V[i];let x=null;if(es&&v.x){x=h('div',{class:'lt'});x.innerHTML=MCH(clean(v.x))}
+          return[h('span',{class:'gub v'+Math.max(0,v.k)},v.t),v.dud?h('span',{class:'gub v3'},'Sin confirmar'):null,v.d?h('small',null,h('span',null,'Estadía de referencia:'),HER.nt('b',' '+v.d+' '),h('span',null,'días')):null,x,
+            v.F.length?h('details',null,h('summary',null,'Fuentes'),h('ul',null,...v.F.map(f=>h('li',null,h('a',{class:'lnk',href:f.u,target:'_blank',rel:'noopener','data-nt':true},document.createTextNode(es?f.n:CPA.dom(f.u))),HER.esF(f.d)?HER.nt('span',' · '+HER.largo(f.d,{day:'numeric',month:'short',year:'numeric'})):null)))):null]}),
+        fila('Mejor época',B.map(x=>x[2].filter(Boolean).length),12,i=>[h('strong',null,B[i][0]),B[i][0]==='Todo el año'?h('small',null,B[i][1]):par('Meses favorables:',B[i][2].filter(Boolean).length),
+          h('div',{class:'r6mes','aria-hidden':'true'},...B[i][2].map((y,m)=>h('i',{class:(y?'on':'')+(m===mes?' ya':'')})))]),
+        fila('Época en el mes elegido',S_,3,i=>[h('strong',null,HAL.epo(S_[i]))]),
+        fila('Distancia desde tu ciudad',km,0,i=>[gr(km[i].toLocaleString(IDM.loc)+' km')]),
+        h('div',{class:'r6esp r6fila'},...P.map(c=>h('div',null,HER.btn('Abrir destino',()=>{document.querySelectorAll('dialog[open]').forEach(z=>z.close());openCountry(c,'explorar')},'ghost sm'),c!==SCL.c?HER.btn('Buscar un vuelo',()=>R6.vuelo(c),'ghost sm'):null))));
+      ACM5.barras([...out.querySelectorAll('.r6b i')])};
+    const dl=R6.dia('Comparar dos destinos','',h('p',{class:'m'},'Elige dos destinos y míralos lado a lado.'),
+      h('div',{class:'r6par'},FZ.campo('Primer destino',sa),FZ.campo('Segundo destino',sb),FZ.campo('Mes del viaje',R6.meses(mes,v=>{mes=v;va()})),FZ.campo('Nivel de gasto',R6.niveles(lv,v=>{lv=v;va()}))),out,
+      FZ.nota('Es un resumen para pasaporte chileno: confírmalo en el sitio oficial antes de comprar pasajes.'),
+      R6.fuente('fichas del Atlas de cada país, revisadas el 29 de diciembre de 2026. Los costos son estimaciones compartiendo pieza y el clima es una referencia general. La barra del clima crece con la temperatura.'),R6.pie(()=>a));
+    await va();return dl}
+};
+
+/* 4. Modo en la calle: amplía «Lo que sigue» de Hoy con una pantalla grande */
+const CLL={
+  k:'r6-calle',
+  /* la hora del destino, igual que en Hoy */
+  mom(c,f,t){const o=MNO.J&&MNO.J[c];try{if(o&&o.z)return+REM.inst(o.z,f,t)}catch(e){}return FZ.mom(f,t)},
+  lista(x,q){const H=HER.lee('hechos');return HOY.lista(x,q).map(y=>({...y,x,he:!!H[y.id],t:y.h&&x.f?CLL.mom(x.c,x.f,y.h):0}))},
+  /* mismo criterio que «Lo que sigue»: primero lo que tiene hora por venir, después lo que no tiene hora */
+  sig(L,ahora){const T=L.filter(y=>y.t&&y.t>=ahora-6e4&&!y.he).sort((a,b)=>a.t-b.t)[0];return T||L.find(y=>!y.h&&!y.he&&!(y.r&&y.r.k==='hotel'))||L.find(y=>!y.h&&!y.he)||null},
+  busca(P,ahora){
+    const hoy=FZ.hoy();
+    if(!P.Q[0].f){for(const x of P.Q){const L=CLL.lista(x,P.q),y=L.find(z=>!z.he);if(y)return{L,y}}return null}
+    for(const x of P.Q){if(x.f<hoy)continue;const L=CLL.lista(x,P.q),y=x.f===hoy?CLL.sig(L,ahora):L.find(z=>!z.he&&!(z.r&&z.r.k==='hotel'))||L.find(z=>!z.he);if(y)return{L,y}}return null},
+  clave:y=>y.r?'r|'+y.r.id:y.id,
+  dir(y){
+    const c=y.r&&y.r.c||y.x.c,pa=IDM.nom(c),mia=FZ.tx(R5.lee(CLL.k).op[CLL.clave(y)],200).trim(),f=y.p&&(y.p.facts||[]).find(z=>z[0]==='Dirección');
+    const base=y.p?(y.p.mio?RUD.t(y.p):RUD.t({...y.p,pa:c==='XI'?' ':IDM.es[c]||' '})):y.r&&y.r.k!=='vuelo'?y.r.t+', '+pa:'';
+    if(mia)return{et:'Dirección',t:mia,q:mia.replace(/\s*\n\s*/g,', '),mia};
+    if(f)return{et:'Dirección',t:IDM.t(f[1]),q:base};
+    if(y.r&&y.r.nota)return{et:'Nota de tu reserva',t:y.r.nota,q:base};
+    const ci=y.p&&y.p.city?(y.p.mio?y.p.city:IDM.t(y.p.city)):'';
+    return{et:'Zona (sin dirección exacta)',t:[ci,pa].filter((v,i,A)=>v&&A.indexOf(v)===i).join(', '),q:base,zona:1}},
+  async abre(c0,j0){
+    let P;try{P=await PSD.hoy();await MNO.lee().catch(()=>null)}catch(e){toast('No se pudo cargar. Revisa tu conexión.');return}
+    const t='Modo en la calle';
+    if(!P.Q.length)return R6.dia(t,'',R5.vacio('🗺️','Primero arma tu viaje','Esta ayuda usa lo que ya guardaste en tu plan.',HER.btn('Ir al plan',()=>R5.ir('plan'))),R6.pie());
+    let L=[],i=0,auto=true,edita=false,tick=null;
+    const out=h('div'),x0=P.Q.find(x=>x.c===c0&&x.j===j0);
+    const elige=()=>{const ahora=Date.now();
+      if(x0&&x0.f!==FZ.hoy()){L=CLL.lista(x0,P.q);i=Math.max(0,L.findIndex(y=>!y.he));return}
+      const r=CLL.busca(P,ahora);if(r){L=r.L;i=L.indexOf(r.y)}else{L=[];i=0}};
+    const pin=()=>{
+      tick=null;const y=L[i];
+      if(!y){out.replaceChildren(R5.vacio('🌿','No te quedan planes pendientes','Agrega lugares u horas a tus días y aquí verás el próximo en grande.',HER.btn('¿Qué hacemos ahora?',()=>{dl.close();QHA.abre()}),HER.btn('Ir al plan',()=>R5.ir('plan'),'ghost')));return}
+      const x=y.x,d=P.q.D[x.c],D_=CLL.dir(y),nom=R5.txt(y),hoy=x.f===FZ.hoy(),
+        ar=sv('circle',{class:'v',cx:100,cy:100,r:88,pathLength:100,'stroke-dasharray':100}),et=h('small'),nu=HER.nt('strong',''),su=h('span'),
+        ring=h('div',{class:'r6ring',role:'timer'},sv('svg',{viewBox:'0 0 200 200','aria-hidden':'true'},sv('circle',{class:'f',cx:100,cy:100,r:88}),ar),h('div',null,et,nu,su));
+      const pon=(e,s)=>{s=IDM.t(s);if(e.textContent!==s)e.textContent=s};
+      /* el anillo está lleno a tres horas o más; en otros días, a siete días */
+      const prev=L.filter(z=>z.t&&z.t<y.t).sort((a,b)=>b.t-a.t)[0];
+      const mide=()=>{const ahora=Date.now();let f=0,a='',b='',s='',ojo=false;
+        if(!y.h){a='Sin hora';b='—';s='A tu ritmo'}
+        else if(!x.f){a='Hora del plan';b=y.h;s='Falta la fecha'}
+        else{const ms=y.t-ahora,m=Math.ceil(ms/6e4);
+          if(m<=0){a='Ya es la hora';b=y.h;s=m<-1?'':'Ahora'}
+          else if(m<1440){const ven=prev?Math.max(30,Math.min(180,(y.t-prev.t)/6e4)):180;f=Math.min(1,ms/6e4/ven);a='Falta';b=R5.du(m);s=y.h;ojo=m<=15}
+          else{const n=Math.max(1,FZ.entre(FZ.hoy(),x.f));f=Math.min(1,ms/864e5/7);a='Faltan';b=String(n);s=n===1?'día':'días'}}
+        pon(et,a);if(nu.textContent!==b)nu.textContent=b;pon(su,s);ring.classList.toggle('lg',b.length>6);ring.classList.toggle('ojo',ojo);
+        ar.style.strokeDashoffset=String(100-f*100);ar.style.opacity=f>0?1:0;return f};
+      const f0=mide();tick=mide;
+      /* esquema: este lugar y los demás del día que quedan cerca */
+      let M=null,aprox=false;const con=L.filter(z=>z.p&&z.p.lat!=null),ref=y.p&&y.p.lat!=null?y.p:con[0]&&con[0].p;
+      if(ref){aprox=!y.p||y.p.lat==null;const C=con.filter(z=>RUD.km(ref,z.p)<40),ids=new Set(C.map(z=>z.p.id));
+        M=R6.esquema(C.map(z=>({id:z.p.id,lat:z.p.lat,lng:z.p.lng,num:con.indexOf(z)+1,gr:z===y,cl:z===y?'':'ot'})),{alto:320,min:.02,cerca:d.places.filter(p=>p.lat!=null&&!ids.has(p.id)),t:'Mapa del próximo plan'})}
+      const km=prev&&prev.p&&y.p?RUD.km(prev.p,y.p):null,modo=km!=null&&km<=2?'walking':'transit';
+      const ta=h('textarea',{rows:'2',maxlength:'200',placeholder:'Calle, número y ciudad'});ta.value=D_.mia||'';
+      const fo=h('form',{class:'r6ed',hidden:'',on:{submit:e=>{e.preventDefault();const v=ta.value.trim();R5.op(CLL.k,CLL.clave(y),v||null);edita=false;pin()}}},FZ.campo('Dirección',ta),h('div',{class:'links'},h('button',{class:'btn sm',type:'submit'},'Guardar'),HER.btn('Cancelar',()=>{edita=false;fo.hidden=true},'ghost sm')));
+      const cu=R5.cuando(x.f||'1900-01-01');
+      out.replaceChildren(h('div',{class:'r6calle'},ring,h('div',{class:'r6info'},
+          h('div',{class:'r6et'},h('span',null,y.he?'Ya hecho':auto?'Próximo plan':'Plan del día'),cu?h('span',null,cu):null,x.f&&!hoy?HER.nt('span',FZ.corta(x.f)):null,!x.f?h('span',null,'Día '+(x.j+1)):null,y.h?HER.nt('span',y.h):null),
+          R5.nom(y,'div'),h('p',{class:'r6dir'},h('small',null,D_.et),HER.nt('span',D_.t)),
+          h('div',{class:'links'},D_.q?h('a',{class:'btn',href:VHT.dir(D_.q,modo),target:'_blank',rel:'noopener'},'Cómo llegar'):null,D_.q?h('a',{class:'btn ghost',href:maps(D_.q),target:'_blank',rel:'noopener'},'Google Maps'):null,
+            HER.btn('Mostrar al taxista',()=>HTA.muestra(y.r&&y.r.c||x.c,nom+'\n'+D_.t),'ghost')))),
+        h('div',{class:'r6nav'},h('div',{class:'links'},HER.btn(D_.mia?'Cambiar dirección':'Anotar dirección',()=>{edita=true;fo.hidden=false;ta.focus()},'ghost sm'),auto?null:HER.btn('Volver al próximo',()=>{auto=true;elige();pin()},'ghost sm')),
+          h('div',{class:'links r6pas'},h('button',{class:'btn ghost sm',type:'button',disabled:i?null:'',on:{click:()=>{auto=false;edita=false;i--;pin()}}},'← Anterior'),HER.nt('b',(i+1)+' / '+L.length),h('button',{class:'btn ghost sm',type:'button',disabled:i<L.length-1?null:'',on:{click:()=>{auto=false;edita=false;i++;pin()}}},'Siguiente →'))),
+        fo,M?h('div',{class:'r6cm'},M.e,FZ.nota(aprox?'Este plan no tiene punto propio: el esquema muestra los otros lugares del día.':'Esquema del día. Los puntos chicos son otros lugares del Atlas.')):FZ.nota('Este plan no tiene un punto en el mapa del Atlas.'),
+        !x.f?h('div',{class:'links'},HER.btn('Poner la fecha',()=>R5.ir('calendario'),'ghost sm')):'');
+      out.querySelector('.r6info>div:nth-child(2)').className='r6tit';
+      const cm=out.querySelector('.r6cm');if(cm){const g=h('div',{class:'r6cg'}),iz=h('div');g.append(iz,cm);while(out.firstChild)iz.append(out.firstChild);out.append(g)}
+      if(f0>0)ACM5.anillo(ar,f0)};
+    elige();
+    const dl=R6.dia(t,'r6big',out,FZ.nota('El tiempo se cuenta con la hora del destino. Las direcciones que anotas aquí quedan solo en este equipo.'),R6.pie(()=>L[i]?L[i].x.c:P.c));
+    pin();
+    const late=()=>{if(!dl.open)return;if(auto&&!edita&&!(x0&&x0.f!==FZ.hoy())){const r=CLL.busca(P,Date.now()),y=L[i];if((r?r.y.id+r.y.x.f:'')!==(y?y.id+y.x.f:'')){elige();pin();return}}if(tick)tick()};
+    const iv=setInterval(late,5000);document.addEventListener('visibilitychange',late);
+    dl.addEventListener('close',()=>{clearInterval(iv);document.removeEventListener('visibilitychange',late)});return dl}
+};
+
+/* 5. Película del viaje: amplía «Tu viaje en movimiento» (VIA) y el resumen (ALB). Las fotos se leen del equipo y no se envían */
+const PEL={
+  k:'r6-pelicula',
+  async guion(q){
+    const G=[],esc=[];let N;
+    if(q.C.length){const [R,C]=await Promise.all([ALB.junta(q),CLI.grupos(q)]);N=R.N;
+      C.forEach(g=>{const d=q.D[g.c],A=IT.dias(g.c,d),L=[...new Set(g.X.flatMap(x=>A[x.j]||[]))].map(id=>d.places.find(p=>p.id===id)).filter(Boolean);G.push({c:g.c,n:g.n||byCode[g.c].name,mio:L.some(p=>p.mio&&p.city===g.n),lat:g.lat,lng:g.lng,X:g.X,L,N:[]})});
+      N.forEach(e=>{const M=G.filter(g=>g.c===e.c);if(!M.length){const g=PEL.pais(e.c,q.D[e.c]);if(g){G.push(g);g.N.push(e)}return}(M.find(g=>g.X.some(x=>x.f===e.f))||(M[0].X[0].f&&e.f>M[0].X[0].f?M[M.length-1]:M[0])).N.push(e)})}
+    else{N=HER.lee('diario').filter(e=>e.t||e.ph.length).sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:0);
+      for(const e of N){let g=G[G.length-1];if(!g||g.c!==e.c){g=PEL.pais(e.c,await getData(e.c));if(!g)continue;G.push(g)}g.N.push(e)}}
+    G.forEach((g,gi)=>{esc.push({g,gi,f:g.X[0]?g.X[0].f:g.N[0]&&g.N[0].f,ini:1});
+      g.N.forEach(e=>{if(!e.ph.length)esc.push({g,gi,f:e.f,t:e.t});else e.ph.forEach((ph,n)=>esc.push({g,gi,f:e.f,t:e.t,ph,n,de:e.ph.length}))})});
+    return{G,esc,N}},
+  pais(c,d){const o=MNO.J&&MNO.J[c],p=d&&d.places.find(z=>z.lat!=null);if(!o&&!p)return null;return{c,n:byCode[c].name,pais:1,lat:o?o.la:p.lat,lng:o?o.lo:p.lng,X:[],L:[],N:[]}},
+  nom:g=>g.pais?IDM.nom(g.c):g.mio?g.n:IDM.t(g.n),
+  /* solo imágenes guardadas en el equipo: nunca una dirección de internet */
+  async foto(id){const v=await FOT.lee(id);return typeof v==='string'&&v.startsWith('data:image/')?v:null},
+  async mapa(G){
+    let T=null;try{T=await vLoad()}catch(e){try{const W=await wLoad();T={_:W.land,...W.c}}catch(x){}}
+    const lo=G.map(g=>g.lng),gi=Math.max(...lo)-Math.min(...lo)>180,la=G.reduce((s,g)=>s+g.lat,0)/G.length,k=Math.max(.5,Math.cos(la*Math.PI/180)),
+      P=G.map(g=>[(gi&&g.lng<0?g.lng+360:g.lng)*k,-g.lat]),xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),W=600,H=450,
+      x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),todo=Math.max((x1-x0)*1.5,(y1-y0)*1.5*W/H,6),cer=Math.max(5,Math.min(todo,todo*.6,14)),
+      V=new Set(G.map(g=>g.c)),cam=sv('g'),pts=A=>A.map(p=>p[0].toFixed(3)+','+p[1].toFixed(3)).join(' ');
+    if(T){const todoT=Object.values(T).join(''),vis=Object.entries(T).filter(([c])=>V.has(c)).map(z=>z[1]).join('');
+      (gi?[0,360]:[0]).forEach(o=>cam.append(sv('g',{transform:`translate(${o*k},0) scale(${k},1)`},sv('path',{d:todoT,class:'r6tie'}),sv('path',{d:vis,class:'r6tie r6vis'}))))}
+    const ruta=sv('polyline',{class:'r6rut r6fx'}),capa=sv('g');cam.append(sv('polyline',{points:pts(P),class:'r6old r6fx'}),ruta);
+    const s=sv('svg',{viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'xMidYMid slice',role:'img','aria-label':'Mapa de tu ruta'},cam,capa),e=h('div',{class:'r6map'},s);
+    let v=[(x0+x1)/2,(y0+y1)/2,todo],raf=0,act=-1;
+    const pinta=()=>{const z=W/v[2],X=p=>(p[0]-v[0])*z+W/2,Y=p=>(p[1]-v[1])*z+H/2;cam.setAttribute('transform',`translate(${(W/2-v[0]*z).toFixed(2)},${(H/2-v[1]*z).toFixed(2)}) scale(${z.toFixed(4)})`);
+      const o=[];P.forEach((p,i)=>{if(i!==act)o.push(sv('circle',{cx:X(p).toFixed(1),cy:Y(p).toFixed(1),r:6,class:'r6dot'+(act<0||i<act?' ya':'')}))});
+      if(act>=0){const a=X(P[act]).toFixed(1),b=Y(P[act]);o.push(sv('circle',{cx:a,cy:b.toFixed(1),r:20,class:'r6halo'}),sv('circle',{cx:a,cy:b.toFixed(1),r:9,class:'r6dot ya'}),R6.txt('text',PEL.nom(G[act]),{x:a,y:(b-30).toFixed(1),class:'r6lab'}))}
+      capa.replaceChildren(...o)};
+    const va=i=>{cancelAnimationFrame(raf);const de=act;act=i;ruta.setAttribute('points',pts(i<0?P:P.slice(0,i+1)));
+      const fin=i<0||G.length===1&&todo===cer?[(x0+x1)/2,(y0+y1)/2,todo]:[P[i][0],P[i][1],cer];
+      if(de===i&&i>=0){v=fin;pinta();return}
+      if(MOV.quieto()){v=fin;pinta();return}
+      const a=v.slice(),t0=performance.now(),dist=Math.hypot(fin[0]-a[0],fin[1]-a[1]),alto=Math.max(0,dist*1.3-Math.max(a[2],fin[2]));
+      const paso=n=>{if(!e.isConnected)return;const u=Math.max(0,Math.min(1,(n-t0)/1300)),m=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+        v=[a[0]+(fin[0]-a[0])*m,a[1]+(fin[1]-a[1])*m,a[2]+(fin[2]-a[2])*m+Math.sin(Math.PI*m)*alto];pinta();if(u<1)raf=requestAnimationFrame(paso)};
+      pinta();raf=requestAnimationFrame(paso)};
+    pinta();return{e,va,para:()=>cancelAnimationFrame(raf)}},
+  async abre(){
+    let R,M;try{const q=await HER.datos();await MNO.lee().catch(()=>null);R=await PEL.guion(q);if(R.G.length)M=await PEL.mapa(R.G)}catch(e){toast('No se pudo cargar. Revisa tu conexión.');return}
+    const t='Película del viaje',priv=FZ.nota('Tus fotos y notas se leen de este equipo. La película no las sube ni las comparte.'),diario=()=>R5.ir('diario');
+    if(!M)return R6.dia(t,'',R5.vacio('🎬','Tu película aún está vacía','Arma un viaje o escribe en tu diario para recorrerla aquí.',HER.btn('Ir al plan',()=>R5.ir('plan')),HER.btn('Abrir mi diario',diario,'ghost')),priv,R6.pie());
+    const E=R.esc,V=[3000,5000,8000];let ms=R5.num(R5.lee(PEL.k).op.ms,V,5000),i=0,corre=false,tm=0,an=null,tk=0,fin=false;
+    const tar=h('div',{class:'r6esc2'}),bar=h('i'),cnt=HER.nt('b',''),
+      corta=()=>{clearTimeout(tm);if(an){an.cancel();an=null}},
+      dur=()=>{const e=E[i];return ms+(e.t&&!e.n?Math.min(5000,e.t.length*20):0)},
+      rot=()=>{bt.textContent=IDM.t(corre?'Pausar':fin?'Otra vez':i?'Seguir':'▶ Reproducir');cnt.textContent=(i+1)+' / '+E.length},
+      anda=()=>{corta();bar.style.transform=`scaleX(${(i+1)/E.length})`;if(!corre)return;const d=dur();an=ACM5.avance(bar,d,i/E.length,(i+1)/E.length);tm=setTimeout(()=>{if(document.hidden){para();return}if(i<E.length-1)muestra(i+1);else{fin=true;corre=false;corta();M.va(-1);rot()}},d)},
+      para=()=>{corre=false;anda();rot()},
+      muestra=async n=>{
+        i=Math.max(0,Math.min(E.length-1,n));fin=false;const z=++tk,e=E[i],g=e.g;corta();rot();M.va(e.gi);
+        const src=e.ph?await PEL.foto(e.ph):null;if(z!==tk)return;
+        const im=src?h('img',{src,alt:'Foto del diario'}):null,fecha=e.f?HER.largo(e.f,{day:'numeric',month:'long',year:'numeric'}):'';
+        tar.replaceChildren(...[
+          im?h('div',{class:'r6foto'},im):null,
+          h('div',{class:'r5l'},fecha?HER.nt('b',fecha):e.ini&&g.X.length?h('span',null,'Día '+(g.X[0].j+1)):null,g.pais?null:h('span',null,byCode[g.c].name)),
+          HER.nt('h4',PEL.nom(g)),
+          e.ini&&g.X.length?h('p',{class:'m'},g.X.length+(g.X.length===1?' día':' días')):null,
+          e.ini&&g.L.length?h('div',{class:'reu'},...g.L.slice(0,6).map(p=>R5.lug(p,'span')),g.L.length>6?HER.nt('span','+'+(g.L.length-6)):null):null,
+          e.t?HER.nt('p',e.t):null,e.ph&&!src?FZ.nota('Esta foto no está en este equipo.'):null,
+          h('div',{class:'links'},R6.mapa(g.pais?IDM.nom(g.c):PEL.nom(g)+', '+IDM.nom(g.c),'Google Maps'))].filter(Boolean));
+        const nt=tar.querySelector('p[data-nt]');if(nt)nt.className='r6nota';
+        ACM5.escena(tar,im,dur());anda()};
+    const bt=HER.btn('▶ Reproducir',()=>{if(corre)return para();corre=true;if(fin)muestra(0);else{anda();rot()}}),
+      salta=d=>{corre=false;muestra(i+d)},
+      vel=R5.sel([[8000,IDM.t('Lenta')],[5000,IDM.t('Normal')],[3000,IDM.t('Rápida')]],ms,v=>{ms=v;R5.op(PEL.k,'ms',v);anda()},'Velocidad');
+    const dl=R6.dia(t,'r6big',h('div',{class:'r6cine'},M.e,tar),h('div',{class:'r6prog','aria-hidden':'true'},bar),
+      h('div',{class:'r6nav'},h('div',{class:'links r6pas'},HER.btn('← Anterior',()=>salta(-1),'ghost sm'),bt,HER.btn('Siguiente →',()=>salta(1),'ghost sm'),cnt),h('div',{class:'field'},vel)),
+      R.N.length?null:h('div',{class:'r6avi'},h('p',null,'Todavía no hay notas ni fotos en tu diario. Agrégalas y aparecerán en la película.'),h('div',{class:'links',style:'margin:8px 0 0'},HER.btn('Abrir mi diario',diario,'ghost sm'))),
+      priv,R6.pie(()=>E[i].g.c));
+    dl.addEventListener('keydown',ev=>{if(/^(SELECT|INPUT|TEXTAREA)$/.test(ev.target.tagName))return;if(ev.key==='ArrowRight')salta(1);if(ev.key==='ArrowLeft')salta(-1)});
+    dl.addEventListener('close',()=>{tk++;corre=false;corta();M.para()});
+    /* con «reducir movimiento» se avanza a mano */
+    corre=!MOV.quieto();await muestra(0);return dl}
+};
+
+/* accesos desde las funciones que esta ronda amplía */
+{
+  VJ.propias.push(...R6.K.map(k=>'atlas-'+k));
+  ARM.dias=function(){const c=IT.c,d=IT.data[c],B=$('itD');if(!B||!d)return;const A=IT.dias(c,d);B.querySelectorAll('[data-j]').forEach(z=>{const j=+z.dataset.j,e=z.querySelector('.iap');
+    if(!e||!(j>=0)||!A[j]||A[j].length<3||e.querySelector('[data-odi]'))return;if(!ODI.previo(c,d,j)&&!ODI.plan(c,d,j,new Set(),false).ok)return;
+    e.append(h('button',{class:'itv',type:'button','data-odi':1,on:{click:()=>ODI.abre(c,j)}},'Ordenar mi día'))})};
+  const rd=RUD.dia;RUD.dia=function(c,d,j,f){rd(c,d,j,f);const D_=[...document.querySelectorAll('dialog.dlg[open]')].pop();if(D_&&IT.dias(c,d)[j].length>=3)D_.append(h('div',{class:'links'},HER.btn('🧭 Ordenar mi día',()=>{D_.close();ODI.abre(c,j)},'ghost sm')))};
+  const ha=HAL.arma;HAL.arma=async function(){await ha();const z=document.querySelector('#hal .hal1');if(z&&!$('alcB')){const b=HER.btn('💰 ¿Para dónde me alcanza?',()=>ALC.abre(HAL.f.m),'ghost sm');b.id='alcB';z.after(h('div',{class:'links'},b,HER.btn('⚖️ Comparar dos destinos',()=>CDO.abre(HAL.cmp[0],HAL.cmp[1],HAL.f.m,S.lv),'ghost sm')))}};
+  const hc=HAL.compara;HAL.compara=async function(){const C=[...HAL.cmp];await hc();const D_=[...document.querySelectorAll('dialog.dlg[open]')].pop(),l=D_&&D_.querySelector('.cmt')&&D_.querySelector('.links');if(l&&C.length>=2)l.prepend(HER.btn('Comparar clima y visa',()=>{D_.close();CDO.abre(C[0],C[1],HAL.f.m,S.lv)},'sm'))};
+  const hp=HOY.pinta;HOY.pinta=async function(b,q){await hp.call(HOY,b,q);if(VIS.v!=='hoy')return;const Q=HER.dias(q),x=Q[HOY.k]||Q[0],l=b.querySelector('.hol .links');
+    if(l&&x&&!l.querySelector('[data-cll]')){const e=HER.btn('🚶 Modo en la calle',()=>CLL.abre(x.c,x.j),'ghost sm');e.dataset.cll=1;l.append(e)}};
+  const ap=ALB.pinta;ALB.pinta=async function(b,q){await ap.call(ALB,b,q);const c=VIS.v==='resumen'&&q.C.length&&b.querySelector('.cab');if(c&&!b.querySelector('[data-pel]')){const e=HER.btn('🎬 Película del viaje',()=>PEL.abre(),'ghost sm');e.dataset.pel=1;c.after(h('div',{class:'links',style:'margin:0 0 14px'},e))}};
+  const va=VIA.arma;VIA.arma=async function(){const r=va.call(VIA),s=VIA.caja;if(s&&s.isConnected&&!s.querySelector('[data-pel]')){const e=HER.btn('🎬 Película del viaje',()=>{VIA.para();PEL.abre()},'ghost sm');e.dataset.pel=1;s.append(h('div',{class:'links'},e))}return r};
+}
+
 /* ===== Mi viaje ordenado: un inicio que dice qué hacer ahora y todas las funciones repartidas en diez temas =====
    Cada función está en un solo tema. Las pestañas de antes siguen siendo las mismas vistas; ahora se muestran solo las del tema abierto. */
 const ORG={
@@ -12294,17 +12872,18 @@ const ORG={
     ['','Casa de cambio','Si te ofrecen un buen cambio','🏦','divisa cambiar dolares comision oficial billetes',()=>CDM.abre()],['','Último metro o bus','Te aviso antes de que pase','🌃','tren horario noche transporte alarma',()=>UMB.abre()],['','Lugares por ciudad','Tus favoritos, juntos por ciudad','⭐','guardados estrella favoritos lista',()=>LPC.abre()],['','Ahorro de batería','Para que el teléfono llegue a la noche','🪫','carga celular energia enchufe cargar',()=>BTR.abre()],
     ['','Cambios de hora','Cuándo cambias de zona y qué ajustar','🕐','huso horario reloj zona alarma',()=>CDH.abre()],['','Cerca de mí','Baños, farmacias, carga, cajeros y agua','🚻','bano wc toilet farmacia turno cajero cargar fuente',()=>CMI.abre()],['','Remedios allá','Cómo se llaman, para pedirlos en la farmacia','🏥','medicamento paracetamol ibuprofeno nombre farmacia',()=>RMA.abre()],['','Objetos perdidos','A quién llamar según dónde fue','🔦','perdi olvide taxi metro hotel aeropuerto',()=>OBP.abre()],
     ['','Tiempo libre','Los ratos sin plan y qué hacer','🌴','hueco libre aburrido ideas cerca',()=>TLB.abre()],['','Vacunas','Qué pide y recomienda cada país','💉','salud fiebre amarilla inmunizacion',()=>VIS.ver('guia')],
-    ['','Tax-free y devolución de IVA','Registra boletas y reglas 2026 de devolución','🧾','iva impuesto devolucion tax free reembolso boleta aeropuerto',()=>TXF.abre()],['','Aduana y regreso a Chile','Franquicia de obsequios, Duty Free y lista SAG','🛃','aduana chile sag declaracion jurada franquicia duty free alcohol tabaco',()=>ACL.abre()],['','Apps y pagos antes de aterrizar','Checklist de pagos, mapas y conexión por país','📲','alipay wechat naver suica esim apps pagos china japon corea',()=>APP.abre()],['','Reservas que abren con fecha','Agenda entradas y trenes con día y hora exacta','🎟️','ghibli ciudad prohibida shibuya sky shinkansen cupos apertura entradas',()=>VNT.abre()],['','Vigencia del pasaporte','Revisa la regla de 6 meses y 3 meses sin guardar tu número','🛂','pasaporte vencimiento vigencia 6 meses 3 meses schengen china',()=>PPV.abre()],['','Baterías y power banks en vuelo','Calcula Wh, reglas IATA y sello 3C de China','🔋','power bank bateria litio wh mah iata 3c cabina vuelo',()=>PWB.abre()],['','Tallas de ropa y calzado','Convierte tallas CL, US, UK, Japón, Corea y China','👟','tallas zapatos zapatillas ropa calzado cm mm eu us uk',()=>TLL.abre()],['','Conversor rápido de medidas','Temperatura, distancia, peso y volumen sin internet','🌡️','celsius fahrenheit km millas libras onzas galones medidas conversor',()=>UND.abre()],['','Costumbres y etiqueta local','Modales cotidianos y reglas de respeto por país','🙇','etiqueta costumbres modales palillos zapatos onsen templos respeto',()=>ETL.abre()],['','Salida de metro y punto de encuentro','Estación, salida exacta, puerta y aviso 15 min antes','🚪','metro salida estacion encuentro puerta mapa quedar',()=>SMT.abre()],['','Permisos electrónicos de entrada','ESTA, UK ETA, Visit Japan Web, K-ETA y ETIAS','🪪','esta eta etias keta visit japan permiso autorizacion visa digital',()=>PRM.abre()],['','Trenes de alta velocidad y andén','Ruta, coche, asiento, andén y equipaje grande','🚄','tren shinkansen ave 12306 anden via asiento boleto ferrocarril',()=>TRN.abre()],['','Envío de maletas entre hoteles','Despacho, entrega estimada y seguimiento','📦','takkyubin yamato envio maleta equipaje hotel despacho',()=>ENM.abre()],['','Cosas prestadas y arriendos','Equipos, depósitos y fecha límite de devolución','🔑','arriendo prestamo pocket wifi deposito garantia devolver',()=>ARD.abre()],['','Tarjeta de alergias y dieta','Pantalla grande en 7 idiomas para restaurantes','🍽️','alergia dieta gluten mani mariscos vegano vegetariano comida',()=>DTA.abre()],['','Pases y abonos por horas o días','Calcula la hora exacta de vencimiento de tus pases','⌛','pase abono jr pass metro 72h 48h horas dias vencimiento',()=>PSS.abre()],['','Seguro de viaje y asistencia','Póliza, teléfono 24/7 y comparación con tus fechas','🛡️','seguro poliza asistencia medica emergencia viaje cobertura',()=>SGR.abre()],['','Tarjetas bancarias y aviso de viaje','Alias, respaldo, bloqueo y estado de aviso de viaje','🏧','tarjeta banco credito debito bloqueo aviso viaje limite',()=>TBK.abre()],['','Plan B para días de lluvia','Alternativas bajo techo por ciudad y Google Maps','☔','lluvia plan b museo cafe techo mal tiempo panorama',()=>PLB.abre()],['','Respaldo de fotos y espacio','Último respaldo, destino y espacio libre del teléfono','📸','fotos respaldo backup nube ssd memoria espacio telefono',()=>RFT.abre()],['','Semana y cronograma','Tu ruta por semana con arrastrar y soltar y en cronograma','🗓️','semana cronograma gantt calendario arrastrar mover vista',()=>{CAL.modo='semana';VIS.ver('calendario')}],['','Tablero de ideas','Ordena tus lugares en Sin decidir, Imprescindible, Opcional y Ya tiene día','🧩','tablero kanban ideas prioridad imprescindible opcional columnas',()=>TBI.abre()],['','Pasar a Google Calendar','Abre cada día, reserva y actividad directo en Google Calendar','📆','google calendar exportar agenda enlace evento plantilla',()=>GCL.abre()],['','Llevar a Notion','Descarga un ZIP con CSV y notas del diario para importar en Notion','📓','notion exportar csv markdown zip diario itinerario',()=>NOT.abre()],['','Buscar un vuelo','Abre Skyscanner, LATAM y Google Flights con aeropuertos cercanos','🛫','vuelo skyscanner latam google flights pasaje aeropuerto iata',()=>BVU.abre()],['','Tus bancos','Accesos oficiales a Banco Falabella y Banco de Chile para tu viaje','🏛️','banco falabella cmr banco de chile viajes aviso tarjeta debito credito',()=>BNK.abre()],['','Tiendas de conveniencia','Cadenas por país, qué comprar al viajar y mapa cerca de ti','🏪','tiendas conveniencia konbini 7-eleven familymart lawson oxxo snacks',()=>TND.abre()],['','Horarios de cierre y último acceso','Anota la última entrada de museos o templos y recibe aviso antes','⏳','horario cierre ultimo acceso museo templo puerta hora',()=>HRC.abre()],['','Recibos y garantías de compras','Controla plazos de cambio o devolución sin guardar datos bancarios','🏷️','recibo boleta garantia cambio devolucion compra tienda',()=>RCB.abre()],['','Maletas despachadas y reclamo','Guarda etiqueta, señas y plazos del Convenio de Montreal con PIR','🛄','maleta despachada bodega etiqueta pir reclamo montreal equipaje',()=>MDP.abre()],['','Desayuno del hotel','El horario de este hotel y aviso antes de que cierre','🥐','desayuno buffet ryokan ultimo pedido manana',()=>DSY.abre()],['','Cierra este día','Anota el día de descanso de un local y te aviso','🚪','teikyubi cerrado lunes martes miercoles restorán museo',()=>TKY.abre()],['','Efectivo que sobra','El último día, gasta monedas que casi nadie cambia','🪙','monedas billetes cambio leftover cash aeropuerto',()=>EFS.abre()],['','Último pedido','Hasta qué hora puedes pedir, que no es la de cierre','🍜','last order lo rasuto oda cena cocina',()=>UPD.abre()],['','Llegada tarde al hotel','Si llegas de noche, llama para que no suelten la pieza','🌙','late check in no show recepcion medianoche',()=>LLT.abre()],['','Recoger la lavandería','Día y hora en que te entregan la ropa','🧺','lavanderia laundry retiro ropa limpia',()=>RLV.abre()],['','¿Me alcanzan los remedios?','Cuenta los días que te quedan, sin indicar dosis','💊','pastillas stock medicina dias tratamiento',()=>MAR.abre()],['','Mañana cambias de hotel','Aviso la noche anterior para dejar la maleta lista','🧳','checkout cambio alojamiento packing noche',()=>HCM.abre()],['','Código de acceso','Portón o caja de llaves, solo en este equipo','🔢','pin puerta airbnb keybox codigo entrada',()=>CAC.abre()],['','Encuentro del tour','Punto, hora y aviso 45 minutos antes','📍','tour guia punto encuentro actividad',()=>ETR.abre()],['','¿A qué hora salgo?','Cuándo salir hacia cada plan del día','🚶','salir traslado llegar puntual aviso hora camino leave',()=>HSA.abre()],['','Horarios que chocan','Planes demasiado juntos o imposibles','⚠️','choque conflicto solape cruce misma hora agenda conflict',()=>CHO.abre()],['','Lo que quedó pendiente','Pasa a otro día lo que no hiciste','↩️','pendiente mover reprogramar falto ayer missed',()=>QPD.abre()],['','Voy atrasado','Corre de una vez las horas que quedan','🏃','atraso tarde demora correr mover horas late delay',()=>ATR.abre()],['','Planes sin luz de día','Lugares al aire libre agendados de noche','🌇','atardecer anochecer oscuro sol amanecer luz sunset',()=>OSC.abre()],['','Espera con maletas','Las horas entre dejar la pieza y partir','🧳','checkout espera maletas equipaje vuelo tarde luggage',()=>HUE.abre()],['','Qué cambia en el próximo país','Moneda, enchufe, idioma y más al cruzar','🛂','frontera cambio pais moneda enchufe idioma border',()=>CPA.abre()],['','Antes de dejar el país','Compras y platos que te faltan','🛍️','ultimo dia compras platos regalos pendientes souvenir',()=>ULP.abre()],['','Días sin gastos anotados','Completa los gastos que olvidaste','🧾','olvide gastos ayer falta anotar expenses',()=>GSV.abre()],['','¿Me alcanza el efectivo?','Aviso antes de quedarte sin billetes','🏧','efectivo cajero billetes plata cash atm',()=>EFA.abre()]],
+    ['','Tax-free y devolución de IVA','Registra boletas y reglas 2026 de devolución','🧾','iva impuesto devolucion tax free reembolso boleta aeropuerto',()=>TXF.abre()],['','Aduana y regreso a Chile','Franquicia de obsequios, Duty Free y lista SAG','🛃','aduana chile sag declaracion jurada franquicia duty free alcohol tabaco',()=>ACL.abre()],['','Apps y pagos antes de aterrizar','Checklist de pagos, mapas y conexión por país','📲','alipay wechat naver suica esim apps pagos china japon corea',()=>APP.abre()],['','Reservas que abren con fecha','Agenda entradas y trenes con día y hora exacta','🎟️','ghibli ciudad prohibida shibuya sky shinkansen cupos apertura entradas',()=>VNT.abre()],['','Vigencia del pasaporte','Revisa la regla de 6 meses y 3 meses sin guardar tu número','🛂','pasaporte vencimiento vigencia 6 meses 3 meses schengen china',()=>PPV.abre()],['','Baterías y power banks en vuelo','Calcula Wh, reglas IATA y sello 3C de China','🔋','power bank bateria litio wh mah iata 3c cabina vuelo',()=>PWB.abre()],['','Tallas de ropa y calzado','Convierte tallas CL, US, UK, Japón, Corea y China','👟','tallas zapatos zapatillas ropa calzado cm mm eu us uk',()=>TLL.abre()],['','Conversor rápido de medidas','Temperatura, distancia, peso y volumen sin internet','🌡️','celsius fahrenheit km millas libras onzas galones medidas conversor',()=>UND.abre()],['','Costumbres y etiqueta local','Modales cotidianos y reglas de respeto por país','🙇','etiqueta costumbres modales palillos zapatos onsen templos respeto',()=>ETL.abre()],['','Salida de metro y punto de encuentro','Estación, salida exacta, puerta y aviso 15 min antes','🚪','metro salida estacion encuentro puerta mapa quedar',()=>SMT.abre()],['','Permisos electrónicos de entrada','ESTA, UK ETA, Visit Japan Web, K-ETA y ETIAS','🪪','esta eta etias keta visit japan permiso autorizacion visa digital',()=>PRM.abre()],['','Trenes de alta velocidad y andén','Ruta, coche, asiento, andén y equipaje grande','🚄','tren shinkansen ave 12306 anden via asiento boleto ferrocarril',()=>TRN.abre()],['','Envío de maletas entre hoteles','Despacho, entrega estimada y seguimiento','📦','takkyubin yamato envio maleta equipaje hotel despacho',()=>ENM.abre()],['','Cosas prestadas y arriendos','Equipos, depósitos y fecha límite de devolución','🔑','arriendo prestamo pocket wifi deposito garantia devolver',()=>ARD.abre()],['','Tarjeta de alergias y dieta','Pantalla grande en 7 idiomas para restaurantes','🍽️','alergia dieta gluten mani mariscos vegano vegetariano comida',()=>DTA.abre()],['','Pases y abonos por horas o días','Calcula la hora exacta de vencimiento de tus pases','⌛','pase abono jr pass metro 72h 48h horas dias vencimiento',()=>PSS.abre()],['','Seguro de viaje y asistencia','Póliza, teléfono 24/7 y comparación con tus fechas','🛡️','seguro poliza asistencia medica emergencia viaje cobertura',()=>SGR.abre()],['','Tarjetas bancarias y aviso de viaje','Alias, respaldo, bloqueo y estado de aviso de viaje','🏧','tarjeta banco credito debito bloqueo aviso viaje limite',()=>TBK.abre()],['','Plan B para días de lluvia','Alternativas bajo techo por ciudad y Google Maps','☔','lluvia plan b museo cafe techo mal tiempo panorama',()=>PLB.abre()],['','Respaldo de fotos y espacio','Último respaldo, destino y espacio libre del teléfono','📸','fotos respaldo backup nube ssd memoria espacio telefono',()=>RFT.abre()],['','Semana y cronograma','Tu ruta por semana con arrastrar y soltar y en cronograma','🗓️','semana cronograma gantt calendario arrastrar mover vista',()=>{CAL.modo='semana';VIS.ver('calendario')}],['','Tablero de ideas','Ordena tus lugares en Sin decidir, Imprescindible, Opcional y Ya tiene día','🧩','tablero kanban ideas prioridad imprescindible opcional columnas',()=>TBI.abre()],['','Pasar a Google Calendar','Abre cada día, reserva y actividad directo en Google Calendar','📆','google calendar exportar agenda enlace evento plantilla',()=>GCL.abre()],['','Llevar a Notion','Descarga un ZIP con CSV y notas del diario para importar en Notion','📓','notion exportar csv markdown zip diario itinerario',()=>NOT.abre()],['','Buscar un vuelo','Abre Skyscanner, LATAM y Google Flights con aeropuertos cercanos','🛫','vuelo skyscanner latam google flights pasaje aeropuerto iata',()=>BVU.abre()],['','Tus bancos','Accesos oficiales a Banco Falabella y Banco de Chile para tu viaje','🏛️','banco falabella cmr banco de chile viajes aviso tarjeta debito credito',()=>BNK.abre()],['','Tiendas de conveniencia','Cadenas por país, qué comprar al viajar y mapa cerca de ti','🏪','tiendas conveniencia konbini 7-eleven familymart lawson oxxo snacks',()=>TND.abre()],['','Horarios de cierre y último acceso','Anota la última entrada de museos o templos y recibe aviso antes','⏳','horario cierre ultimo acceso museo templo puerta hora',()=>HRC.abre()],['','Recibos y garantías de compras','Controla plazos de cambio o devolución sin guardar datos bancarios','🏷️','recibo boleta garantia cambio devolucion compra tienda',()=>RCB.abre()],['','Maletas despachadas y reclamo','Guarda etiqueta, señas y plazos del Convenio de Montreal con PIR','🛄','maleta despachada bodega etiqueta pir reclamo montreal equipaje',()=>MDP.abre()],['','Desayuno del hotel','El horario de este hotel y aviso antes de que cierre','🥐','desayuno buffet ryokan ultimo pedido manana',()=>DSY.abre()],['','Cierra este día','Anota el día de descanso de un local y te aviso','🚪','teikyubi cerrado lunes martes miercoles restorán museo',()=>TKY.abre()],['','Efectivo que sobra','El último día, gasta monedas que casi nadie cambia','🪙','monedas billetes cambio leftover cash aeropuerto',()=>EFS.abre()],['','Último pedido','Hasta qué hora puedes pedir, que no es la de cierre','🍜','last order lo rasuto oda cena cocina',()=>UPD.abre()],['','Llegada tarde al hotel','Si llegas de noche, llama para que no suelten la pieza','🌙','late check in no show recepcion medianoche',()=>LLT.abre()],['','Recoger la lavandería','Día y hora en que te entregan la ropa','🧺','lavanderia laundry retiro ropa limpia',()=>RLV.abre()],['','¿Me alcanzan los remedios?','Cuenta los días que te quedan, sin indicar dosis','💊','pastillas stock medicina dias tratamiento',()=>MAR.abre()],['','Mañana cambias de hotel','Aviso la noche anterior para dejar la maleta lista','🧳','checkout cambio alojamiento packing noche',()=>HCM.abre()],['','Código de acceso','Portón o caja de llaves, solo en este equipo','🔢','pin puerta airbnb keybox codigo entrada',()=>CAC.abre()],['','Encuentro del tour','Punto, hora y aviso 45 minutos antes','📍','tour guia punto encuentro actividad',()=>ETR.abre()],['','¿A qué hora salgo?','Cuándo salir hacia cada plan del día','🚶','salir traslado llegar puntual aviso hora camino leave',()=>HSA.abre()],['','Horarios que chocan','Planes demasiado juntos o imposibles','⚠️','choque conflicto solape cruce misma hora agenda conflict',()=>CHO.abre()],['','Lo que quedó pendiente','Pasa a otro día lo que no hiciste','↩️','pendiente mover reprogramar falto ayer missed',()=>QPD.abre()],['','Voy atrasado','Corre de una vez las horas que quedan','🏃','atraso tarde demora correr mover horas late delay',()=>ATR.abre()],['','Planes sin luz de día','Lugares al aire libre agendados de noche','🌇','atardecer anochecer oscuro sol amanecer luz sunset',()=>OSC.abre()],['','Espera con maletas','Las horas entre dejar la pieza y partir','🧳','checkout espera maletas equipaje vuelo tarde luggage',()=>HUE.abre()],['','Qué cambia en el próximo país','Moneda, enchufe, idioma y más al cruzar','🛂','frontera cambio pais moneda enchufe idioma border',()=>CPA.abre()],['','Antes de dejar el país','Compras y platos que te faltan','🛍️','ultimo dia compras platos regalos pendientes souvenir',()=>ULP.abre()],['','Días sin gastos anotados','Completa los gastos que olvidaste','🧾','olvide gastos ayer falta anotar expenses',()=>GSV.abre()],['','¿Me alcanza el efectivo?','Aviso antes de quedarte sin billetes','🏧','efectivo cajero billetes plata cash atm',()=>EFA.abre()],
+    ['','Ordenar mi día','Recorre menos sin mover tus horas fijas','🧭','ordenar ruta cercania optimizar caminar reorder route',()=>ODI.abre()],['','¿Para dónde me alcanza?','Destinos según tu presupuesto en pesos','💰','presupuesto plata destinos barato pesos budget affordable',()=>ALC.abre()],['','Comparar dos destinos','Costo, clima, visa y mejor época','⚖️','comparar versus clima visa epoca compare',()=>CDO.abre()],['','Modo en la calle','Tu próximo plan en pantalla grande','🚶','siguiente proximo calle grande direccion next street',()=>CLL.abre()],['','Película del viaje','Recorre tus ciudades, fotos y notas','🎬','pelicula video recorrido recuerdos fotos movie slideshow',()=>PEL.abre()]],
   /* [clave, icono, tema, qué resuelve, [[grupo, funciones (clave de vista o nombre)]]] */
-  T:[['planear','🗺️','Planear','Tu ruta, tus lugares y el grupo',[['Tu ruta',['plan','calendario','revision','Horarios que chocan','Horario del día','Cuenta regresiva del viaje','Mover el viaje','Mis viajes','Reservas que abren con fecha','Plan B para días de lluvia','Semana y cronograma','Pasar a Google Calendar','Llevar a Notion','Encuentro del tour']],['Lugares',['lugares','Lugares por ciudad','buscar','opciones','Buscar en mi viaje','Tablero de ideas','Buscar un vuelo']],['En grupo',['Compartir tu plan','Votación del grupo','Repartir al grupo']]]],
+  T:[['planear','🗺️','Planear','Tu ruta, tus lugares y el grupo',[['Tu ruta',['plan','calendario','revision','Horarios que chocan','Horario del día','Ordenar mi día','Cuenta regresiva del viaje','Mover el viaje','Mis viajes','Reservas que abren con fecha','Plan B para días de lluvia','Semana y cronograma','Pasar a Google Calendar','Llevar a Notion','Encuentro del tour']],['Lugares',['¿Para dónde me alcanza?','Comparar dos destinos','lugares','Lugares por ciudad','buscar','opciones','Buscar en mi viaje','Tablero de ideas','Buscar un vuelo']],['En grupo',['Compartir tu plan','Votación del grupo','Repartir al grupo']]]],
     ['papeles','🎫','Reservas y papeles','Códigos, pagos, visas y documentos',[['Reservas y pagos',['reservas','Pegar una reserva','pagos','Llegada tarde al hotel']],['Papeles',['documentos','guia','Días permitidos','tramites','Aduana y regreso a Chile','Vigencia del pasaporte','Permisos electrónicos de entrada']]]],
     ['vuelo','✈️','Vuelo y maleta','El avión, el jet lag y qué llevar',[['El vuelo',['vuelo','Check-in del vuelo','Asiento y puerta','¿De qué lado me siento?','Escala larga','Respira']],['Jet lag',['Plan contra el jet lag','Hora de dormir en destino','Cambios de hora','Qué cambia en el próximo país']],['La maleta',['equipaje','¿Cabe en la cabina?','Peso de la maleta','¿Va contigo o en la maleta?','Etiqueta para la maleta','Equipaje en consigna','Baterías y power banks en vuelo','Envío de maletas entre hoteles','Maletas despachadas y reclamo']]]],
-    ['dia','📅','Día a día','Qué toca hoy, mañana y en los ratos libres',[['Hoy y mañana',['hoy','Voy atrasado','Preparar mañana','Lo que quedó pendiente','Clima de mañana','clima','Feriados del país','Planes sin luz de día','¿Qué me pongo hoy?']],['Tiempo libre',['Tiempo libre','¿Qué hacemos ahora?','Que decida la ruleta','¿A quién le toca?']],['El hotel y la rutina',['¿Llevo todo?','Dejar el hotel','¿Dónde lo guardé?','¿Cuándo lavo la ropa?','Temporizadores','Sonidos para dormir','Luz de noche','herr','Conversor rápido de medidas','Cosas prestadas y arriendos','Horarios de cierre y último acceso','Desayuno del hotel','Recoger la lavandería','Mañana cambias de hotel','Espera con maletas','Código de acceso']]]],
+    ['dia','📅','Día a día','Qué toca hoy, mañana y en los ratos libres',[['Hoy y mañana',['hoy','Modo en la calle','Voy atrasado','Preparar mañana','Lo que quedó pendiente','Clima de mañana','clima','Feriados del país','Planes sin luz de día','¿Qué me pongo hoy?']],['Tiempo libre',['Tiempo libre','¿Qué hacemos ahora?','Que decida la ruleta','¿A quién le toca?']],['El hotel y la rutina',['¿Llevo todo?','Dejar el hotel','¿Dónde lo guardé?','¿Cuándo lavo la ropa?','Temporizadores','Sonidos para dormir','Luz de noche','herr','Conversor rápido de medidas','Cosas prestadas y arriendos','Horarios de cierre y último acceso','Desayuno del hotel','Recoger la lavandería','Mañana cambias de hotel','Espera con maletas','Código de acceso']]]],
     ['moverse','🚇','Moverse','Volver a tiempo y encontrar lo que necesitas',[['Volver a tiempo',['Volver al hotel','Último metro o bus','Hora de volver','¿A qué hora salgo?','Volver aquí']],['Cerca de ti',['Cerca de mí','¿Cuánto me demoro caminando?','¿Cuánto falta en la fila?','¿Qué tan lejos estoy de casa?']],['Transporte',['traslados','Tarjeta de transporte','Viaje en auto','Color y patente del auto','Salida de metro y punto de encuentro','Trenes de alta velocidad y andén','Pases y abonos por horas o días']]]],
     ['hablar','💬','Hablar y conectarse','Idioma, internet, batería y tu gente',[['Idioma',['frases','Traducir','Muéstralo con dibujos','Pizarra','Letrero grande','Deletrear','Lupa','Costumbres y etiqueta local','Tarjeta de alergias y dieta']],['Internet y batería',['Wifi guardado','Códigos QR','¿Me alcanzan los datos?','¿Alcanza el internet?','Ahorro de batería','¿Cuántas cargas me quedan?','Enchufes y voltaje','Apps y pagos antes de aterrizar']],['Tu gente',['Avisar en casa','Buena hora para llamar a casa','Contactos del viaje']]]],
     ['dinero','💳','Dinero','Lo que gastas, lo que queda y si conviene',[['Cada día',['Gasto del día','gastos','Días sin gastos anotados','efectivo','¿Me alcanza el efectivo?','presupuesto','¿Cuánto llevo gastado?','Efectivo que sobra']],['Antes de pagar',['Propinas','Casa de cambio','¿En qué moneda pago?','¿Es caro?','¿Cuál conviene más?','Chuleta de precios','Dividir la cuenta por plato','Tus bancos']],['Compras y devoluciones',['compras','Antes de dejar el país','Regalos pendientes','Plata por recuperar','Ahorrar para el viaje','Tax-free y devolución de IVA','Tallas de ropa y calzado','Tarjetas bancarias y aviso de viaje','Recibos y garantías de compras']]]],
     ['salud','🛟','Salud y seguridad','Si algo pasa y para que no pase',[['Si pasa algo',['Emergencias del país','Si algo sale mal','Señal de ayuda','Objetos perdidos','mano']],['Para evitar problemas',['Estafas comunes','Agua y comida segura']],['Cuidarte',['Vacunas','Remedios','Remedios allá','Protector solar','Agua del día','Seguro de viaje y asistencia','¿Me alcanzan los remedios?']]]],
-    ['recuerdos','📔','Comida y recuerdos','Tu diario, qué probar y tus fotos',[['Tu diario',['Nota rápida','diario','Racha de días de viaje','resumen','Carta para después']],['Comida y fotos',['platos','Luz para fotos','Reto de fotos','Lo mejor del viaje','Respaldo de fotos y espacio','Tiendas de conveniencia','Cierra este día','Último pedido']],['Logros y juegos',['logros','Cuántos destinos me faltan','Bingo de viaje','¿Cuál es más caro?']]]],
+    ['recuerdos','📔','Comida y recuerdos','Tu diario, qué probar y tus fotos',[['Tu diario',['Nota rápida','diario','Racha de días de viaje','resumen','Película del viaje','Carta para después']],['Comida y fotos',['platos','Luz para fotos','Reto de fotos','Lo mejor del viaje','Respaldo de fotos y espacio','Tiendas de conveniencia','Cierra este día','Último pedido']],['Logros y juegos',['logros','Cuántos destinos me faltan','Bingo de viaje','¿Cuál es más caro?']]]],
     ['avisos','🔔','Avisos y ajustes','Que el Atlas te avise solo',[['Que te avise',['Avisos de hoy','Recordatorios','Notificaciones','Avisos con el Atlas cerrado']],['Tu teléfono',['Silencio total','Fondo de pantalla']]]]],
   tema:k=>ORG.T.find(t=>t[0]===k),
   claves:t=>t[4].flatMap(g=>g[1]),
@@ -12382,6 +12961,9 @@ const INC={
   usadas(L){const U=ENC.usadas().map(ORG.f).filter(x=>!L.includes(x)).slice(0,4);return U.length?[h('h3',{class:'sub inh'},'Usadas hace poco'),h('div',{class:'inu'},...U.map(x=>h('button',{type:'button',class:'chip',on:{click:()=>ORG.va(x)}},HER.nt('i',x[3]),h('span',null,x[1]))))]:[]},
   temas(){if($('inC').firstChild)return;$('inC').replaceChildren(h('div',{class:'inz'},h('h3',{class:'sub inh'},'Todo, por tema'),HER.btn('De la A a la Z',()=>FUN.abre('az'),'ghost sm')),h('div',{class:'inm'},...ORG.T.map(t=>h('button',{type:'button',on:{click:()=>ORG.abre(t[0])}},HER.nt('i',t[1]),h('span',null,h('b',null,t[2]),h('small',null,t[3])),HER.nt('em',String(ORG.claves(t).length))))))}
 };
+{/* acceso al modo en la calle desde «Lo que sigue» */
+  const iv=INC.viaje;INC.viaje=function(...a){const o=iv.apply(INC,a),l=o[0]&&o[0].querySelector('.links');if(l)l.append(HER.btn('Modo en la calle',()=>CLL.abre(),'ghost sm'));return o};
+}
 ORG.arma();
 /* ===== en el teléfono, un campo cuyo texto no cabe pasa a ocupar toda la fila ===== */
 const ANCHO={
