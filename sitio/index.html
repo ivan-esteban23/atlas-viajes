@@ -12492,6 +12492,8 @@ const R6={
   async vuelo(c,f){if(!c)return BVU.abre();try{await MNO.lee()}catch(e){return BVU.abre()}const o=MNO.J[c];if(!o||c===SCL.c)return BVU.abre();BVU.abre({a:{c:SCL.c,n:SCL.n,lat:SCL[0],lng:SCL[1]},b:{c,n:o.n,lat:o.la,lng:o.lo},f})},
   fuente:t=>h('p',{class:'nota2'},h('span',null,'Fuente:'),HER.nt('span',' '),h('span',null,t)),
   mapa:(q,t)=>h('a',{class:'lnk',href:maps(q),target:'_blank',rel:'noopener'},t||'Maps'),
+  /* una ciudad escrita a mano solo se traduce si coincide con una del Atlas */
+  ciu(n,mio,c){if(!mio)return IDM.t(n);const d=CACHE[c],z=d&&d.places.find(p=>!p.mio&&p.city&&norm(p.city)===norm(n));return z?IDM.t(z.city):n},
   txt:(tag,s,a)=>sv(tag,{'data-nt':'',...a},document.createTextNode(s)),
   /* esquema de las paradas, ajustado a su distancia real aunque estén a pocas cuadras */
   esquema(P,o={}){
@@ -12581,13 +12583,13 @@ const ODI={
           h('div',null,R5.lug(y.p),h('small',null,y.h?HER.nt('span',y.h):null,y.he?h('span',null,'Ya hecho'):y.p.lat==null?h('span',null,'Sin ubicación: no se mueve'):y.h?h('span',null,y.g?'Hora flexible':'Hora fija'):!y.g?h('span',null,'Punto de partida'):null,prev&&y.i!==k?h('span',null,'Antes era la '+(y.i+1)):null,R6.mapa(y.p.q||y.p.n))),
           puede?h('button',{type:'button',class:'r6lock','aria-pressed':!lib.has(y.id),'aria-label':'Mantener fija esta hora',title:'Mantener fija esta hora',on:{click:()=>{lib.has(y.id)?lib.delete(y.id):lib.add(y.id);ver=true;pin(1)}}},lib.has(y.id)?'🔓':'🔒'):h('span')))});
       while(e<X.length)F.push(ext(X[e++]));
-      const cif=(a,b,cl)=>h('div',{class:cl||null},h('span',null,a),HER.nt('b',b)),des=()=>{if(ODI.deshace(c,d,x.j)){DES.oculta();ver=false;pin(1);toast('Listo, quedó como estaba')}},
+      const cif=(a,b,cl)=>h('div',{class:cl||null},h('span',null,a),HER.nt('b',b)),des=()=>{if(ODI.deshace(c,d,x.j)){DES.oculta();ver=false;pin(1)}},
         hayH=R.L.some(y=>y.h&&!y.he),ch=h('input',{type:'checkbox',checked:uno?'':null,on:{change:ev=>{uno=ev.target.checked;ver=true;pin(1)}}});
       out.replaceChildren(...[
-        u?h('div',{class:'r6avi'},h('p',null,'Aplicaste un orden nuevo a este día.'),h('div',{class:'links',style:'margin:8px 0 0'},HER.btn('Deshacer el cambio',des,'ghost sm'))):null,
+        u?h('div',{class:'r6avi',role:'status'},h('p',null,'Aplicaste un orden nuevo a este día.'),h('div',{class:'links',style:'margin:8px 0 0'},HER.btn('Deshacer el cambio',des,'ghost sm'))):null,
         R.ok?h('div',{class:'r6cif'},cif('Ahora',RUD.fkm(R.a)),cif('Con el orden nuevo',RUD.fkm(R.b)),cif('Te ahorras',RUD.fkm(R.a-R.b),'bien'))
           :h('div',{class:'r6avi',role:'status'},h('p',null,R.mov<2?'No hay suficientes paradas libres para reordenar.':'Este orden ya es de los más cortos.'),h('p',null,h('span',null,'Recorrido actual:'),HER.nt('b',' '+RUD.fkm(R.a)))),
-        R.ok?h('div',{class:'r6cab'},DZ.gr('Qué orden mirar',[[false,'Orden actual'],[true,'Orden nuevo']],ver,v=>{ver=v;pin(1)}),HER.btn('Aplicar el orden nuevo',()=>{if(!ODI.aplica(c,d,x.j,R))return;lib=new Set();pin(0);HER.deshacer('Orden cambiado',()=>{ODI.deshace(c,d,x.j);if(dl.open){ver=false;pin(1)}})})):null,
+        R.ok?h('div',{class:'r6cab'},DZ.gr('Qué orden mirar',[[false,'Orden actual'],[true,'Orden nuevo']],ver,v=>{ver=v;pin(1)}),HER.btn('Aplicar el orden nuevo',()=>{if(!ODI.aplica(c,d,x.j,R))return;lib=new Set();pin(0);const z=out.querySelector('.r6avi button');if(z)z.focus({preventScroll:true})})):null,
         h('div',{class:'r6dos'},M?M.e:h('div'),h('div',null,h('ol',{class:'r6lis'},...F),
           R.L[0].h||R.L[0].he?null:h('label',{class:'trc'},ch,h('span',null,'Empezar por la misma parada')),
           hayH?FZ.nota('Toca el candado de un lugar si su hora es flexible. Los lugares flexibles intercambian sus horas entre ellos.'):null))].filter(Boolean));
@@ -12709,7 +12711,7 @@ const CLL={
     if(mia)return{et:'Dirección',t:mia,q:mia.replace(/\s*\n\s*/g,', '),mia};
     if(f)return{et:'Dirección',t:IDM.t(f[1]),q:base};
     if(y.r&&y.r.nota)return{et:'Nota de tu reserva',t:y.r.nota,q:base};
-    const ci=y.p&&y.p.city?(y.p.mio?y.p.city:IDM.t(y.p.city)):'';
+    const ci=y.p&&y.p.city?R6.ciu(y.p.city,y.p.mio,c):'';
     return{et:'Zona (sin dirección exacta)',t:[ci,pa].filter((v,i,A)=>v&&A.indexOf(v)===i).join(', '),q:base,zona:1}},
   async abre(c0,j0){
     let P;try{P=await PSD.hoy();await MNO.lee().catch(()=>null)}catch(e){toast('No se pudo cargar. Revisa tu conexión.');return}
@@ -12720,6 +12722,7 @@ const CLL={
     const elige=()=>{const ahora=Date.now();
       if(x0&&x0.f!==FZ.hoy()){L=CLL.lista(x0,P.q);i=Math.max(0,L.findIndex(y=>!y.he));return}
       const r=CLL.busca(P,ahora);if(r){L=r.L;i=L.indexOf(r.y)}else{L=[];i=0}};
+    const pasa=n=>{edita=false;i+=n;const y=L[i];elige();auto=!!L[i]&&L[i].id===y.id&&L[i].x.j===y.x.j&&L[i].x.c===y.x.c;if(!auto){L=CLL.lista(y.x,P.q);i=Math.max(0,L.findIndex(z=>z.id===y.id))}pin()};
     const pin=()=>{
       tick=null;const y=L[i];
       if(!y){out.replaceChildren(R5.vacio('🌿','No te quedan planes pendientes','Agrega lugares u horas a tus días y aquí verás el próximo en grande.',HER.btn('¿Qué hacemos ahora?',()=>{dl.close();QHA.abre()}),HER.btn('Ir al plan',()=>R5.ir('plan'),'ghost')));return}
@@ -12753,7 +12756,7 @@ const CLL={
           h('div',{class:'links'},D_.q?h('a',{class:'btn',href:VHT.dir(D_.q,modo),target:'_blank',rel:'noopener'},'Cómo llegar'):null,D_.q?h('a',{class:'btn ghost',href:maps(D_.q),target:'_blank',rel:'noopener'},'Google Maps'):null,
             HER.btn('Mostrar al taxista',()=>HTA.muestra(y.r&&y.r.c||x.c,nom+'\n'+D_.t),'ghost')))),
         h('div',{class:'r6nav'},h('div',{class:'links'},HER.btn(D_.mia?'Cambiar dirección':'Anotar dirección',()=>{edita=true;fo.hidden=false;ta.focus()},'ghost sm'),auto?null:HER.btn('Volver al próximo',()=>{auto=true;elige();pin()},'ghost sm')),
-          h('div',{class:'links r6pas'},h('button',{class:'btn ghost sm',type:'button',disabled:i?null:'',on:{click:()=>{auto=false;edita=false;i--;pin()}}},'← Anterior'),HER.nt('b',(i+1)+' / '+L.length),h('button',{class:'btn ghost sm',type:'button',disabled:i<L.length-1?null:'',on:{click:()=>{auto=false;edita=false;i++;pin()}}},'Siguiente →'))),
+          h('div',{class:'links r6pas'},h('button',{class:'btn ghost sm',type:'button',disabled:i?null:'',on:{click:()=>pasa(-1)}},'← Anterior'),HER.nt('b',(i+1)+' / '+L.length),h('button',{class:'btn ghost sm',type:'button',disabled:i<L.length-1?null:'',on:{click:()=>pasa(1)}},'Siguiente →'))),
         fo,M?h('div',{class:'r6cm'},M.e,FZ.nota(aprox?'Este plan no tiene punto propio: el esquema muestra los otros lugares del día.':'Esquema del día. Los puntos chicos son otros lugares del Atlas.')):FZ.nota('Este plan no tiene un punto en el mapa del Atlas.'),
         !x.f?h('div',{class:'links'},HER.btn('Poner la fecha',()=>R5.ir('calendario'),'ghost sm')):'');
       out.querySelector('.r6info>div:nth-child(2)').className='r6tit';
@@ -12781,7 +12784,7 @@ const PEL={
       g.N.forEach(e=>{if(!e.ph.length)esc.push({g,gi,f:e.f,t:e.t});else e.ph.forEach((ph,n)=>esc.push({g,gi,f:e.f,t:e.t,ph,n,de:e.ph.length}))})});
     return{G,esc,N}},
   pais(c,d){const o=MNO.J&&MNO.J[c],p=d&&d.places.find(z=>z.lat!=null);if(!o&&!p)return null;return{c,n:byCode[c].name,pais:1,lat:o?o.la:p.lat,lng:o?o.lo:p.lng,X:[],L:[],N:[]}},
-  nom:g=>g.pais?IDM.nom(g.c):g.mio?g.n:IDM.t(g.n),
+  nom:g=>g.pais?IDM.nom(g.c):R6.ciu(g.n,g.mio,g.c),
   /* solo imágenes guardadas en el equipo: nunca una dirección de internet */
   async foto(id){const v=await FOT.lee(id);return typeof v==='string'&&v.startsWith('data:image/')?v:null},
   async mapa(G){
