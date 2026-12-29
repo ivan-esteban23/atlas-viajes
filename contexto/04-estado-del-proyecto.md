@@ -27,3 +27,10 @@
 - `sitio/` tiene **181 funciones** y 10 animaciones nuevas (`ACM4`). Claude revisó la ronda y corrigió los avisos. La siguiente ronda parte de 181.
 - Para no repetirlo: un aviso de salida no puede salir antes de que empiece el plan anterior; una marca como «Ya voy», «Voy bien» o «Dejarlo ir» debe guardar también la fecha (y la hora si corresponde), porque el lugar puede cambiar de día; lo de hoy que ya pasó no se muestra como problema.
 - Lo que estuvo bien y conviene repetir: inglés completo, avisos que se pueden callar, deshacer en cada cambio y el zip con barra normal.
+
+## Al día (29-12-2026, rondas 6 y 7)
+
+- `sitio/` tiene **196 funciones**: 5 de la ronda 6 y 10 de la ronda 7. La siguiente ronda parte de 196.
+- Claude corrigió en la ronda 7: «Hora de comer» avisaba que no quedaba rato para almorzar aunque ya había pasado un rato libre ese día; en «Cuentas al volver», una cuenta marcada como cerrada seguía cerrada aunque cambiara el monto o aparecieran otros gastos repetidos; los botones de «Guardados que te faltan» se estiraban en el teléfono.
+- Para no repetirlo: un aviso de «no queda tiempo» debe mirar también lo que ya pasó del día; la marca de una tarea con monto debe incluir el monto; al terminar una ronda, actualiza el número de funciones en `AGENTS.md`, `README.md` y `contexto/`.
+- Lo que estuvo bien y conviene repetir: el análisis previo, el inglés completo, deshacer exacto y ventanas que funcionan sin plan, sin fecha y sin internet.

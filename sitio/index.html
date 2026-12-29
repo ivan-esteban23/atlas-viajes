@@ -2056,7 +2056,7 @@ li>a.lnk,p.nota2>a.lnk:only-child,.rk details.cred a{display:inline-block;paddin
 @media(max-width:600px){.r7dos{grid-template-columns:minmax(0,1fr);gap:0}.r7tra>b{max-width:6.5em;font-size:14px}.r7d .r6cif b{font-size:18px}}
 .r7pt.le{background:var(--mut);opacity:.5}
 .r7d .fzi .lnk{justify-self:start;font-size:14px}
-.r7d .fzi .links{align-items:center}
+.r7d .fzi>.links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:0 1 auto}
 .r7d .r5c>p.m b{color:var(--ink)}
 .r7ley.ojo i.fu{background:var(--warn);opacity:.7}
 </style>
@@ -13002,7 +13002,9 @@ const HDC={
       ya=en.find(y=>y.r?y.r.k==='comida':y.a?R.test(y.a.t)||/restauran|comida|food|meal/i.test(y.a.t):/comida|gastronom|caf[eé] o bar/i.test(y.p.cat||'')),
       G=[];let m=hoy?Math.max(a,Math.ceil(n/5)*5):a;
       en.forEach(y=>{if(y.s-m>=du)G.push([m,y.s]);m=Math.max(m,y.e)});if(b-m>=du)G.push([m,b]);
-      return{id,t,a,b,sin,du,en,ya,g:G[0]||null,pas:hoy&&n>b-du,key:(x.f||x.c+x.j)+'|'+id}})},
+      /* si el rato libre de hoy ya pasó, no es un día sin tiempo para comer */
+      let m0=a,hubo=false;en.forEach(y=>{if(y.s-m0>=du)hubo=true;m0=Math.max(m0,y.e)});if(b-m0>=du)hubo=true;
+      return{id,t,a,b,sin,du,en,ya,g:G[0]||null,pas:hoy&&(n>b-du||hubo&&!G.length),key:(x.f||x.c+x.j)+'|'+id}})},
   pend(x,q,V){const n=R5.ahora();return HDC.de(x,q,V).find(c=>!c.ya&&!c.g&&!c.pas&&!V.ok[c.key]&&n>=c.a-60&&c.en.length)},
   aviso(X){if(!X.x||!X.q)return[];const c=HDC.pend(X.x,X.q,R5.lee(HDC.k));return c?R7.av('c'+c.id,'🍽️',c.sin,MNO.hm(c.a)+'–'+MNO.hm(c.b),()=>HDC.abre(),{h:FZ.mom(X.x.f,MNO.hm(c.a)),b:['Está bien así',()=>R7.marca(HDC.k,c.key,1,null,'Aviso silenciado')]}):[]},
   igual:(a,b)=>{a=norm(a).split(',')[0].trim();b=norm(b).split(',')[0].trim();return!!a&&!!b&&(a===b||a.includes(b)&&b.length>3||b.includes(a)&&a.length>3)},
@@ -13251,9 +13253,9 @@ const CVU={
       en=f=>f>=mas1(ini,-30)&&f<=mas1(fin,60);
     PAG.lee().L.filter(p=>p.k==='pago'&&!p.ok&&en(p.f)).sort(PAG.ord).forEach(p=>T.push({id:id('p'+p.id),i:'💳',t:'Pago pendiente',d:p.t+(p.p?' · '+R7.$(p.p.k):''),go:()=>R5.ir('pagos')}));
     RCP.lee().filter(r=>!r.ya).forEach(r=>{const g=GAS.arma(r.m,r.cur);T.push({id:id('r'+r.id),i:'💰',t:'Plata por recuperar',d:r.t+' · '+(g?R7.$(g.k):GAS.plata(r.m,r.cur)),go:()=>RCP.abre()})});
-    if((G.gente||[]).length>1)DIV.cuentas(DIV.saldos(G).P).forEach(([a,b,v])=>T.push({id:id('d'+a+'>'+b),i:'🤝',t:'Cuenta del grupo',d:DIV.nom(G,a)+' → '+DIV.nom(G,b)+' · '+R7.$(R7.clp(v)),go:()=>R5.ir('gastos',()=>{DIV.ab=true})}));
-    EFE.saldos(EFE.lee(),G.L).filter(s=>s.q>0&&s.c!=='CLP').forEach(s=>{const g=GAS.arma(s.q,s.c);T.push({id:id('e'+s.c),i:'💵',t:'Efectivo que sobró',d:GAS.plata(s.q,s.c)+(g?' ≈ '+R7.$(g.k):''),go:()=>R5.ir('efectivo')})});
-    const rep=GRP.lista().filter(g=>!R5.lee(GRP.k).ok[g.key]).length;if(rep)T.push({id:id('g'+rep),i:'👯',t:'Gastos repetidos por revisar',d:String(rep),go:()=>GRP.abre()});
+    if((G.gente||[]).length>1)DIV.cuentas(DIV.saldos(G).P).forEach(([a,b,v])=>T.push({id:id('d'+a+'>'+b+'|'+Math.round(R7.clp(v)/1000)),i:'🤝',t:'Cuenta del grupo',d:DIV.nom(G,a)+' → '+DIV.nom(G,b)+' · '+R7.$(R7.clp(v)),go:()=>R5.ir('gastos',()=>{DIV.ab=true})}));
+    EFE.saldos(EFE.lee(),G.L).filter(s=>s.q>0&&s.c!=='CLP').forEach(s=>{const g=GAS.arma(s.q,s.c);T.push({id:id('e'+s.c+'|'+Math.round(s.q)),i:'💵',t:'Efectivo que sobró',d:GAS.plata(s.q,s.c)+(g?' ≈ '+R7.$(g.k):''),go:()=>R5.ir('efectivo')})});
+    const RG=GRP.lista().filter(g=>!R5.lee(GRP.k).ok[g.key]),rep=RG.length;if(rep)T.push({id:id('g'+RG.map(g=>g.key).sort().join('·')),i:'👯',t:'Gastos repetidos por revisar',d:String(rep),go:()=>GRP.abre()});
     if(G.L.length)T.push({id:id('banco'),i:'🏦',t:'Comparar tus gastos con la cartola del banco',d:'',go:()=>BNK.abre()});
     const C=GAS.C.map(c=>[c,G.L.filter(e=>e.cat===c).reduce((a,e)=>a+e.k,0)]).filter(c=>c[1]>0).sort((a,b)=>b[1]-a[1]);
     return{T,C,fin,g:G.L.reduce((a,e)=>a+e.k,0),b:R7.clp(A.b),dia:G.L.filter(GDI.F).reduce((a,e)=>a+e.k,0)/Q.length}},
