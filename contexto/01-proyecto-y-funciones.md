@@ -14,11 +14,13 @@ Y 10 más (206 en total, ronda 8): Liberar un día (LBD), ¿Qué alcanzo a hacer
 
 Y 10 más (216 en total, ronda 9): Lo que viene (LQV), Fechas importantes (FIM), Suscripciones y pruebas gratis (SUS), Cuentas de la casa (CSA), Cuotas del viaje (CUO), Vales y créditos por vencer (VCR), Archivador de boletas (ABO), Compras en tu ruta (CRU), Versiones del itinerario (VER) e Imprescindibles a salvo (IMS). Ayudas en `R9`; animaciones en `ACM8`; claves `atlas-r9-*`; archivos de boletas en la base IndexedDB `atlas-r9-boletas`. `R9A` agrupa los avisos y `R9L` («Llevar a otro equipo») exporta y une los datos; ninguno cuenta como función. Detalle en `analisis-ronda-9.md`.
 
+Ronda 10, fase 1 (siguen 216 funciones): rankings de ciudades, playas y desiertos, y «Viajar por tipo de lugar» en Mundo y Explorar. El código está en `R10T` y `R10K`; las cinco animaciones, en `ACM9`. No guarda datos nuevos. Detalle en `analisis-ronda-10.md`.
+
 ## 2. De qué trata el proyecto
 
-- Es una guía de viajes personal, en una sola página web: **136 destinos** de todos los continentes, más la Antártida, y cinco rankings (islas, montañas y treks, castillos con gótico y museos, termas, música y vinilos).
+- Es una guía de viajes personal, en una sola página web: **136 destinos** de todos los continentes con **1.708 lugares**, más la Antártida, y ocho rankings (ciudades, playas, desiertos, islas, montañas y treks, castillos con gótico y museos, termas, música y vinilos).
 - Cada país tiene lugares, comida, restaurantes, hoteles en tres niveles (low, mid, lujo), itinerario, presupuesto, mejor época, requisitos de llegada, mapa y fotos.
-- **«Mi viaje»** es la parte más usada: acompaña a la persona antes, durante y después del viaje con **161 funciones**.
+- **«Mi viaje»** es la parte más usada: acompaña a la persona antes, durante y después del viaje con **216 funciones**.
 - Iván viaja desde Chile, con el peso chileno (CLP) como moneda base. Primer viaje previsto: China, y luego Japón y Corea del Sur.
 - El sitio está en Cloudflare Workers como archivos estáticos y es **público**. Iván sube cada versión a mano.
 - En los dictados de Iván, «la tienda» quiere decir el Atlas.
