@@ -258,4 +258,8 @@ Mozambique es el caso más delicado. Se puede incluir limitándolo al centro y s
 
 ### Segundo grupo de la Fase 2 (29-12-2026)
 
-59 lugares en 14 destinos de Centroamérica y el Caribe, todos en 12 (1.824 en total). Cuba no recibió lugares por el aviso de no viajar. 125 ubicaciones confirmadas y 4 corregidas. Quedan 54 lugares en 20 destinos de África, Indonesia y Oceanía.
+59 lugares en 14 destinos de Centroamérica y el Caribe, todos en 12 (1.824 en total). Cuba no recibió lugares por el aviso de no viajar. 125 ubicaciones confirmadas y 4 corregidas.
+
+### Tercer grupo de la Fase 2 (29-12-2026)
+
+54 lugares en 20 destinos de África, Indonesia y Oceanía (1.878 en total). Solo Cuba queda bajo 12, a propósito.

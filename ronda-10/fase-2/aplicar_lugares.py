@@ -18,8 +18,8 @@ def meses(t):
     for x in t.split(', '):
         p=[AB.index(y) for y in x.split('–')];o|=set(rango(p[0],p[-1]))
     return o
-SITIO=[('sandals.','Sandals'),('fodors','Fodor’s'),('ticotimes','The Tico Times'),('audleytravel','Audley Travel'),('rosehall','Rose Hall'),('jamaicaobserver','Jamaica Observer'),('whc.unesco','UNESCO'),('discoverpuertorico','Discover Puerto Rico'),('visitcentroamerica','Visit Centroamérica')]
-CONT={'america':'CL AR PE BR CO EC BO UY PY CA AW BB BS BZ CR CW DO GT HN JM NI PA PR SV','europa':'DE ES','resto':'EG KE TZ ZA AU'}
+SITIO=[('niuepocketguide','Niue Pocket Guide'),('ncdc.gov.pg','NCDC'),('sandals.','Sandals'),('fodors','Fodor’s'),('ticotimes','The Tico Times'),('audleytravel','Audley Travel'),('rosehall','Rose Hall'),('jamaicaobserver','Jamaica Observer'),('whc.unesco','UNESCO'),('discoverpuertorico','Discover Puerto Rico'),('visitcentroamerica','Visit Centroamérica')]
+CONT={'america':'CL AR PE BR CO EC BO UY PY CA AW BB BS BZ CR CW DO GT HN JM NI PA PR SV','europa':'DE ES','asia':'ID','resto':'EG KE TZ ZA AU BW MA MU NA CK FJ FM KI MH NC NU PF PG PW SB TO TV VU WS'}
 MEN=dict(zip(AB,'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()))
 def en_meses(t):return 'all year' if t=='todo el año' else re.sub('[a-z]{3}',lambda m:MEN[m[0]],t)
 fotos={}

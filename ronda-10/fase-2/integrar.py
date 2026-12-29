@@ -23,7 +23,7 @@ X={"BR|br-r10-noronha":["islas","noronha"],"PE|pe-r10-huayhuash":["montanas","hu
 cam('["desiertos","simpson"]},/*r10x*/','["desiertos","simpson"],'+json.dumps(X,separators=(',',':'))[1:-1]+'},/*r10x*/')
 AL={"Alejandría":"Alexandria","Templo de Filé":"Philae Temple","Monte Kenia":"Mount Kenya","Lago Naivasha":"Lake Naivasha","Lago Manyara":"Lake Manyara","Tsavo Este":"Tsavo East","Isla de los Museos":"Museum Island Museumsinsel Pergamon","Islas de Toronto":"Toronto Islands","Museo del Prado":"Prado Museum","Catedral de Sal de Zipaquirá":"Salt Cathedral","Islas del Rosario":"Rosario Islands","Montaña de la Mesa":"Table Mountain","Campo base del Everest":"Everest Base Camp EBC","Circuito del Annapurna":"Annapurna Circuit","Islas Feroe":"Faroe Islands","Maldivas":"Maldives","Santa Lucía":"Saint Lucia","Monte Kinabalu":"Mount Kinabalu","Sendero del Círculo Polar Ártico":"Arctic Circle Trail","Islas del Titicaca: Uros y Taquile":"Lake Titicaca"}
 cam('"Playa de Ipanema":"Ipanema Beach"},\n  es:t=>','"Playa de Ipanema":"Ipanema Beach",'+json.dumps(AL,ensure_ascii=False,separators=(',',':'))[1:-1]+'},\n  es:t=>')
-s=re.sub(r'1\.(708|765) lugares','1.824 lugares',s);open(IX,'w',encoding='utf-8').write(s)
+s=re.sub(r'1\.(708|765|824) lugares','1.878 lugares',s);open(IX,'w',encoding='utf-8').write(s)
 # inglés: la página escribe los meses completos (función MC), y así se guardan las claves
 P=json.load(open(os.path.join(AQ,'pares.json'),encoding='utf-8'))
 i=s.index('function MC(s){');mc=s[i:s.index('const MCH=')]

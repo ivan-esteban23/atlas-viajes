@@ -223,3 +223,66 @@ Seguridad: avisos de GOV.UK de Guatemala, Honduras, Nicaragua, Jamaica y Cuba (2
 Sin confirmar: horarios y precios actuales, el estado del Museo Kura Hulanda (CW) y si volvieron las balsas de Martha Brae (JM) tras el huracán Melissa. Las fichas piden confirmarlo. Las Cavernas de Camuy (PR) no se agregaron porque estaban cerradas.
 
 Ubicaciones confirmadas: artículo de Wikipedia de cada lugar, en `ronda-10/fase-2/ubicaciones.py`.
+
+## Tercer grupo: África, Indonesia y Oceanía (leídas el 29-12-2026)
+
+| Lugar | Fuente |
+| --- | --- |
+| Gaborone (BW) | <https://en.wikipedia.org/wiki/Gaborone> |
+| Reserva Mokolodi (BW) | <https://en.wikipedia.org/wiki/Mokolodi_Nature_Reserve> |
+| Kalahari Central (BW) | <https://en.wikivoyage.org/wiki/Central_Kalahari_Game_Reserve> |
+| Parque Kgalagadi (BW) | <https://en.wikivoyage.org/wiki/Kgalagadi_Transfrontier_Park> |
+| Nxai Pan y los baobabs de Baines (BW) | <https://en.wikipedia.org/wiki/Nxai_Pan_National_Park> |
+| Essaouira (MA) | <https://en.wikivoyage.org/wiki/Essaouira> |
+| Volubilis (MA) | <https://en.wikipedia.org/wiki/Volubilis> |
+| Rabat (MA) | <https://en.wikipedia.org/wiki/Rabat> |
+| Port Louis y su mercado (MU) | <https://en.wikivoyage.org/wiki/Port_Louis> |
+| Aapravasi Ghat (MU) | <https://en.wikipedia.org/wiki/Aapravasi_Ghat> |
+| Grand Baie (MU) | <https://en.wikipedia.org/wiki/Grand_Baie> |
+| Flic en Flac (MU) | <https://en.wikipedia.org/wiki/Flic-en-Flac> |
+| Swakopmund (NA) | <https://en.wikivoyage.org/wiki/Swakopmund> |
+| Windhoek (NA) | <https://en.wikipedia.org/wiki/Windhoek> |
+| Meseta de Waterberg (NA) | <https://en.wikivoyage.org/wiki/Waterberg_Plateau_Park> |
+| Lüderitz (NA) | <https://en.wikivoyage.org/wiki/L%C3%BCderitz> |
+| Yogyakarta: el palacio y Malioboro (ID) | <https://en.wikivoyage.org/wiki/Yogyakarta> |
+| Mitiaro: pozas y cuevas (CK) | <https://en.wikipedia.org/wiki/Mitiaro> |
+| Suva y el Museo de Fiyi (FJ) | <https://en.wikipedia.org/wiki/Suva> |
+| Templo Sri Siva Subramaniya (FJ) | <https://en.wikivoyage.org/wiki/Nadi> |
+| Bosque Colo-i-Suva (FJ) | <https://en.wikipedia.org/wiki/Colo-i-Suva_Forest_Reserve> |
+| Monte Koroyanitu (FJ) | <https://en.wikipedia.org/wiki/Koroyanitu_National_Heritage_Park> |
+| Kolonia (FM) | <https://en.wikipedia.org/wiki/Kolonia> |
+| Butaritari (KI) | <https://en.wikipedia.org/wiki/Butaritari> |
+| Tarawa Norte (KI) | <https://en.wikipedia.org/wiki/North_Tarawa> |
+| Tabiteuea (KI) | <https://en.wikipedia.org/wiki/Tabiteuea> |
+| Atolón Mili (MH) | <https://en.wikipedia.org/wiki/Mili_Atoll> |
+| Atolón Ailuk y sus canoas (MH) | <https://en.wikipedia.org/wiki/Ailuk_Atoll> |
+| Atolón Namdrik (MH) | <https://en.wikipedia.org/wiki/Namdrik_Atoll> |
+| Faro Amédée (NC) | <https://en.wikipedia.org/wiki/Am%C3%A9d%C3%A9e_Lighthouse> |
+| Cañón de Togo (NU) | <https://niuepocketguide.com/7-best-sea-tracks-on-the-east-coast-of-niue> |
+| Papeete y su mercado (PF) | <https://en.wikivoyage.org/wiki/Papeete> |
+| Huahine (PF) | <https://en.wikipedia.org/wiki/Huahine> |
+| Tikehau (PF) | <https://en.wikipedia.org/wiki/Tikehau> |
+| Parque Nacional Varirata (PG) | <https://ncdc.gov.pg/places-to-visit/varirata-national-park.html> |
+| Atolón Kayangel (PW) | <https://en.wikipedia.org/wiki/Kayangel> |
+| Isla Savo (SB) | <https://en.wikipedia.org/wiki/Savo_Island> |
+| Tulagi (SB) | <https://en.wikipedia.org/wiki/Tulagi> |
+| Tumbas reales de Lapaha (TO) | <https://en.wikivoyage.org/wiki/Tongatapu> |
+| Islote Funafala (TV) | <https://en.wikipedia.org/wiki/Funafala> |
+| Nukulaelae (TV) | <https://en.wikipedia.org/wiki/Nukulaelae> |
+| Atolón Nui (TV) | <https://en.wikipedia.org/wiki/Nui_(atoll)> |
+| Niutao (TV) | <https://en.wikipedia.org/wiki/Niutao> |
+| Port Vila (VU) | <https://en.wikivoyage.org/wiki/Port_Vila> |
+| Dominio del jefe Roi Mata (VU) | <https://en.wikipedia.org/wiki/Chief_Roi_Mata%27s_Domain> |
+| Punta del Millón de Dólares (VU) | <https://en.wikipedia.org/wiki/Million_Dollar_Point> |
+| Malakula (VU) | <https://en.wikipedia.org/wiki/Malakula> |
+| Epi y la bahía Lamen (VU) | <https://en.wikipedia.org/wiki/Epi_(island)> |
+| Apia (WS) | <https://en.wikivoyage.org/wiki/Apia> |
+| Poza de la cueva Piula (WS) | <https://en.wikipedia.org/wiki/Piula_Cave_Pool> |
+| Toboganes de Papaseʻea (WS) | <https://en.wikivoyage.org/wiki/Upolu> |
+| Lago Lanotoʻo (WS) | <https://en.wikipedia.org/wiki/Lake_Lanoto%27o> |
+| Parque O Le Pupu-Puʻe (WS) | <https://en.wikipedia.org/wiki/O_Le_Pupu-Pu%CA%BFe_National_Park> |
+| Isla Manono (WS) | <https://en.wikivoyage.org/wiki/Upolu> |
+
+No se agregó el volcán Bromo (Indonesia) porque desde noviembre de 2026 hay un límite de 1 km alrededor del cráter. Ambrym (Vanuatu) quedó fuera por no confirmar el acceso a los cráteres.
+
+Sin confirmar: horarios, precios, y vuelos y barcos a los atolones. Las ubicaciones del Cañón de Togo, Varirata y Papaseʻea son aproximadas y no salen de su fuente.
