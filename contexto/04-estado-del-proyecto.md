@@ -95,4 +95,5 @@
 - `sitio/` tiene **136 destinos, 1.878 lugares, 8 rankings** más la Antártida y **216 funciones**.
 - 54 lugares nuevos en 20 destinos de África, Indonesia y Oceanía (BW, MA, MU, NA, ID, CK, FJ, FM, KI, MH, NC, NU, PF, PG, PW, SB, TO, TV, VU, WS). Datos en `ronda-10/fase-2/lugares_3.py`; se aplican con `python3 aplicar_lugares.py lugares_3`.
 - **Todos los destinos tienen 12 lugares o más, salvo Cuba (6), a propósito.** Con eso termina la parte de lugares de la Fase 2.
-- **Falta de la Fase 2:** fotos de los 113 lugares nuevos del segundo y tercer grupo, y 24 antiguas sin foto libre.
+- **Fotos:** 110 de los 113 lugares nuevos ya tienen la suya, de Wikimedia Commons, puestas con `poner_fotos.py`. Autores y licencias en `ronda-10/fuentes-fase-2.md`.
+- **Falta de la Fase 2:** 27 lugares sin foto libre que sirva: 24 antiguos y 3 nuevos (Las Flores y El Cuco, Funafala, Punta del Millón de Dólares).

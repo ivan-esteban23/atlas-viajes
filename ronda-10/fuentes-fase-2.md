@@ -286,3 +286,124 @@ Ubicaciones confirmadas: artículo de Wikipedia de cada lugar, en `ronda-10/fase
 No se agregó el volcán Bromo (Indonesia) porque desde noviembre de 2026 hay un límite de 1 km alrededor del cráter. Ambrym (Vanuatu) quedó fuera por no confirmar el acceso a los cráteres.
 
 Sin confirmar: horarios, precios, y vuelos y barcos a los atolones. Las ubicaciones del Cañón de Togo, Varirata y Papaseʻea son aproximadas y no salen de su fuente.
+
+## Fotos del segundo y tercer grupo
+
+110 fotos de Wikimedia Commons, bajadas el 29-12-2026 a 640 px o menos.
+
+| Lugar | Autor | Licencia | Página |
+|---|---|---|---|
+| aw-r10-altovista | Natalie Liao Jen | CC BY-SA 3.0 | <https://commons.wikimedia.org/wiki/File:Alto_Vista_Chapel_(3),_Noord,_ARUBA.JPG> |
+| aw-r10-arashi | SIryn | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:20190428_Arashi_beach_Aruba_-_overview.jpg> |
+| aw-r10-casibari | Rarends297 | CC0 | <https://commons.wikimedia.org/wiki/File:Casibari_Rock_Formations_09.jpg> |
+| aw-r10-oranjestad | Rinus de Graaff | CC0 | <https://commons.wikimedia.org/wiki/File:Rinus_de_Graaff,_Fort_Zoutman,_1982-06-01,_ANA-DIG-DEGRAAFF-178,_Archivo_Nacional_Aruba.jpg> |
+| aw-r10-palmbeach | Bjørn Christian Tørrissen | CC BY-SA 3.0 | <https://commons.wikimedia.org/wiki/File:Palm-Beach-Aruba-2013.JPG> |
+| aw-r10-sannicolas | Ginelly.Q | CC0 | <https://commons.wikimedia.org/wiki/File:Mural_art_in_and_around_Mainstreet,_San_Nicolas_Aruba_05.jpg> |
+| bb-r10-crane | Johnmartindavies | CC BY-SA 3.0 | <https://commons.wikimedia.org/wiki/File:Crane_Beach.JPG> |
+| bb-r10-oistins | ROxBo | Public domain | <https://commons.wikimedia.org/wiki/File:Miami_Beach,_Barbados.jpg> |
+| bb-r10-speightstown | Postdlf | CC BY-SA 3.0 | <https://commons.wikimedia.org/wiki/File:Speightstown_040.jpg> |
+| bb-r10-stnicholas | Pontificalibus | CC BY-SA 3.0 | <https://commons.wikimedia.org/wiki/File:StNicholasAbbey.jpg> |
+| bb-r10-welchman | JERRYE AND ROY KLOTZ MD | CC BY-SA 3.0 | <https://commons.wikimedia.org/wiki/File:WELCHMAN_HALL_GULLY_TROPICAL_PRESERVE_-_BARBADOS.jpg> |
+| bs-r10-bimini | Per Ola Wiberg from Ekerö, Sweden | CC BY 2.0 | <https://commons.wikimedia.org/wiki/File:Flickr_-_Per_Ola_Wiberg_~_mostly_away_-_Bimini_~_fishermen_returning...jpg> |
+| bs-r10-cat | Shane.torgerson | CC BY 3.0 | <https://commons.wikimedia.org/wiki/File:The_Hermitage,_Cat_Island,_Bahamas.jpg> |
+| bs-r10-inagua | U. S. Fish and Wildlife Service - Northeast Region | Public domain | <https://commons.wikimedia.org/wiki/File:Greater_flamingos_in_salt_ponds._(6771442705).jpg> |
+| bs-r10-lucayan | EgorovaSvetlana | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Inland_blue_Hole_Ben%E2%80%99s_Cave_Lucayan_National_Park_of_the_Bahamas_in_Grand_Bahama.jpg> |
+| bw-r10-gaborone | Lkabs | CC0 | <https://commons.wikimedia.org/wiki/File:Three_Dikgosi_monument_in_Gaborone.jpg> |
+| bw-r10-kalahari | Benjamin Hollis from Seattle, WA, USA | CC BY 2.0 | <https://commons.wikimedia.org/wiki/File:Oryx_running_(8025786809).jpg> |
+| bw-r10-kgalagadi | Bougnat87 | CC BY-SA 3.0 | <https://commons.wikimedia.org/wiki/File:Dunes_rouges_du_Kgalagadi_kalahari.JPG> |
+| bw-r10-mokolodi | Sneza.majur | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D1%98%D0%B7%D0%B0%D0%B6_%D0%9C%D0%BE%D0%BA%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D1%98%D0%B0.jpg> |
+| bw-r10-nxai | Fabio Achilli from Milano, Italy | CC BY 2.0 | <https://commons.wikimedia.org/wiki/File:Baines_Baobabs,_Nxai_Pan_(48591822591).jpg> |
+| bz-r10-altunha | Denis Barthel | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Altun_Ha_Belize_22.jpg> |
+| bz-r10-cayecaulker | dronepicr | CC BY 2.0 | <https://commons.wikimedia.org/wiki/File:Caye_Caulker_Belize_aerial_(20688990128).jpg> |
+| bz-r10-placencia | Jim McIntosh | CC0 | <https://commons.wikimedia.org/wiki/File:Placencia_Belize,_December_2021_-_The_Beach.jpg> |
+| bz-r10-sanignacio | Denis Barthel | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Cahal_Pech_Jul_10_2015_110.jpg> |
+| ck-r10-mitiaro | John Game from Berkeley, United States | CC BY 2.0 | <https://commons.wikimedia.org/wiki/File:Mitiaro,_Cook_Islands_in_1988_(Lakes).jpg> |
+| cr-r10-cahuita | Pavel Kirillov from St.Petersburg, Russia | CC BY-SA 2.0 | <https://commons.wikimedia.org/wiki/File:View_of_Cahuita_National_Park,_CR_(9901357883).jpg> |
+| cr-r10-poas | Jorge Cancela | CC BY 2.0 | <https://commons.wikimedia.org/wiki/File:Volc%C3%A1n_Po%C3%A1s_(31390942682).jpg> |
+| cw-r10-casabao | Charles Hoffman from New York, United States | CC BY-SA 2.0 | <https://commons.wikimedia.org/wiki/File:Playa_Cas_Abao,_Cura%C3%A7ao_(4384119620).jpg> |
+| cw-r10-christoffel | René Bongard | CC BY-SA 3.0 | <https://commons.wikimedia.org/wiki/File:Christoffelpark_-_panoramio_(1).jpg> |
+| cw-r10-kurahulanda | Pi3.124 | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Kura_Hulanda_Museum_interior.jpg> |
+| cw-r10-pietermaai | Hardscarf | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Pietermaai_-_driesprong_Theaterstraat-Pietermaai.jpg> |
+| cw-r10-portomari | dronepicr | CC BY 2.0 | <https://commons.wikimedia.org/wiki/File:Playa_Porto_Mari_beach_(34089797754).jpg> |
+| do-r10-cabarete | Autor sin nombre (Pixabay) | CC0 | <https://commons.wikimedia.org/wiki/File:Cabarete_Sosua_Dominican_Republic_People.jpg> |
+| do-r10-chavon | Mstyslav Chernov | CC BY-SA 3.0 | <https://commons.wikimedia.org/wiki/File:Amphitheater_in_Altos_de_Chav%C3%B3n,_La_Romana,_Dominican_Republic.jpg> |
+| do-r10-jarabacoa | Jos1950 | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Salto_Jimenoa_300.jpg> |
+| do-r10-puntacana | Cid Penteado Jr | CC BY-SA 3.0 | <https://commons.wikimedia.org/wiki/File:PUNTA_CANA_-_panoramio.jpg> |
+| fj-r10-coloisuva | Tucoxn | CC BY-SA 3.0 | <https://commons.wikimedia.org/wiki/File:Colo-i-Suva_rope-swing.jpg> |
+| fj-r10-koroyanitu | Rickard Törnblad | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Waterfall_in_Koroyanitu_National_Heritage_Park,_Viti_Levu,_Fiji_-_August_2016.jpg> |
+| fj-r10-sivatemple | Maksym Kozlenko | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Sri_Siva_Subramaniya_Temple_7,_Nadi.jpg> |
+| fj-r10-suva | Matthias Süßen | CC BY-SA 3.0 | <https://commons.wikimedia.org/wiki/File:Fiji_Museum_Clock_Tower_Suva_MatthiasSuessen-7816.jpg> |
+| fm-r10-kolonia | Uhooep | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Spanish_Wall,_Kolonia,_Pohnpei.jpg> |
+| gt-r10-chichi | Toby Argüelles | CC BY-SA 2.0 | <https://commons.wikimedia.org/wiki/File:Chichicastenango_market.jpg> |
+| gt-r10-flores | Juan Francisco | CC BY-SA 2.0 | <https://commons.wikimedia.org/wiki/File:Flores_Island.jpg> |
+| gt-r10-quirigua | LBM1948 | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Quirigu%C3%A1_(2004)_08.jpg> |
+| gt-r10-xela | Akr9091 | CC0 | <https://commons.wikimedia.org/wiki/File:Streets_of_Quetzaltenango_City,_Guatemala.jpg> |
+| hn-r10-celaque | ETXEVERZ | Public domain | <https://commons.wikimedia.org/wiki/File:Celaque.JPG> |
+| hn-r10-comayagua | Óscar Coello | CC BY-SA 2.0 | <https://commons.wikimedia.org/wiki/File:Catedral_de_Comayagua_en_Navidad,_Honduras.jpg> |
+| hn-r10-cuerosalado | Nachomarina | CC BY-SA 3.0 | <https://commons.wikimedia.org/wiki/File:P%C3%A1jaro_de_honduras.JPG> |
+| hn-r10-latigra | Blindc1rca | Public domain | <https://commons.wikimedia.org/wiki/File:SanJuancito2010.jpg> |
+| hn-r10-puntasal | Ricky Ng-Adam | CC BY-SA 3.0 | <https://commons.wikimedia.org/wiki/File:Jeannette_Kawas_Punta_Sal_Beach_Near_Entrance_of_Sendero_Los_Curumos.JPG> |
+| id-r10-yogyakarta | Chainwit. | CC BY 4.0 | <https://commons.wikimedia.org/wiki/File:Jogja_-_Kraton_Yogyakarta_-_Donopratono_gate_(2025)_-_img_01.jpg> |
+| jm-r10-marthabrae | Donna-Kay Delahaye | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Jamaica_Martha_Brea_River.jpg> |
+| jm-r10-portantonio | Chaoleonard | CC BY-SA 3.0 | <https://commons.wikimedia.org/wiki/File:Port_antonio2.JPG> |
+| jm-r10-portroyal | Raychristofer | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Aerial_view_of_Port_Royal_Jamaica.JPG> |
+| jm-r10-rosehall | Don Ramey Logan | CC BY-SA 3.0 | <https://commons.wikimedia.org/wiki/File:Rose_Hall_Jamaica_Photo_Don_Ramey_Logan.jpg> |
+| ki-r10-butaritari | Tauʻolunga | CC BY-SA 2.5 | <https://commons.wikimedia.org/wiki/File:Butaritari-causeway.jpg> |
+| ki-r10-nortetarawa | European Space Agency | Attribution (ESA) | <https://commons.wikimedia.org/wiki/File:Tarawa,_Kiribati_ESA22224800.jpeg> |
+| ki-r10-tabiteuea | NASA | Public domain | <https://commons.wikimedia.org/wiki/File:Tabiteuea_Kiribati2.jpg> |
+| ma-r10-essaouira | Alex Proimos from Sydney, Australia | CC BY 2.0 | <https://commons.wikimedia.org/wiki/File:At_the_Beach_in_Essaouira_(4263501838).jpg> |
+| ma-r10-rabat | OHamama | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Rabat_-_Hassan_Tower_-_20170909103739.jpg> |
+| ma-r10-volubilis | Chrisi1964 | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Volubilis_1990.jpg> |
+| mh-r10-ailuk | Jordanbigel | CC BY-SA 2.5 | <https://commons.wikimedia.org/wiki/File:Marshallese_-_traditional_sailing_canoe.jpg> |
+| mh-r10-mili | NASA | Public domain | <https://commons.wikimedia.org/wiki/File:Mili_Atoll_STS068.jpg> |
+| mh-r10-namdrik | NASA | Public domain | <https://commons.wikimedia.org/wiki/File:Namorik.jpg> |
+| mu-r10-aapravasi | Suyash Dwivedi | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Aapravasi_Ghat_Museum,_Mauritius_(41).jpg> |
+| mu-r10-flicenflac | Benoît Prieur | CC0 | <https://commons.wikimedia.org/wiki/File:Flic-en-Flac_beach,_March_2020_(4).jpg> |
+| mu-r10-grandbaie | ZoschH | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Grand_Baie,_La_Cuvette_Beach.jpg> |
+| mu-r10-portlouis | Shoestring | Public domain | <https://commons.wikimedia.org/wiki/File:Port_Louis_Central_Market.JPG> |
+| na-r10-luderitz | Zairon | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:L%C3%BCderitz_Felsenkirche_8.jpg> |
+| na-r10-swakopmund | Daniel Kraft | CC BY-SA 3.0 | <https://commons.wikimedia.org/wiki/File:Swakopmund_Jetty_HDR.jpg> |
+| na-r10-waterberg | Lidine Mia | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Namibie_-_Plateau_du_Waterberg_01.jpg> |
+| na-r10-windhoek | Diego Delso | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Iglesia_de_Cristo,_Windhoek,_Namibia,_2018-08-04,_DD_05.jpg> |
+| nc-r10-amedee | Bruno.Menetrier | Public domain | <https://commons.wikimedia.org/wiki/File:Noum%C3%A9a_Phare_Am%C3%A9d%C3%A9e.JPG> |
+| ni-r10-elcastillo | DiverDave | CC BY-SA 3.0 | <https://commons.wikimedia.org/wiki/File:El_Castillo-Fortaleza.jpg> |
+| ni-r10-leon | Thomas Dahlstrøm Nielsen | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Facade_of_the_Heroes_and_Martyrs_Park,_and_the_Le%C3%B3n_Cathedral_in_Nicaragua_1998.jpg> |
+| ni-r10-masayamercado | Eln1coya | Public domain | <https://commons.wikimedia.org/wiki/File:Masaya_Market,_Nicaragua.jpg> |
+| ni-r10-sanjuansur | Biomedeng at English Wikipedia | Public domain | <https://commons.wikimedia.org/wiki/File:San_juan_del_sur.jpg> |
+| ni-r10-solentiname | Stoschmidt | CC BY 3.0 | <https://commons.wikimedia.org/wiki/File:Nicaraguasee03.JPG> |
+| nu-r10-togo | Pseudopanax at English Wikipedia | Public domain | <https://commons.wikimedia.org/wiki/File:Coconut_palms_in_Togo_Chasm.jpg> |
+| pa-r10-portobelo | LBM1948 | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Portobelo_(2005)_11.jpg> |
+| pa-r10-soberania | RB Photo | CC BY 2.0 | <https://commons.wikimedia.org/wiki/File:Pipeline_Road,_Soberan%C3%ADa_National_Park,_Panama.jpg> |
+| pa-r10-vallanton | GiankM. M | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Iglesia_Parroquial_de_San_Jos%C3%A9_del_El_Valle_de_Ant%C3%B3n,_Cocl%C3%A9.jpg> |
+| pf-r10-huahine | Kounilig | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Huahine_Marae_de_Maeva_02.jpg> |
+| pf-r10-papeete | AAMORITZ | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:March%C3%A9_de_Papeete_2.jpg> |
+| pf-r10-tikehau | Land Art-non-Art | CC BY 2.0 | <https://commons.wikimedia.org/wiki/File:Tikehau,_Tuamotu.jpg> |
+| pg-r10-varirata | Francesco Veronesi | CC BY-SA 2.0 | <https://commons.wikimedia.org/wiki/File:Yellow-billed_Kingfisher_-_Varirata_-_Papua_New_Guinea.jpg> |
+| pr-r10-caborojo | Smylere Snape | Public domain | <https://commons.wikimedia.org/wiki/File:Cliffs_near_the_Los_Morrillos_Lighthouse,_Cabo_Rojo_(Puerto_Rico).jpg> |
+| pr-r10-parguera | Clembore Memotech | CC BY-SA 2.0 | <https://commons.wikimedia.org/wiki/File:Bioluminescent_tour_house_and_boat,_La_Parguera,_Lajas,_Puerto_Rico.jpg> |
+| pr-r10-ponce | Ian Poellet | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Parque_de_Bombas_-_Ponce_Puerto_Rico.jpg> |
+| pr-r10-rincon | Gordon Tarpley | CC BY 2.0 | <https://commons.wikimedia.org/wiki/File:View_of_dome_on_Domes_Beach,_Rinc%C3%B3n,_Puerto_Rico.jpg> |
+| pw-r10-kayangel | SrA Marianique Santos | Public domain | <https://commons.wikimedia.org/wiki/File:Cargo_drops_from_a_U.S._Air_Force_C-130_Hercules_aircraft_over_the_Pacific_Ocean_toward_a_landing_zone_on_the_shore_of_Kayangel_Island_during_the_62nd_annual_Operation_Christmas_Drop_Dec._11,_2013_131211-F-NA975-171.jpg> |
+| sb-r10-savo | NASA | Public domain | <https://commons.wikimedia.org/wiki/File:Savo_Island_(Landsat).jpg> |
+| sb-r10-tulagi | mjwinoz | CC BY 2.0 | <https://commons.wikimedia.org/wiki/File:Rainbow_over_Tulagi_Island.jpg> |
+| sv-r10-boqueron | Arne Müseler | CC BY-SA 3.0 de | <https://commons.wikimedia.org/wiki/File:El_salvador_Quezaltepeque_Boquer%C3%B3n_crater.jpg> |
+| sv-r10-centrosansalvador | Arne Müseler | CC BY-SA 3.0 de | <https://commons.wikimedia.org/wiki/File:El-salvador_san-salvador_Palacio-Nacional_1.JPG> |
+| sv-r10-suchitoto | ElmerGuevara | CC BY-SA 3.0 | <https://commons.wikimedia.org/wiki/File:Calles_de_Suchitoto_Agosto..JPG> |
+| to-r10-lapaha | Tauʻolunga | CC BY-SA 2.5 | <https://commons.wikimedia.org/wiki/File:Langi-Malu%CA%BBatonga.jpg> |
+| tv-r10-niutao | Cesqld | Public domain | <https://commons.wikimedia.org/wiki/File:Cargo_landing_on_Niutao_Island,_Tuvalu.JPG> |
+| tv-r10-nui | NASA | Public domain | <https://commons.wikimedia.org/wiki/File:Nui_atoll.jpg> |
+| tv-r10-nukulaelae | NASA/Kjell Lindgren | Public domain | <https://commons.wikimedia.org/wiki/File:The_Niuoku_Islet_in_the_island_nation_of_Tuvalu.jpg> |
+| vu-r10-epi | Touriste | Public domain | <https://commons.wikimedia.org/wiki/File:LamenBayAirportBuilding.jpg> |
+| vu-r10-malakula | Department of Foreign Affairs and Trade | CC BY 2.0 | <https://commons.wikimedia.org/wiki/File:A_small_nambas_dance_as_part_of_a_kastom_village_tour_on_Malekula_Island,_Vanuatu._(10663367294).jpg> |
+| vu-r10-portvila | Phillip Capper from Wellington, New Zealand | CC BY 2.0 | <https://commons.wikimedia.org/wiki/File:Port_Vila_aerial.jpg> |
+| vu-r10-roimata | Phillip Capper from Wellington, New Zealand | CC BY 2.0 | <https://commons.wikimedia.org/wiki/File:Lelepa_cliffs,_Vanuatu,_2006_-_Flickr_-_PhillipC.jpg> |
+| ws-r10-apia | Sardon | CC BY 3.0 | <https://commons.wikimedia.org/wiki/File:Apia_Cathedral.jpg> |
+| ws-r10-lanotoo | Виктор Пинчук | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Lanoto%27o_Lake_(1).jpg> |
+| ws-r10-manono | Sonja Pieper | CC BY-SA 2.0 | <https://commons.wikimedia.org/wiki/File:Fale_on_Manono_Island.jpg> |
+| ws-r10-papaseea | Виктор Пинчук | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Papaseea_Sliding_Rock.jpg> |
+| ws-r10-piula | Stephen Glauser | CC BY-SA 2.0 | <https://commons.wikimedia.org/wiki/File:Piula_Cave_Pool,_Upolu_island,_Samoa.jpg> |
+| ws-r10-pupupue | BIOPAMA | Public domain | <https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_O_Le_Pupu_Pue_National_Park,_Samoa,_IUCN_BIOPAMA_Photos.jpg> |
+
+Las de Tarawa Norte, Tabiteuea, Mili, Namdrik, Savo, Nui y Nukulaelae son vistas desde el espacio. La de Tarawa Norte muestra el atolón completo.
+
+**Sin foto libre que sirva (3):** Playa Las Flores y El Cuco (SV), porque la hallada era una franja de 640 × 91 px; Funafala (TV); Punta del Millón de Dólares (VU).

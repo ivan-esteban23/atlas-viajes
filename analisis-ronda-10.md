@@ -263,3 +263,5 @@ Mozambique es el caso más delicado. Se puede incluir limitándolo al centro y s
 ### Tercer grupo de la Fase 2 (29-12-2026)
 
 54 lugares en 20 destinos de África, Indonesia y Oceanía (1.878 en total). Solo Cuba queda bajo 12, a propósito.
+
+**Fotos del segundo y tercer grupo:** 110 de 113, de Wikimedia Commons. Quedaron sin foto Las Flores y El Cuco, Funafala y Punta del Millón de Dólares; no se usaron fotos de sitios parecidos.
