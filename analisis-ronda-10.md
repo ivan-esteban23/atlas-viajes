@@ -238,3 +238,10 @@ Mozambique es el caso más delicado. Se puede incluir limitándolo al centro y s
 ### Sin confirmar
 
 - 21 datos en 17 fichas quedaron marcados «Sin confirmar». En 12 playas falta confirmar algo sobre salvavidas o vigilancia.
+
+## 6. Revisión de Claude (29-12-2026)
+
+- Corregido el «null» bajo «Pesos por 1 USD» en Costos (11 destinos).
+- El buscador en español también encuentra las fichas nuevas por su otro nombre («Pekín», «Death Valley», «Cape Town»). Al sumar un lugar con otro nombre conocido, agregarlo a `R10K.al`.
+- Tipos corregidos: Koh Ker no es isla, Monte Albán no es montaña y el Lago de las Medusas sí es lago.
+- Pendiente para la Fase 2: cambiar las fotos de One Foot Island (640 × 91 px) y Dhigurah (casi solo se ve mar).
