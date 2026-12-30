@@ -97,3 +97,10 @@
 - **Todos los destinos tienen 12 lugares o más, salvo Cuba (6), a propósito.** Con eso termina la parte de lugares de la Fase 2.
 - **Fotos:** 110 de los 113 lugares nuevos ya tienen la suya, de Wikimedia Commons, puestas con `poner_fotos.py`. Autores y licencias en `ronda-10/fuentes-fase-2.md`.
 - **Falta de la Fase 2:** 27 lugares sin foto libre que sirva: 24 antiguos y 3 nuevos (Las Flores y El Cuco, Funafala, Punta del Millón de Dólares).
+
+## Ronda 10, Fase 3: ocho destinos nuevos (30-12-2026)
+
+- `sitio/` tiene **144 destinos, 1.999 lugares, 8 rankings** más la Antártida y **216 funciones**. Son 401 archivos de un máximo de 480 (faltan las ocho portadas).
+- Nuevos: Hong Kong, Macao, Kazajistán, Kirguistán, Tayikistán (en vez de Catar), Azerbaiyán, Andorra y Moldavia.
+- Para sumar un país: datos en `ronda-10/fase-3/paises.py`, `lugares.py` y `hoteles.py`; `armar.py` los pone en todos los archivos; `genera-tipos.py`; y `comparar_pais.py` dice qué falta frente a un país completo.
+- Fuentes y lo que quedó por confirmar: `ronda-10/fuentes-fase-3.md`.
