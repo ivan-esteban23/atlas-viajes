@@ -127,7 +127,8 @@
 
 - `sitio/` tiene **152 destinos, 2.112 lugares, 8 rankings** más la Antártida y **226 funciones**.
 - Funciones: ¿Qué viaje me calza?, La ciudad en 1, 2 o 3 días, Mes ideal de playa, Mar seguro, Saltar entre islas, Subir de a poco, Preparar la caminata, Noche en el desierto, Noches de estrellas y Mi colección.
-- Código en `R10`; las diez animaciones nuevas, en `ACM9`. Datos en `atlas-r10-*`, también en «Llevar a otro equipo».
+- Código en `R10`; las diez animaciones nuevas, en `ACM9`. Datos en `atlas-r10-*`, también en «Llevar a otro equipo». Las claves de `R10.VIA` guardan un registro por viaje: leer con `R10.lee(k)` y grabar con `R10.gr(k,v)`, que usan el viaje abierto.
+- Revisión y correcciones de Claude: al final de la sección 9 de `analisis-ronda-10.md`.
 - Un aviso nuevo en Inicio: altura de las noches que sube rápido. Se puede callar y vuelve si cambian las alturas.
 - Fuentes y diferencias con funciones parecidas: `analisis-ronda-10.md`, sección 9.
 - No se agregaron países, fotos, restaurantes ni hoteles.

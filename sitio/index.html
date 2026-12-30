@@ -1641,7 +1641,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 .r5f5{display:grid;gap:10px;min-width:0}
 .r5f5 .form,.r5f5 .fila2{min-width:0}
 .r5f5 .r5c{display:grid;gap:8px;min-width:0}
-.r5f5 .r5l{display:grid;gap:8px}
+.r5f5 .r5l{display:grid;gap:8px;overflow-x:clip}
 .r5f5 .r5e{display:grid;gap:4px;padding:12px 14px;border-radius:16px;background:var(--soft);min-width:0}
 .r5f5 .r5e b,.r5f5 .r5e span,.r5f5 .r5e small{overflow-wrap:anywhere}
 .r5f5 .r5ok{color:var(--ok)}.r5f5 .r5no{color:var(--warn)}
@@ -1652,16 +1652,22 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 .r5f5 .r5mes button.ma{background:color-mix(in srgb,var(--red) 18%,var(--soft))}
 .r5f5 .r5ban{display:flex;flex-wrap:wrap;gap:8px}
 .r5f5 .r5ban span{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--soft);font-size:14px}
-.r5f5 .r5ban i{width:18px;height:12px;border-radius:2px;display:inline-block}
+.r5f5 .r5ban i{flex:none;width:30px;height:20px;border-radius:3px;display:inline-block;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 25%,transparent)}
+.r5f5 .r5ley{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}.r5f5 .r5ley>span{display:inline-flex;align-items:center;gap:6px}.r5f5 .r5ley i{width:16px;height:16px;border-radius:5px}
+.r5f5 .r5ley .ok{background:color-mix(in srgb,var(--ok) 28%,var(--soft))}.r5f5 .r5ley .re{background:color-mix(in srgb,var(--warn) 28%,var(--soft))}.r5f5 .r5ley .ma{background:color-mix(in srgb,var(--red) 18%,var(--soft))}
+.r5f5 .r5mes button.sel{box-shadow:inset 0 0 0 2px var(--ink)}.r5f5 .r5mej{box-shadow:inset 0 0 0 2px var(--ok)}.r5f5 [hidden]{display:none}
 .r5f5 .r5svg{width:100%;height:auto;display:block;overflow:visible}
 .r5f5 .r5svg path,.r5f5 .r5svg polyline{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .r5f5 .r5svg circle{fill:var(--gold)}
 .r5f5 .r5mar{position:relative;height:54px;border-radius:14px;background:var(--soft);overflow:hidden}
 .r5f5 .r5mar i{position:absolute;left:0;right:0;bottom:0;height:var(--m,20%);background:color-mix(in srgb,var(--gold) 45%,transparent);transform-origin:50% 100%}
 .r5f5 .r5cielo{position:relative;height:88px;border-radius:16px;background:var(--soft);overflow:hidden}
-.r5f5 .r5cielo i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--ink)}
-.r5f5 .r5cielo .r5noche{inset:0;width:auto;height:auto;border-radius:0;background:color-mix(in srgb,var(--ink) 62%,transparent);opacity:0;pointer-events:none}
-.r5f5 .r5sello{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
+.r5f5 .r5cielo i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;z-index:1}
+.r5f5 .r5cielo.est{background:#101a35}
+.r5f5 .r5cielo .r5noche{inset:0;width:auto;height:auto;border-radius:0;background:radial-gradient(circle at 18% 30%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 44% 62%,#fff 0 1px,transparent 2px),radial-gradient(circle at 66% 24%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 86% 55%,#fff 0 1px,transparent 2px),#101a35;opacity:0;pointer-events:none;z-index:0}
+.r5f5 .form .trc{grid-column:1/-1}
+.r5f5 .r5sello div{overflow-wrap:anywhere;min-width:0}
+.r5f5 .r5sello{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
 .r5f5 .r5sello div{min-height:64px;border-radius:14px;background:var(--soft);display:grid;place-items:center;text-align:center;padding:6px;font-size:12px}
 .r5f5 .r5plata{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 @media(max-width:420px){.r5f5 .r5mes{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -14789,23 +14795,27 @@ Object.assign(ACM9,{
 
 const R10={
   K:['r10-calza','r10-ciudad','r10-playa','r10-mar','r10-islas','r10-altura','r10-caminata','r10-desierto','r10-estrellas','r10-coleccion','r10-avisos'],
+  /* estos se guardan aparte para cada viaje: {T:{viaje:datos}} */
+  VIA:['r10-ciudad','r10-islas','r10-altura','r10-caminata','r10-desierto','r10-estrellas','r10-avisos'],
   via:()=>TRI.lee().act,
   tx:(s,n)=>typeof s==='string'?s.trim().slice(0,n):'',
   nu:(x,a,b)=>typeof x==='number'&&isFinite(x)&&x>=a&&x<=b?x:null,
   obj:v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{},
-  lee(k){const v=store.get(k,null);return R10.sano(k,v)},
-  gr(k,v){return HER.graba(k,R10.sano(k,v))},
+  todo(k){const v=store.get(k,null);return R10.VIA.includes(k)?R10.viajes(k,v):R10.sano(k,v)},
+  viajes(k,v){return{T:Object.fromEntries(Object.entries(R10.obj(R10.obj(v).T)).filter(([i])=>/^\w{1,20}$/.test(i)&&i!=='__proto__').slice(0,60).map(([i,x])=>[i,R10.sano(k,x)]))}},
+  lee(k){const v=R10.todo(k);return R10.VIA.includes(k)?v.T[R10.via()]||R10.sano(k,{}):v},
+  gr(k,v){if(!R10.VIA.includes(k))return HER.graba(k,R10.sano(k,v));const A=R10.todo(k);A.T[R10.via()]=R10.sano(k,v);return HER.graba(k,A)},
   sano(k,v){
-    const o=R10.obj(v),via=typeof o.v==='string'&&/^\w{1,20}$/.test(o.v)?o.v:'';
-    if(k==='r10-calza')return{m:R10.nu(o.m,0,11),d:R10.nu(o.d,1,60),p:R10.nu(o.p,0,1e9),t:o.t==='ci'||o.t==='na'?o.t:'',c:o.c==='frio'||o.c==='calor'?o.c:''};
-    if(k==='r10-ciudad')return{v:via,c:byCode[o.c]?o.c:'',z:R10.tx(o.z,40),n:R10.nu(o.n,1,3)||2};
+    const o=R10.obj(v);
+    if(k==='r10-calza')return{m:R10.nu(o.m,0,11),d:R10.nu(o.d,1,60),p:R10.nu(o.p,0,1e9),mo:R10.tx(o.mo,3),t:o.t==='ci'||o.t==='na'?o.t:'',c:o.c==='frio'||o.c==='calor'?o.c:''};
+    if(k==='r10-ciudad')return{c:byCode[o.c]?o.c:'',z:R10.tx(o.z,40),n:R10.nu(o.n,1,3)||2};
     if(k==='r10-playa')return{c:byCode[o.c]?o.c:'',g:o.g?1:0};
     if(k==='r10-mar')return{c:byCode[o.c]?o.c:''};
-    if(k==='r10-islas')return{v:via,L:(Array.isArray(o.L)?o.L:[]).filter(x=>x&&typeof x.id==='string').slice(0,12).map(x=>({id:x.id,n:R10.tx(x.n,40),d:R10.nu(x.d,0,30)||0,f:R10.tx(x.f,40),h:R10.tx(x.h,20),q:R10.tx(x.q,80)}))};
-    if(k==='r10-altura')return{v:via,L:(Array.isArray(o.L)?o.L:[]).filter(x=>x&&typeof x.id==='string').slice(0,30).map(x=>({id:x.id,n:R10.tx(x.n,40),a:R10.nu(x.a,0,9000)}))};
-    if(k==='r10-caminata')return{v:via,km:R10.nu(o.km,0,200),de:R10.nu(o.de,0,8000),vu:R10.tx(o.vu,5),luz:R10.tx(o.luz,5),pe:o.pe?1:0,av:R10.tx(o.av,60),c:byCode[o.c]?o.c:''};
-    if(k==='r10-desierto')return{v:via,ok:Object.fromEntries(Object.entries(R10.obj(o.ok)).filter(([,x])=>x===1).slice(0,40))};
-    if(k==='r10-estrellas')return{v:via,c:byCode[o.c]?o.c:''};
+    if(k==='r10-islas')return{L:(Array.isArray(o.L)?o.L:[]).filter(x=>x&&typeof x.id==='string').slice(0,12).map(x=>({id:x.id,n:R10.tx(x.n,40),d:R10.nu(x.d,0,30)||0,f:R10.tx(x.f,40),h:R10.tx(x.h,20),q:R10.tx(x.q,80)}))};
+    if(k==='r10-altura')return{L:(Array.isArray(o.L)?o.L:[]).filter(x=>x&&typeof x.id==='string').slice(0,30).map(x=>({id:x.id,n:R10.tx(x.n,40),a:R10.nu(x.a,0,9000)}))};
+    if(k==='r10-caminata')return{km:R10.nu(o.km,0,200),de:R10.nu(o.de,0,8000),f:HER.esF(o.f)?o.f:'',vu:R10.tx(o.vu,5),luz:R10.tx(o.luz,5),lm:o.lm?1:0,pe:o.pe?1:0,av:R10.tx(o.av,60),c:byCode[o.c]?o.c:''};
+    if(k==='r10-desierto')return{ok:Object.fromEntries(Object.entries(R10.obj(o.ok)).filter(([,x])=>x===1).slice(0,40))};
+    if(k==='r10-estrellas')return{c:byCode[o.c]?o.c:''};
     if(k==='r10-coleccion')return{mas:Object.fromEntries(Object.entries(R10.obj(o.mas)).filter(([k,x])=>x===1&&k.length<80).slice(0,400)),menos:Object.fromEntries(Object.entries(R10.obj(o.menos)).filter(([k,x])=>x===1&&k.length<80).slice(0,400))};
     if(k==='r10-avisos')return{ok:R10.tx(o.ok,2000)};
     return{}},
@@ -14815,62 +14825,84 @@ const R10={
   playa:p=>p&&((p.tipos||[]).includes('playa')||p.cat==='Playa'),
   tipo(p){const t=p.tipos||[],c=p.cat||'';if(t.includes('playa')||c==='Playa')return'playa';if(t.includes('isla')||c==='Isla')return'isla';if(t.includes('desierto')||c==='Desierto')return'desierto';if(t.includes('montana')||t.includes('volcan')||c==='Montaña')return'montana';if(t.includes('ciudad')||c==='Ciudad')return'ciudad';return''},
   async pais(c,callado){try{return await getData(c)}catch(e){if(!callado)toast('No se pudo cargar. Revisa tu conexión.');return null}},
-  chips(al,L,v,fn){const g=h('div',{class:'chips',role:'group','aria-label':al},...L.map(([k,t])=>h('button',{class:'chip',type:'button','aria-pressed':k===v,on:{click:()=>fn(k)}},t)));return g},
+  chips(al,L,v,fn){const g=h('div',{class:'chips',role:'group','aria-label':al},...L.map(([k,t])=>h('button',{class:'chip',type:'button','aria-pressed':k===v,on:{click:e=>{[...g.children].forEach(x=>x.setAttribute('aria-pressed',x===e.currentTarget));fn(k)}}},t)));return g},
+  /* sube o baja una línea de la lista */
+  mueve(L,x,pin){const i=L.indexOf(x),b=(t,al,j)=>h('button',{class:'btn ghost sm',type:'button','aria-label':al,title:al,disabled:j<0||j>=L.length?'':null,on:{click:()=>{L.splice(i,1);L.splice(j,0,x);pin()}}},HER.nt('span',t));return[b('↑','Subir',i-1),b('↓','Bajar',i+1)]},
+  n1:x=>x.toLocaleString(IDM.loc,{maximumFractionDigits:1}),
   caja:(...x)=>h('div',{class:'r5f5'},...x),
   /* última luz del día en la zona del país; null si no se puede calcular */
   luz(c,f){try{const o=MNO.J&&MNO.J[c];if(!o||!f)return null;const R=LUF.dia(o.la,o.lo,o.z,f);return R.p==null?null:MNO.hm(R.p)}catch(e){return null}},
-  oscura(la,lo,z,f){try{const i=REM.inst(z,f,'12:00').getTime()-12*36e5;let n=0;for(let k=0;k<1440;k+=10)if(LUF.alto(la,lo,i+k*6e4)<-18)n+=10;return n}catch(e){return null}}
+  /* altura de la luna en grados, con fórmulas de baja precisión: alcanza para saber si está sobre el horizonte */
+  lunaAlto(la,lo,t){const r=Math.PI/180,d=t/864e5-10957.5,M=(134.963+13.064993*d)*r,F=(93.272+13.22935*d)*r,l=(218.316+13.176396*d+6.289*Math.sin(M))*r,b=5.128*Math.sin(F)*r,e=23.4397*r,ra=Math.atan2(Math.sin(l)*Math.cos(e)-Math.tan(b)*Math.sin(e),Math.cos(l)),de=Math.asin(Math.sin(b)*Math.cos(e)+Math.cos(b)*Math.sin(e)*Math.sin(l)),H=(280.16+360.9856235*d+lo)*r-ra;return Math.asin(Math.sin(la*r)*Math.sin(de)+Math.cos(la*r)*Math.cos(de)*Math.cos(H))/r},
+  /* la noche que empieza el día f: minutos con el sol bajo −18° y, de ellos, sin luna sobre el horizonte */
+  oscura(la,lo,z,f){try{const i=REM.inst(z,f,'12:00').getTime();let n=0,s=0;for(let k=0;k<1440;k+=10)if(LUF.alto(la,lo,i+k*6e4)<-18){n+=10;if(R10.lunaAlto(la,lo,i+k*6e4)<0)s+=10}return{n,s}}catch(e){return null}}
 };
 
 /* 1. ¿Qué viaje me calza? Preguntas cortas y tres destinos con el motivo */
 const QVC={
   k:'r10-calza',
+  /* no se proponen: aviso oficial de no viajar o de evitar los viajes (30-12-2026, el mismo que muestra cada ficha) */
+  NO:['CU','RU','UG','AE','EG','JO','OM','TR'],
+  dia:o=>o.d[S.lv]+(PLAN.pers===1&&o.u?o.u[S.lv]||0:0),
   puntua(V){
-    const J=MNO.J||{},dias=V.d||7,usd=V.p?V.p/MON.f:null,L=[];
+    const J=MNO.J||{},dias=V.d||7,usd=V.p?V.p/MON.f:null,ca=DZ.casa(),L=[];
     Object.keys(J).forEach(c=>{
-      if(!byCode[c]||c==='CU'||!J[c]||!J[c].d)return;const o=J[c],m=V.m==null?new Date().getMonth():V.m,s=o.s[HAL.est(o,m)]||0,mot=[];
-      let p=s*3;mot.push(s>=2.6?'Época ideal':s>=2.1?'Buena época':'No es su mejor época');
-      if(usd){const tot=o.d[S.lv]*dias;if(tot<=usd){p+=2;mot.push('Cabe en tu presupuesto')}else if(tot<=usd*1.25){p+=.6;mot.push('Queda un poco sobre tu presupuesto')}else{p-=2;mot.push('Pasa tu presupuesto')}}
+      if(!byCode[c]||c===ca||QVC.NO.includes(c)||!J[c]||!J[c].d)return;const o=J[c],m=V.m==null?new Date().getMonth():V.m,s=o.s[HAL.est(o,m)]||0,mot=[];
+      let p=s*3-Math.min(600,QVC.dia(o))/400;mot.push(s>=2.6?'Época ideal':s>=2.1?'Buena época':'No es su mejor época');
+      if(usd){const tot=QVC.dia(o)*dias;if(tot<=usd){p+=2;mot.push('Cabe en tu presupuesto')}else if(tot<=usd*1.25){p+=.6;mot.push('Queda un poco sobre tu presupuesto')}else{p-=2;mot.push('Pasa tu presupuesto')}}
       if(V.t==='ci'){const n=o.t.ci||0;p+=n?1.4+Math.min(n,4)*.15:-1.2;mot.push(n?'Tiene ciudades en el Atlas':'Pocos lugares de ciudad')}
       if(V.t==='na'){const n=(o.t.na||0)+(o.t.mo||0)+(o.t.pl||0);p+=n>=2?1.5:-1;mot.push(n>=2?'Tiene naturaleza, montaña o playa':'Poca naturaleza en sus fichas')}
-      if(V.c==='calor'){const trop=Math.abs(o.la)<28,ver=HAL.est(o,m)==='V';p+=trop||ver?1.2:-.8;mot.push(trop||ver?'Mes de calor o zona cálida':'Mes más fresco')}
-      if(V.c==='frio'){const fri=HAL.est(o,m)==='I'||Math.abs(o.la)>45;p+=fri?1.1:-.6;mot.push(fri?'Mes o latitud más fría':'No es un destino frío')}
+      if(V.c==='calor'){const la=Math.abs(o.la),e=HAL.est(o,m),cal=la<15||la<28&&e!=='I'||la<48&&e==='V';p+=cal?1.2:-1.4;mot.push(cal?'Mes de calor o zona cálida':'Mes más fresco')}
+      if(V.c==='frio'){const la=Math.abs(o.la),e=HAL.est(o,m),fri=la>28&&e==='I'||la>45&&e!=='V'||la>60;p+=fri?1.1:-1.2;mot.push(fri?'Mes o latitud más fría':'No es un destino frío')}
       L.push({c,o,p,mot,s})});
     return L.sort((a,b)=>b.p-a.p)},
   async abre(){
-    if(!await DZ.mapa())return;const V=R10.lee(QVC.k),out=h('div',{class:'r5l'}),
+    if(!await DZ.mapa())return;const V=R10.lee(QVC.k);if(V.mo!==MON.c)V.p=null;let tk=0;const out=h('div',{class:'r5l'}),
       mes=h('select',{'aria-label':'Mes del viaje'},...MES.map((m,i)=>h('option',{value:i},m[0].toUpperCase()+m.slice(1)))),
       dias=h('input',{type:'number',min:'1',max:'60',value:V.d||7,'aria-label':'Días'}),
-      pla=h('input',{type:'number',min:'0',max:'999999999',step:'1000',value:V.p||'','aria-label':'Presupuesto en pesos','placeholder':'Ej.: 1500000'}),
-      pin=()=>{const W={m:+mes.value,d:Math.max(1,Math.min(60,+dias.value||7)),p:Math.max(0,Math.min(1e9,+pla.value||0)),t:V.t,c:V.c};Object.assign(V,W);R10.gr(QVC.k,V);
-        const L=QVC.puntua(V),top=L.slice(0,3),resto=L.slice(3,8),tar=x=>h('article',{class:'r5e','data-c':x.c},h('b',null,IDM.nom(x.c)),h('small',null,...x.mot.flatMap((t,i)=>[i?HER.nt('span',' · '):null,h('span',null,t)])),h('span',{class:'r5plata'},HER.nt('span',clp(MON.mil(x.o.d[S.lv]))),HER.nt('span',' '),h('span',null,'al día')),h('div',{class:'links'},HER.btn('Abrir',()=>openCountry(x.c,'explorar'),'ghost sm')));
-          const cards=[...top,...resto].map(tar);out.replaceChildren(...cards);ACM9.m.delete('calza'+cards.length);ACM9.calza(cards,top.length)};
+      pla=h('input',{type:'number',min:'0',max:'999999999',step:'any',inputmode:'numeric',value:V.p||''}),
+      pin=()=>{const y=++tk,W={mo:MON.c,m:+mes.value,d:Math.max(1,Math.min(60,+dias.value||7)),p:Math.max(0,Math.min(1e9,+pla.value||0)),t:V.t,c:V.c};Object.assign(V,W);R10.gr(QVC.k,V);
+        const L=QVC.puntua(V),top=L.slice(0,3),resto=L.slice(3,8),tar=x=>h('article',{class:'r5e','data-c':x.c},h('b',null,IDM.nom(x.c)),h('small',null,...x.mot.flatMap((t,i)=>[i?HER.nt('span',' · '):null,h('span',null,t)])),h('span',{class:'r5plata'},HER.nt('span',clp(MON.mil(QVC.dia(x.o)))),HER.nt('span',' '),h('span',null,'al día')),h('div',{class:'links'},HER.btn('Abrir',()=>openCountry(x.c,'explorar'),'ghost sm')));
+          const cards=[...top,...resto].map(tar);out.replaceChildren(...cards);
+          /* si la ficha trae un aviso de seguridad, se muestra */
+          top.forEach((x,i)=>R10.pais(x.c,1).then(d=>{const a=d&&d.meta&&d.meta.alert;if(a&&y===tk)cards[i].insertBefore(h('small',{class:'r5no'},HER.nt('span','⚠ '),h('span',null,a.t)),cards[i].querySelector('.r5plata'))}));
+          ACM9.m.delete('calza'+cards.length);ACM9.calza(cards,top.length)};
     mes.value=V.m==null?new Date().getMonth():V.m;
     const tipo=R10.chips('Ciudad o naturaleza',[['','Da igual'],['ci','Ciudad'],['na','Naturaleza']],V.t,k=>{V.t=k;pin()}),
       clim=R10.chips('Frío o calor',[['','Da igual'],['frio','Frío'],['calor','Calor']],V.c,k=>{V.c=k;pin()});
     [mes,dias,pla].forEach(e=>e.addEventListener('change',pin));
     DZ.dia('¿Qué viaje me calza?',R10.caja(h('p',{class:'m'},'Responde y te dejo tres destinos del Atlas, con el motivo. No es un sorteo: usa la época, el gasto y lo que pediste.'),
-      h('div',{class:'form'},h('label',{class:'field'},'Mes',mes),h('label',{class:'field'},'Días',dias),h('label',{class:'field'},'Presupuesto del viaje, sin vuelos',pla)),
+      h('div',{class:'form'},h('label',{class:'field'},'Mes',mes),h('label',{class:'field'},'Días',dias),h('label',{class:'field'},h('span',null,h('span',null,'Presupuesto por persona, sin vuelos'),HER.nt('span',' ('+MON.c+')')),pla)),
       h('p',{class:'m'},'Ciudad o naturaleza'),tipo,h('p',{class:'m'},'Frío o calor'),clim,out,
-      h('p',{class:'nota2'},'El gasto diario sale de las fichas del Atlas, en el nivel que tengas elegido. Cuba queda fuera por el aviso de no viajar.'))).classList.add('r5f5');
+      h('p',{class:'nota2'},'El gasto diario sale de las fichas del Atlas, en el nivel que tengas elegido. No se proponen Cuba, Rusia, Uganda, Egipto, Jordania, Omán, Emiratos Árabes ni Turquía, por los avisos oficiales de no viajar o de evitar los viajes.'))).classList.add('r5f5');
     pin()}
 };
 
 /* 2. La ciudad en 1, 2 o 3 días */
 const C13={
   k:'r10-ciudad',
-  arma(d,z,n){
-    const P=d.places.filter(p=>p.lat!=null&&p.lng!=null&&(!z||norm(p.city).includes(norm(z))||norm(p.n).includes(norm(z))));
-    if(!P.length)return[];
-    const queda=[...P],ruta=[];let act=queda.splice(0,1)[0];ruta.push(act);
+  RAD:40,
+  /* lugares que quedan a menos de 40 km unos de otros. Cada zona parte del que tiene más vecinos */
+  zonas(d,c){
+    let P=d.places.filter(p=>p.lat!=null&&p.lng!=null);const Z=[],pn=norm(byCode[c].name),usa=new Set();
+    while(P.length){
+      let m=null;P.forEach(p=>{const V=P.filter(q=>kmd([p.lat,p.lng],[q.lat,q.lng])<=C13.RAD);if(!m||V.length>m.V.length)m={p,V}});if(m.V.length<2)break;
+      const cu={};m.V.forEach(p=>{if(p.city&&norm(p.city)!==pn)cu[p.city]=(cu[p.city]||0)+1});
+      let n=Object.keys(cu).sort((a,b)=>cu[b]-cu[a])[0]||m.p.n;if(usa.has(n))n=m.p.n;usa.add(n);
+      Z.push({id:m.p.id,n,p:m.p,L:m.V});P=P.filter(p=>!m.V.includes(p))}
+    return Z},
+  arma(z,n){
+    if(!z)return[];const queda=z.L.filter(p=>p!==z.p),ruta=[z.p];let act=z.p;
     while(queda.length&&ruta.length<n*4){queda.sort((a,b)=>kmd([act.lat,act.lng],[a.lat,a.lng])-kmd([act.lat,act.lng],[b.lat,b.lng]));act=queda.shift();ruta.push(act)}
-    const dias=[];for(let i=0;i<n;i++)dias.push(ruta.slice(i*4,i*4+4));return dias.filter(x=>x.length)},
+    const por=Math.min(4,Math.max(2,Math.ceil(ruta.length/n))),dias=[];for(let i=0;i<n;i++)dias.push(ruta.slice(i*por,(i+1)*por));return dias.filter(x=>x.length)},
   async abre(){
-    const V=R10.lee(C13.k);let c=V.c||DZ.casa(),z=V.z||'',n=V.n||2,D_=await R10.pais(c);if(!D_)return;
+    if(!await DZ.mapa())return;const V=R10.lee(C13.k);let c=V.c||PLAN.order.find(x=>byCode[x])||DZ.casa(),z=V.z||'',n=V.n||2,Zs=[],D_=await R10.pais(c);if(!D_)return;
     const out=h('div'),svg=h('div'),
-      pin=async()=>{D_=await R10.pais(c);if(!D_)return;R10.gr(C13.k,{v:R10.via(),c,z,n});
-        const dias=C13.arma(D_,z,n),pts=dias.flat();
-        if(!pts.length){out.replaceChildren(h('p',{class:'m'},'No hay lugares con ubicación en esa ciudad.'));svg.replaceChildren();return}
+      zona=()=>Zs.find(x=>x.id===z),
+      llena=()=>{Zs=C13.zonas(D_,c);if(!zona())z=Zs[0]?Zs[0].id:'';ciu.replaceChildren(...Zs.map(x=>h('option',{value:x.id},x.n)));ciu.value=z;ciu.disabled=!Zs.length},
+      pin=()=>{R10.gr(C13.k,{c,z,n});
+        const dias=C13.arma(zona(),n),pts=dias.flat();agr.hidden=!pts.length;
+        if(!pts.length){out.replaceChildren(h('p',{class:'m'},'En este destino los lugares del Atlas quedan a más de 40 km unos de otros. No alcanza para un plan de ciudad.'));svg.replaceChildren();return}
         const corto=pts.length<n*2;
         const W=280,H=140,la=pts.map(p=>p.lat),ln=pts.map(p=>p.lng),a0=Math.min(...la),a1=Math.max(...la),b0=Math.min(...ln),b1=Math.max(...ln),
           xy=p=>[20+(b1===b0?W/2:(p.lng-b0)/(b1-b0)*(W-40)),H-20-(a1===a0?H/2:(p.lat-a0)/(a1-a0)*(H-40))],
@@ -14879,45 +14911,54 @@ const C13={
         svg.replaceChildren(sv('svg',{class:'r5svg',viewBox:'0 0 '+W+' '+H,'aria-hidden':'true'},path,...pts.map(p=>{const[x,y]=xy(p);return sv('circle',{cx:x,cy:y,r:4})})));
         ACM9.ruta(path);
         out.replaceChildren(...[corto?h('p',{class:'m'},'Hay pocos lugares con ubicación para esos días. El plan usa los que hay.'):null,...dias.map((L,i)=>h('section',{class:'r5e'},h('b',null,h('span',null,'Día'),HER.nt('span',' '+(i+1))),...L.map(p=>h('div',null,h('span',null,p.n),HER.nt('span',' · '),R10.mapa(p),p.approx?h('small',null,HER.nt('span',' '),'Ubicación aproximada'):null))))].filter(Boolean))},
-      pais=DZ.paises(c,v=>{c=v;pin()}),
-      ciu=h('input',{type:'text',maxlength:'40',value:z,'aria-label':'Ciudad','placeholder':'Ej.: Kioto',on:{change:e=>{z=e.target.value.trim();pin()}}}),
+      pais=DZ.paises(c,async v=>{const d=await R10.pais(v);if(!d){pais.value=c;return}if(pais.value!==v)return;c=v;D_=d;z='';llena();pin()}),
+      ciu=h('select',{on:{change:e=>{z=e.target.value;pin()}}}),
       dias=R10.chips('Cuántos días',[[1,'1 día'],[2,'2 días'],[3,'3 días']],n,k=>{n=k;pin()});
-    const agregar=()=>{
+    const agregar=async()=>{
       if(!PLAN.order.includes(c)){toast('Primero agrega este país a tu plan');return}
-      const diasP=C13.arma(D_,z,n);if(!diasP.length)return;
-      const A0=JSON.stringify(IT.dias(c,D_)),F0=JSON.stringify(favsOf(c)),a=IT.dias(c,D_).map(x=>x.slice()),vac=a.map((x,i)=>x.length?null:i).filter(i=>i!=null);
+      const diasP=C13.arma(zona(),n);if(!diasP.length)return;let q;try{q=await HER.datos()}catch(e){toast('No se pudo cargar. Revisa tu conexión.');return}
+      /* vacío de verdad: sin lugares, sin actividades propias, sin reservas y sin haber pasado */
+      const hoy=FZ.hoy(),vac=HER.dias(q).filter(x=>x.c===c&&!(x.f&&x.f<hoy)&&!AGE.lista(c,D_,x.j).length&&!(x.f&&RSV.dia(x.f).some(r=>r.k!=='hotel'))).map(x=>x.j);
       if(!vac.length){toast('No hay días vacíos. No piso lo que ya pusiste.');return}
-      const puestos=[];diasP.forEach((L,i)=>{if(vac[i]==null)return;L.forEach(p=>{if(!a[vac[i]].includes(p.id)&&!a.flat().includes(p.id)){a[vac[i]].push(p.id);puestos.push(p.id)}})});
-      if(!puestos.length){toast('Esos lugares ya están en el itinerario');return}
-      ponFavs(c,[...new Set([...favsOf(c),...puestos])]);IT.guarda(c,a);toast('Plan agregado a los días vacíos');
-      HER.deshacer('Plan de la ciudad agregado',()=>{ponFavs(c,JSON.parse(F0));IT.guarda(c,JSON.parse(A0))})};
-    DZ.dia('La ciudad en 1, 2 o 3 días',R10.caja(h('p',{class:'m'},'Elijo lugares cercanos del Atlas. Al agregar, solo uso días vacíos: no muevo reservas ni actividades.'),
-      h('div',{class:'form'},h('label',{class:'field'},'País',pais),h('label',{class:'field'},'Ciudad',ciu)),dias,svg,out,
-      h('div',{class:'links'},HER.btn('Agregar al itinerario',agregar)),
+      const A0=JSON.stringify(IT.dias(c,D_)),F0=JSON.stringify(favsOf(c)),a=IT.dias(c,D_).map(x=>x.slice()),ya=new Set(a.flat()),nuevos=diasP.map(L=>L.filter(p=>!ya.has(p.id)).map(p=>p.id)).filter(L=>L.length);
+      if(!nuevos.length){toast('Esos lugares ya están en el itinerario');return}
+      const usa=nuevos.slice(0,vac.length);usa.forEach((L,i)=>{a[vac[i]]=L});
+      ponFavs(c,[...new Set([...favsOf(c),...usa.flat()])]);IT.guarda(c,a);VIS.pinta();
+      HER.deshacer(usa.length<nuevos.length?'Faltaban días vacíos: agregué solo una parte':'Plan de la ciudad agregado',()=>{ponFavs(c,JSON.parse(F0));IT.guarda(c,JSON.parse(A0));VIS.pinta()})},
+      agr=h('div',{class:'links'},HER.btn('Agregar al itinerario',agregar));
+    DZ.dia('La ciudad en 1, 2 o 3 días',R10.caja(h('p',{class:'m'},'Junto lugares del Atlas que quedan a menos de 40 km del punto de partida y los ordeno por cercanía. Al agregar, solo uso días vacíos: no muevo reservas ni actividades.'),
+      h('div',{class:'form'},h('label',{class:'field'},'País',pais),h('label',{class:'field'},'Ciudad o zona',ciu)),dias,svg,out,
+      agr,
       h('p',{class:'nota2'},'Las coordenadas son las de cada ficha. Si una es aproximada, la ficha lo dice.'))).classList.add('r5f5');
-    pin()}
+    llena();pin()}
 };
 
 /* 3. Mes ideal de playa */
 const MIP={
   k:'r10-playa',
-  nota(p,c,m){const o=MNO.J&&MNO.J[c];if(!o||!p.est)return{k:'re',t:'Sin nota de estación'};const s=p.est[HAL.est(o,m)]||0;return s>=3?{k:'ok',t:'Buena época'}:s>=2?{k:'re',t:'Regular'}:{k:'ma',t:'Mala época'}},
+  /* «may–jun, sep» o «mayo a junio, septiembre» → 4, 5, 8. Si hay algo que no es un mes, no se interpreta */
+  meses(t){const f=x=>x.length>2?MES.findIndex(m=>m.startsWith(x)):-1,L=(t||'').toLowerCase().split(/, | y /).map(x=>x.split(/ a |–/).map(f));
+    if(L.some(x=>x.length>2||x.includes(-1)))return[];return L.flatMap(([a,b=a])=>Array.from({length:(b-a+12)%12+1},(_,k)=>(a+k)%12))},
+  nota(p,c,m){const o=MNO.J&&MNO.J[c];if(!o||!p.est)return{k:'re',t:'Sin nota de estación'};const s=p.est[HAL.est(o,m)]||0,M=MIP.meses(p.mejor);
+    /* si la ficha nombra los meses, mandan esos; el resto usa la nota de la estación */
+    if(M.length&&M.length<12){if(M.includes(m))return{k:'ok',t:'La mejor época'};if(s>=2)return{k:'re',t:'Buena época'}}return s>=3?{k:'ok',t:'La mejor época'}:s>=2?{k:'re',t:'Buena época'}:{k:'ma',t:s>=1?'Época con reservas':'Mala época'}},
   async abre(){
-    if(!await DZ.mapa())return;const V=R10.lee(MIP.k);let c=V.c||DZ.casa(),g=!!V.g,D_=await R10.pais(c);if(!D_)return;
+    if(!await DZ.mapa())return;const V=R10.lee(MIP.k);let tk=0,c=V.c||PLAN.order.find(x=>MNO.J[x])||DZ.casa(),g=!!V.g,D_=await R10.pais(c);if(!D_)return;
     const out=h('div',{class:'r5l'}),mar=h('div',{class:'r5mar'},h('i')),
-      lista=async()=>{
+      lista=async()=>{const y=++tk;
         R10.gr(MIP.k,{c,g:g?1:0});const L=[];
         if(g){for(const m of MAN){const ids=favsOf(m.code);if(!ids.length)continue;const d=await R10.pais(m.code,1);if(!d)continue;d.places.filter(p=>ids.includes(p.id)&&R10.playa(p)).forEach(p=>L.push({c:m.code,p}))}}
         else{D_=await R10.pais(c);if(!D_)return;D_.places.filter(R10.playa).forEach(p=>L.push({c,p}))}
+        if(y!==tk)return;mar.hidden=!L.length;
         if(!L.length){out.replaceChildren(h('p',{class:'m'},g?'No hay playas entre tus lugares guardados.':'Este destino no tiene playas en el Atlas.'));return}
-        out.replaceChildren(...L.slice(0,24).map(({c,p})=>{
-          const fila=h('div',{class:'r5mes'},...MES.map((nom,m)=>{const n=MIP.nota(p,c,m);return h('button',{type:'button',class:n.k,on:{click:()=>toast(n.t+(p.mejor?': '+p.mejor:''))}},nom.slice(0,3))}));
+        out.replaceChildren(...L.slice(0,24).map(({c,p})=>{const det=h('small',{role:'status'});
+          const fila=h('div',{class:'r5mes'},...MES.map((nom,m)=>{const n=MIP.nota(p,c,m);return h('button',{type:'button',class:n.k,'aria-label':IDM.t(nom)+': '+IDM.t(n.t),on:{click:e=>{[...fila.children].forEach(b=>b.classList.toggle('sel',b===e.currentTarget));det.replaceChildren(h('b',null,nom[0].toUpperCase()+nom.slice(1)),HER.nt('span',': '),h('span',null,n.t))}}},nom.slice(0,3))}));
           const buenos=[...fila.children].filter(b=>b.classList.contains('ok'));
-          return h('article',{class:'r5e'},h('b',null,p.n),h('small',null,h('span',null,IDM.nom(c)),p.city&&p.city!==byCode[c].name?HER.nt('span',' · '+p.city):null),p.mejor?h('small',null,p.mejor):null,fila,h('div',null,R10.mapa(p)),(()=>{ACM9.marea(buenos);return null})())}));
+          return h('article',{class:'r5e'},h('b',null,p.n),h('small',null,h('span',null,IDM.nom(c)),p.city&&p.city!==byCode[c].name?[HER.nt('span',' · '),h('span',null,p.city)]:null),p.mejor?h('small',null,p.mejor):null,fila,det,h('div',null,R10.mapa(p)),(()=>{ACM9.marea(buenos);return null})())}),...(L.length>24?[h('p',{class:'m'},h('span',null,'Se muestran las primeras 24 de'),HER.nt('span',' '+L.length+'.'))]:[]));
           const nb=[...out.querySelectorAll('.r5mes button.ok')].length;mar.style.setProperty('--m',Math.min(90,18+nb*2)+'%');ACM9.mareaMar(mar.querySelector('i'))},
       pais=DZ.paises(c,v=>{c=v;lista()}),
-      modo=R10.chips('Qué playas',[[0,'De un país'],[1,'Las que guardé']],g?1:0,k=>{g=!!k;lista()});
-    DZ.dia('Mes ideal de playa',R10.caja(h('p',{class:'m'},'Cada mes sale de la nota de estación de la ficha: buena, regular o mala. Toca un mes para ver el motivo de la ficha.'),modo,h('label',{class:'field'},'País',pais),mar,out,
+      modo=R10.chips('Qué playas',[[0,'De un país'],[1,'Las que guardé']],g?1:0,k=>{g=!!k;cp.hidden=g;lista()}),cp=h('label',{class:'field',hidden:g?'':null},'País',pais);
+    DZ.dia('Mes ideal de playa',R10.caja(h('p',{class:'m'},'Los mejores meses son los que nombra la ficha. Los demás toman la nota de su estación. Toca un mes para leerla.'),h('div',{class:'r5ley'},...[['ok','La mejor época'],['re','Buena época'],['ma','Con reservas o mala época']].map(([k,t])=>h('span',null,h('i',{class:k}),h('span',null,t)))),modo,cp,mar,out,
       h('p',{class:'nota2'},'La nota es la de la ficha del Atlas, no un pronóstico del mar de ese día.'))).classList.add('r5f5');
     lista()}
 };
@@ -14925,22 +14966,27 @@ const MIP={
 /* 4. Mar seguro */
 const MRS={
   k:'r10-mar',
+  /* los colores de cada bandera: dos partidas a la mitad o en cuatro cuadros */
+  C:{ve:'#1f8a3a',ro:'#c62828',am:'#e8b400',mo:'#6a1b9a',az:'#1565c0',
+    ra:'linear-gradient(#c62828 50%,#f2c200 50%)',nb:'conic-gradient(#fff 25%,#111 0 50%,#fff 0 75%,#111 0)',rb:'conic-gradient(#fff 25%,#c62828 0 50%,#fff 0 75%,#c62828 0)',ac:'radial-gradient(circle,#111 32%,#e8b400 35%)',rr:'linear-gradient(90deg,#c62828 44%,#fff 44% 56%,#c62828 56%)',na:'#ef6c00'},
   B:{
-    CL:{n:'Chile',u:'https://www.directemar.cl/directemar/autoridad-maritima-inicio-temporada-estival-2022-2023',f:[['#1f8a3a','Verde: playa apta para el baño, dentro del área de seguridad.'],['#c62828','Roja: prohibido bañarse.']]},
-    GB:{n:'Reino Unido',u:'https://rnli.org/water-safety/beach-safety/flags-and-signs',f:[['#c62828','Roja y amarilla juntas: zona vigilada. Nada y haz bodyboard ahí.'],['#c62828','Roja: no entrar al agua.'],['#111','Negra y blanca: zona de tablas u otras embarcaciones sin motor.']]},
-    US:{n:'Estados Unidos',u:'https://www.usla.org/page/beach-warning-flags',f:[['#c62828','Roja y amarilla: zona vigilada, recomendada para nadar.'],['#e0b000','Amarilla: peligro medio. Corrientes o oleaje moderado.'],['#c62828','Roja: peligro alto.'],['#6a1b9a','Morada: animales marinos que pueden causar heridas leves.']]},
-    AU:{n:'Australia',u:'https://beachsafe.org.au/surf-safety/flags-and-signs',f:[['#c62828','Roja y amarilla: nada entre esas banderas, donde hay vigilancia.'],['#c62828','Roja: no nadar.'],['#e0b000','Amarilla: precaución.'],['#c62828','Roja y blanca: salir del agua.']]},
-    ES:{n:'Cataluña',u:'https://interior.gencat.cat/es/arees_dactuacio/proteccio_civil/consells_autoproteccio_emergencia/mes_consells_dautoproteccio/bany-segur/platges/informacio_banderes/',f:[['#1f8a3a','Verde: condiciones buenas para el baño.'],['#e0b000','Amarilla: precaución.'],['#c62828','Roja: prohibido bañarse.']]}
+    CL:{n:'DIRECTEMAR',u:'https://www.directemar.cl/directemar/autoridad-maritima-inicio-temporada-estival-2022-2023',f:[['ve','Verde: playa apta para el baño, dentro del área de seguridad.'],['ro','Roja: playa no apta para el baño.']]},
+    GB:{n:'RNLI',u:'https://rnli.org/safety/beach-safety/flags-and-signs',f:[['ra','Roja y amarilla: zona vigilada, la más segura para nadar.'],['ro','Roja: peligro. No entrar al agua.'],['nb','Negra y blanca a cuadros: zona de tablas y kayaks. Ahí no se nada.'],['na','Manga de viento naranja: viento fuerte o hacia el mar. No usar inflables.']]},
+    US:{n:'USLA',u:'https://www.usla.org/page/beach-warning-flags',f:[['rr','Dos rojas: agua cerrada al público.'],['ro','Roja: peligro alto. Oleaje o corrientes fuertes.'],['am','Amarilla: peligro medio. Oleaje o corrientes moderadas.'],['ra','Roja y amarilla: zona con salvavidas, se permite nadar.'],['mo','Morada: animales marinos que pueden causar heridas leves. No avisa de tiburones.'],['rb','Roja y blanca a cuadros: evacuación. Salir del agua.'],['nb','Negra y blanca a cuadros: zona de tablas y otras embarcaciones sin motor.'],['ac','Amarilla con círculo negro: prohibidas las tablas.']]},
+    AU:{n:'Gobierno de Queensland',u:'https://www.qld.gov.au/emergency/safety/recreation/beach-safety',f:[['ra','Roja y amarilla: zona vigilada, la más segura para nadar.'],['ro','Roja: playa cerrada. No entrar al agua.'],['am','Amarilla: peligros posibles en el agua. Lee el cartel que está al lado.'],['rb','Roja y blanca a cuadros: evacuación. Salir del agua.'],['az','Azul: zona reservada para surf.']]},
+    ES:{n:'Decreto 116/2018 de Canarias',u:'https://www.iberley.es/legislacion/articulo-9-medidas-aplicacion-normas-instrucciones-seguridad-humana-coordinacion-emergencias-ordinarias-proteccion-civil-playas-zonas-bano-maritimas',f:[['ve','Verde: baño libre.'],['am','Amarilla: playa peligrosa, el baño tiene restricciones.'],['ro','Roja: prohibido bañarse.']]}
   },
+  /* referencia cuando no hay sistema confirmado; el verde quedó fuera del estándar internacional */
+  R:[['ro','Roja: peligro alto o baño prohibido. No entres.'],['am','Amarilla: peligro medio. Precaución.'],['ra','Roja y amarilla: zona con salvavidas.'],['mo','Morada: animales marinos que pueden causar heridas.'],['ve','Verde: no es parte del estándar internacional. En algunos lugares indica mar calmo.']],
   cual:c=>c==='SC'||c==='WA'?'GB':MRS.B[c]?c:'',
   abre(){
-    const V=R10.lee(MRS.k);let c=V.c||DZ.casa();
+    const V=R10.lee(MRS.k);let c=V.c||PLAN.order.find(x=>MNO.J[x])||DZ.casa();
     const out=h('div'),ban=h('div',{class:'r5ban'}),
       pin=()=>{R10.gr(MRS.k,{c});const k=MRS.cual(c),B=MRS.B[k];
-        ban.replaceChildren(...(B?B.f:[['#c62828','Roja: peligro o prohibido, según la norma internacional de referencia.'],['#e0b000','Amarilla: precaución.'],['#1f8a3a','Verde: en muchos países, baño permitido. No es universal.']]).map(([col,t])=>h('span',null,h('i',{style:'background:'+col}),h('span',null,t))));
+        ban.replaceChildren(...(B?B.f:MRS.R).map(([col,t])=>h('span',null,h('i',{style:'background:'+MRS.C[col]}),h('span',null,t))));
         ACM9.bandera(ban.querySelector('i'));
-        out.replaceChildren(B?h('p',{class:'m'},c==='ES'?h('span',null,'En Cataluña el sistema confirmado es este. Otras comunidades de España pueden sumar banderas.'):[h('span',null,'Sistema confirmado para '),h('span',null,IDM.nom(c)),h('span',null,'.')]):h('p',{class:'m'},'No confirmé el sistema de banderas de este país. Abajo va la referencia internacional, que no reemplaza la señal del lugar.'),
-          B?R10.fuente(B.n==='Chile'?'DIRECTEMAR':B.n==='Reino Unido'?'RNLI':B.n==='Estados Unidos'?'USLA':B.n==='Australia'?'Surf Life Saving Australia':'Protección Civil de Cataluña',B.u):h('p',{class:'nota2'},'Referencia: ISO 20712-2, señales de seguridad en playas. Revisado el 30 de diciembre de 2026.'),
+        out.replaceChildren(h('p',{class:'m'},!B?'No confirmé el sistema de banderas de este país. Lo de arriba es una referencia internacional: puede cambiar de un lugar a otro.':c==='ES'?'Este es el sistema de Canarias. Otras comunidades de España pueden usar otras banderas.':c==='AU'?'Este es el sistema de Queensland. Otros estados pueden usar otras banderas.':c==='US'?'Es el sistema que recomienda la asociación de salvavidas. Cada playa puede usar solo una parte.':[h('span',null,'Sistema confirmado para '),h('span',null,IDM.nom(c)),h('span',null,'.')]),
+          R10.fuente((B||MRS.B.US).n,(B||MRS.B.US).u),
           h('p',{class:'m'},'Manda el salvavidas del lugar. Si no hay bandera o no estás seguro, no entres al agua.'),
           h('h4',null,'Si te agarra una corriente de resaca'),
           h('ul',null,h('li',null,'No luches contra la corriente: gasta energía.'),h('li',null,'Mantén la calma y flota.'),h('li',null,'Nada en paralelo a la costa hasta salir de la corriente.'),h('li',null,'Luego nada hacia la orilla. Si no puedes, pide ayuda.'),h('li',null,'No entres al agua a rescatar a otra persona: pide ayuda a un salvavidas.')),
@@ -14954,12 +15000,12 @@ const MRS={
 const SAI={
   k:'r10-islas',
   abre(){
-    const V=R10.lee(SAI.k);if(V.v&&V.v!==R10.via())V.L=[];V.v=R10.via();
+    const V=R10.lee(SAI.k);
     const lista=h('div',{class:'r5l'}),svg=h('div'),
       pin=()=>{R10.gr(SAI.k,V);const L=V.L,n=L.reduce((a,x)=>a+(x.d||0),0);
-        lista.replaceChildren(...L.map((x,i)=>h('div',{class:'r5e'},h('b',null,HER.nt('span',(i+1)+'. '),HER.nt('span',x.n)),h('small',null,HER.nt('span',String(x.d||0)),HER.nt('span',' '),h('span',null,(x.d||0)===1?'noche':'noches')),x.f?h('small',null,h('span',null,'Ferry:'),HER.nt('span',' '+x.f+(x.h?' · '+x.h:''))):h('small',null,'Ferry sin anotar'),x.q?R10.mapa({q:x.q,n:x.n}):null,h('div',{class:'links'},HER.btn('Quitar',()=>{const A=JSON.stringify(V);V.L=V.L.filter(y=>y.id!==x.id);pin();HER.deshacer('Isla quitada',()=>{Object.assign(V,JSON.parse(A));pin()})},'ghost sm')))));
-        lista.append(h('p',{class:'m'},L.length?[h('span',null,'Noches en islas:'),HER.nt('span',' '+n),h('span',null,'. Deja un día de colchón antes del vuelo de vuelta.')]:'Agrega las islas en el orden en que las vas a visitar.'));
-        const W=280,H=70,pts=L.map((_,i)=>[20+i*Math.max(24,(W-40)/Math.max(1,L.length-1||1)),36]);
+        lista.replaceChildren(...L.map((x,i)=>h('div',{class:'r5e'},h('b',null,HER.nt('span',(i+1)+'. '),HER.nt('span',x.n)),h('small',null,HER.nt('span',String(x.d||0)),HER.nt('span',' '),h('span',null,(x.d||0)===1?'noche':'noches')),x.f?h('small',null,h('span',null,'Ferry:'),HER.nt('span',' '+x.f+(x.h?' · '+x.h:''))):h('small',null,'Ferry sin anotar'),x.q?R10.mapa({q:x.q,n:x.n}):null,h('div',{class:'links'},...R10.mueve(V.L,x,pin),HER.btn('Quitar',()=>{const A=JSON.stringify(V);V.L=V.L.filter(y=>y.id!==x.id);pin();HER.deshacer('Isla quitada',()=>{Object.assign(V,JSON.parse(A));pin()})},'ghost sm')))));
+        lista.append(h('p',{class:'m'},L.length?[h('span',null,'Noches en islas:'),HER.nt('span',' '+n+'. '),h('span',null,'Con un día de colchón antes del vuelo de vuelta:'),HER.nt('span',' '+(n+1)+'.')]:'Agrega las islas en el orden en que las vas a visitar.'));
+        const W=280,H=70,pts=L.map((_,i)=>[20+i*(W-40)/Math.max(1,L.length-1),36]);
         const barco=sv('circle',{cx:pts[0]?pts[0][0]:20,cy:36,r:6});
         svg.replaceChildren(sv('svg',{class:'r5svg',viewBox:'0 0 '+W+' '+H,'aria-hidden':'true'},sv('polyline',{points:pts.map(p=>p.join(',')).join(' ')}),...pts.map(p=>sv('circle',{cx:p[0],cy:p[1],r:4})),barco));
         if(pts.length>1)ACM9.barco(barco,pts)},
@@ -14969,7 +15015,7 @@ const SAI={
       hor=h('input',{type:'time','aria-label':'Hora del ferry'}),
       lug=h('input',{type:'text',maxlength:'80','aria-label':'Lugar para el mapa','placeholder':'Nombre para Google Maps'});
     DZ.dia('Saltar entre islas',R10.caja(h('p',{class:'m'},'Ordena las islas, las noches y el ferry. Los horarios los escribes tú: el Atlas no inventa salidas.'),
-      h('form',{class:'form',on:{submit:e=>{e.preventDefault();const n=nom.value.trim();if(!n){nom.focus();return}if(V.L.length>=12){toast('Puedes anotar hasta 12 islas');return}V.L.push({id:HER.id(),n,d:Math.max(0,Math.min(30,+noc.value||0)),f:fer.value.trim(),h:hor.value,q:lug.value.trim()||n});nom.value=fer.value=lug.value='';pin()}}},
+      h('form',{class:'form',on:{submit:e=>{e.preventDefault();const n=nom.value.trim();if(!n){nom.focus();return}if(V.L.length>=12){toast('Puedes anotar hasta 12 islas');return}V.L.push({id:HER.id(),n,d:Math.round(Math.max(0,Math.min(30,+noc.value||0))),f:fer.value.trim(),h:hor.value,q:lug.value.trim()||n});nom.value=fer.value=hor.value=lug.value='';pin();nom.focus()}}},
         h('label',{class:'field'},'Isla',nom),h('label',{class:'field'},'Noches',noc),h('label',{class:'field'},'Ferry o barco',fer),h('label',{class:'field'},'Hora',hor),h('label',{class:'field'},'Lugar para el mapa',lug),h('button',{class:'btn',type:'submit'},'Agregar isla')),
       svg,lista,h('p',{class:'nota2'},'El día de colchón es para no perder el vuelo si un ferry se atrasa. Confirma cada salida con la naviera.'))).classList.add('r5f5');
     pin()}
@@ -14978,31 +15024,38 @@ const SAI={
 /* 6. Subir de a poco */
 const SDP={
   k:'r10-altura',
+  BAJA:1500,
+  /* reglas de la guía: 2.750 m en un solo día desde baja altura; 500 m por noche sobre los 3.000; una noche extra cada 1.000 m ganados */
   avisos(L){
-    const A=[],N=L.filter(x=>x.a!=null);if(!N.length)return A;
-    if(N[0].a>=2750)A.push('La primera noche anotada ya está a 2.750 m o más. La guía pide no pasar de baja altura a dormir tan alto en un solo día.');
-    for(let i=1;i<N.length;i++){const sub=N[i].a-N[i-1].a;if(N[i].a>3000&&sub>500)A.push('Entre dos noches seguidas, la altura de dormir sube más de 500 m sobre los 3.000 m.')}
-    const max=Math.max(...N.map(x=>x.a)),base=N[0].a;if(max-base>=1000){const dias=Math.floor((max-base)/1000);A.push(dias===1?'Hay al menos 1.000 m entre la primera noche y la más alta. La guía suma un día de aclimatación cada 1.000 m.':'Hay 2.000 m o más entre la primera noche y la más alta. La guía suma un día de aclimatación cada 1.000 m.')}
+    const A=[],N=L.filter(x=>x.a!=null);let sube=0;
+    N.forEach((x,i)=>{const p=N[i-1];
+      if(!p){if(x.a>=2750)A.push({t:'La primera noche anotada ya está a 2.750 m o más. La guía pide no llegar a dormir tan alto en un solo día desde baja altura.',n:x.n});return}
+      if(x.a<=p.a){sube=0;return}
+      const g=x.a-Math.max(p.a,3000);
+      if(x.a>=2750&&p.a<SDP.BAJA){A.push({t:'De baja altura a dormir a 2.750 m o más en un solo día. La guía pide una parada intermedia.',n:p.n+' → '+x.n});sube=0;return}
+      if(x.a>3000&&x.a-p.a>500){A.push({t:'La altura de dormir sube más de 500 m en una noche, sobre los 3.000 m.',n:p.n+' → '+x.n});sube=0;return}
+      if(g>0)sube+=g;
+      if(sube>1000){A.push({t:'Subes más de 1.000 m sin una noche extra para aclimatarte.',n:p.n+' → '+x.n});sube=0}});
     return A},
   abre(){
-    const V=R10.lee(SDP.k);if(V.v&&V.v!==R10.via())V.L=[];V.v=R10.via();
-    const lista=h('div',{class:'r5l'}),svg=h('div'),avi=h('div'),
+    const V=R10.lee(SDP.k);
+    const lista=h('div',{class:'r5l'}),svg=h('div'),avi=h('div',{role:'status'}),bien=h('div',{class:'links'},HER.btn('Está bien así',()=>{R10A.calla();AVI.re();toast('Aviso callado hasta que cambien las alturas')},'ghost sm')),
       pin=()=>{R10.gr(SDP.k,V);const L=V.L.filter(x=>x.a!=null);
-        lista.replaceChildren(...V.L.map(x=>h('div',{class:'r5e'},h('b',null,x.n),HER.nt('small',(x.a==null?'—':x.a+' m')),h('div',{class:'links'},HER.btn('Quitar',()=>{const A=JSON.stringify(V);V.L=V.L.filter(y=>y.id!==x.id);pin();HER.deshacer('Noche quitada',()=>{Object.assign(V,JSON.parse(A));pin()})},'ghost sm')))));
-        const W=280,H=120,mx=Math.max(1000,...L.map(x=>x.a)),pts=L.map((x,i)=>[20+i*Math.max(20,(W-40)/Math.max(1,L.length-1||1)),H-16-(x.a/mx)*(H-32)]);
+        lista.replaceChildren(...V.L.map(x=>h('div',{class:'r5e'},HER.nt('b',x.n),HER.nt('small',(x.a==null?'—':FZ.n(x.a)+' m')),h('div',{class:'links'},...R10.mueve(V.L,x,pin),HER.btn('Quitar',()=>{const A=JSON.stringify(V);V.L=V.L.filter(y=>y.id!==x.id);pin();HER.deshacer('Noche quitada',()=>{Object.assign(V,JSON.parse(A));pin()})},'ghost sm')))));
+        const W=280,H=120,mx=Math.max(1000,...L.map(x=>x.a)),pts=L.map((x,i)=>[20+i*(W-40)/Math.max(1,L.length-1),H-16-(x.a/mx)*(H-32)]);
         const path=sv('path',{d:pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(''),pathLength:1});
         svg.replaceChildren(L.length?sv('svg',{class:'r5svg',viewBox:'0 0 '+W+' '+H,'aria-hidden':'true'},path,...pts.map(p=>sv('circle',{cx:p[0],cy:p[1],r:3.5}))):h('p',{class:'m'},'Anota la altura de cada noche.'));
         if(L.length>1)ACM9.montana(path);
-        const A=SDP.avisos(V.L);avi.replaceChildren(...(A.length?A.map(t=>h('p',{class:'r5no'},t)):[h('p',{class:'r5ok'},L.length?'Con estas noches no aparece un salto mayor que el de la guía.':'')].filter(e=>e.textContent)));
+        const A=SDP.avisos(V.L);avi.replaceChildren(...(A.length?A.map(a=>h('p',{class:'r5no'},HER.nt('b',a.n+'. '),h('span',null,a.t))):L.length?[h('p',{class:'r5ok'},'Con estas noches no aparece un salto mayor que el de la guía.')]:[]));bien.hidden=!A.length;
         AVI.re()},
       nom=h('input',{type:'text',maxlength:'40','aria-label':'Lugar de la noche','placeholder':'Ej.: Namche'}),
       alt=h('input',{type:'number',min:'0',max:'9000','aria-label':'Altura en metros','placeholder':'3440'});
     DZ.dia('Subir de a poco',R10.caja(h('p',{class:'m'},'Anota la altura de cada noche. Te aviso si el ascenso es más rápido que la guía médica. No receto remedios y esto no reemplaza al médico.'),
-      h('form',{class:'form',on:{submit:e=>{e.preventDefault();const n=nom.value.trim(),a=+alt.value;if(!n){nom.focus();return}if(!isFinite(a)||a<0||a>9000){alt.focus();return}V.L.push({id:HER.id(),n,a:Math.round(a)});nom.value=alt.value='';pin()}}},
+      h('form',{class:'form',on:{submit:e=>{e.preventDefault();const n=nom.value.trim(),a=+alt.value;if(!n){nom.focus();return}if(alt.value.trim()===''||!isFinite(a)||a<0||a>9000){alt.focus();return}if(V.L.length>=30){toast('Puedes anotar hasta 30 noches');return}V.L.push({id:HER.id(),n,a:Math.round(a)});nom.value=alt.value='';pin();nom.focus()}}},
         h('label',{class:'field'},'Dónde duermes',nom),h('label',{class:'field'},'Altura, en metros',alt),h('button',{class:'btn',type:'submit'},'Agregar noche')),
       svg,lista,avi,
-      h('div',{class:'links'},HER.btn('Está bien así',()=>{R10A.calla();AVI.re();toast('Aviso callado hasta que cambien las alturas')},'ghost sm')),
-      h('p',{class:'nota2'},'Guía usada: no dormir a 2.750 m o más el mismo día en que se sale de baja altura; sobre 3.000 m, subir la altura de dormir como máximo 500 m por día y sumar un día extra cada 1.000 m.'),
+      bien,
+      h('p',{class:'nota2'},'Guía usada: no dormir a 2.750 m o más el mismo día en que se sale de baja altura; sobre 3.000 m, subir la altura de dormir como máximo 500 m por noche y sumar una noche extra cada 1.000 m. Aquí, baja altura es menos de 1.500 m. Con síntomas, no subas a dormir más alto; si empeoran, baja.'),
       R10.fuente('CDC Yellow Book 2026, viajes a gran altura','https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html'))).classList.add('r5f5');
     pin()}
 };
@@ -15011,16 +15064,19 @@ const SDP={
 const PCM={
   k:'r10-caminata',
   P:[['km','Distancia'],['de','Desnivel'],['vu','Hora para dar la vuelta'],['luz','Última luz'],['pe','Permiso'],['av','A quién avisaste']],
-  abre(){
-    const V=R10.lee(PCM.k);if(V.v&&V.v!==R10.via())Object.assign(V,{km:null,de:null,vu:'',luz:'',pe:0,av:'',c:''});V.v=R10.via();
+  async abre(){
+    if(!await DZ.mapa())return;const V=R10.lee(PCM.k),hoy=FZ.hoy();if(!V.f)V.f=HER.esF(PLAN.ini)&&PLAN.ini>=hoy?PLAN.ini:hoy;if(!V.c)V.c=PLAN.order.find(x=>MNO.J[x])||DZ.casa();
     const svg=h('div'),est=h('p',{class:'m',role:'status'}),
       km=h('input',{type:'number',min:'0',max:'200',step:'0.1',value:V.km==null?'':V.km,'aria-label':'Distancia en kilómetros'}),
-      de=h('input',{type:'number',min:'0',max:'8000',value:V.de==null?'':V.de,'aria-label':'Desnivel en metros'}),
+      de=h('input',{type:'number',min:'0',max:'8000',step:'any',value:V.de==null?'':V.de,'aria-label':'Desnivel en metros'}),
       vu=h('input',{type:'time',value:V.vu||'','aria-label':'Hora límite para dar la vuelta'}),
       luz=h('input',{type:'time',value:V.luz||'','aria-label':'Última luz'}),
       pe=h('input',{type:'checkbox',checked:V.pe?'':null}),
       av=h('input',{type:'text',maxlength:'60',value:V.av||'','aria-label':'A quién avisaste','placeholder':'Ej.: recepción del hotel'}),
-      pais=DZ.paises(V.c||DZ.casa(),async v=>{V.c=v;try{await MNO.lee()}catch(e){}const f=HER.esF(PLAN.ini)?PLAN.ini:HER.iso(new Date()),L=R10.luz(v,f);if(L&&!luz.value){luz.value=L;V.luz=L}pin()}),
+      /* la última luz se calcula sola, salvo que la persona la haya escrito */
+      calc=()=>{if(V.lm)return;const L=R10.luz(V.c,V.f);luz.value=V.luz=L||''},
+      fec=h('input',{type:'date',value:V.f,on:{change:e=>{if(HER.esF(e.target.value)){V.f=e.target.value;calc();pin()}}}}),
+      pais=DZ.paises(V.c,v=>{V.c=v;calc();pin()}),
       listo=()=>({km:V.km!=null,de:V.de!=null,vu:!!V.vu,luz:!!V.luz,pe:!!V.pe,av:!!V.av}),
       pin=()=>{V.km=km.value===''?null:R10.nu(+km.value,0,200);V.de=de.value===''?null:R10.nu(+de.value,0,8000);V.vu=vu.value;V.luz=luz.value;V.pe=pe.checked?1:0;V.av=av.value.trim();R10.gr(PCM.k,V);
         const L=listo(),n=Object.values(L).filter(Boolean).length,W=280,H=70,d='M12 50 C 60 10, 110 60, 160 28 S 240 50, 268 22',path=sv('path',{d,pathLength:1});
@@ -15029,33 +15085,37 @@ const PCM={
         ACM9.sendero(path,n/6);
         est.replaceChildren(...(n===6?[h('span',null,'La caminata quedó anotada.')]:[HER.nt('span',String(n)),HER.nt('span',' '),h('span',null,'de 6 datos listos.')]));
         if(V.vu&&V.luz&&V.vu>V.luz)est.replaceChildren(h('span',null,'La hora de vuelta queda después de la última luz. Conviene adelantarla.'))};
-    [km,de,vu,luz,av].forEach(e=>e.addEventListener('change',pin));pe.addEventListener('change',pin);
+    luz.addEventListener('change',()=>{V.lm=luz.value?1:0;if(!V.lm)calc()});[km,de,vu,luz,av].forEach(e=>e.addEventListener('change',pin));pe.addEventListener('change',pin);
     DZ.dia('Preparar la caminata',R10.caja(h('p',{class:'m'},'Antes de salir: distancia, desnivel, hora para dar la vuelta, última luz, permiso y a quién avisaste.'),
-      h('div',{class:'form'},h('label',{class:'field'},'País, para calcular la última luz',pais),h('label',{class:'field'},'Distancia, km',km),h('label',{class:'field'},'Desnivel, metros',de),h('label',{class:'field'},'Hora para dar la vuelta',vu),h('label',{class:'field'},'Última luz',luz),h('label',{class:'field'},'A quién avisaste',av),h('label',{class:'trc'},pe,h('span',null,'Tengo el permiso, si hace falta'))),
-      svg,est,h('p',{class:'nota2'},'La última luz calculada usa la puesta de sol de la capital del país, con horizonte plano. En un valle puede oscurecer antes.'),
+      h('div',{class:'form'},h('label',{class:'field'},'País, para calcular la última luz',pais),h('label',{class:'field'},'Fecha',fec),h('label',{class:'field'},'Distancia, km',km),h('label',{class:'field'},'Desnivel, metros',de),h('label',{class:'field'},'Hora para dar la vuelta',vu),h('label',{class:'field'},'Última luz',luz),h('label',{class:'field'},'A quién avisaste',av),h('label',{class:'trc'},pe,h('span',null,'Tengo el permiso, si hace falta'))),
+      svg,est,h('p',{class:'nota2'},'La última luz es la puesta de sol en la capital del país ese día, con horizonte plano; en un valle oscurece antes. Si escribes otra hora, se respeta. Suma el tiempo del regreso al elegir la hora para dar la vuelta.'),
       R10.fuente('National Park Service, seguridad al caminar','https://www.nps.gov/articles/hiking-safety.htm'))).classList.add('r5f5');
-    if(!V.luz){MNO.lee().then(()=>{const f=HER.esF(PLAN.ini)?PLAN.ini:HER.iso(new Date()),L=R10.luz(V.c||pais.value,f);if(L){luz.value=L;pin()}}).catch(()=>pin())}else pin()}
+    calc();pin()}
 };
 
 /* 8. Noche en el desierto */
 const NDE={
   k:'r10-desierto',
+  /* lo que ya trae la lista del equipaje, con otras palabras */
+  IG:{capa:/chaqueta|abrigo grueso/,luz:/linterna/,zap:/zapatos/},
   I:[['agua','Agua de sobra, también para la noche'],['sol','Gorro, lentes y protector'],['capa','Ropa en capas: el día quema y la noche enfría'],['luz','Linterna o luz frontal'],['bolsa','Bolsa para que la arena no entre a la cámara y al teléfono'],['mapa','Mapa o punto guardado, por si no hay señal'],['donde','Dónde vas a dormir, dicho a alguien'],['zap','Zapatos cerrados para la arena caliente']],
   abre(){
-    const V=R10.lee(NDE.k);if(V.v&&V.v!==R10.via())V.ok={};V.v=R10.via();
+    const V=R10.lee(NDE.k);
     const cielo=h('div',{class:'r5cielo','aria-hidden':'true'}),lista=h('div',{class:'r5l'}),
-      pin=()=>{R10.gr(NDE.k,V);lista.replaceChildren(...NDE.I.map(([id,t])=>h('label',{class:'r5e'},h('span',null,h('input',{type:'checkbox',checked:V.ok[id]?'':null,on:{change:e=>{e.target.checked?V.ok[id]=1:delete V.ok[id];pin()}}}),' ',h('span',null,t)))));
-        ACM9.noche(cielo)},
-      suma=()=>{
-        const E=HER.lee('valija'),ya=new Set([...(E.own||[]).map(x=>norm(x.t))]),falta=NDE.I.filter(([id,t])=>!V.ok[id]&&!ya.has(norm(t)));
+      pin=()=>{R10.gr(NDE.k,V);lista.replaceChildren(...NDE.I.map(([id,t])=>h('label',{class:'r5e'},h('span',null,h('input',{type:'checkbox',checked:V.ok[id]?'':null,on:{change:e=>{e.target.checked?V.ok[id]=1:delete V.ok[id];R10.gr(NDE.k,V)}}}),' ',h('span',null,t)))));
+        },
+      suma=async()=>{
+        if(!PLAN.order.length){toast('Primero agrega un país a tu plan');return}
+        let I=[];try{const q=await HER.datos();I=EQU.arma(q,HER.lee('valija'),await getG()).o}catch(e){toast('No se pudo cargar. Revisa tu conexión.');return}
+        const E=HER.lee('valija'),T=I.filter(x=>!E.off[x.id]).concat(E.own).map(x=>norm(x.t)),falta=NDE.I.filter(([id,t])=>id!=='donde'&&!V.ok[id]&&!T.some(x=>x===norm(t)||NDE.IG[id]&&NDE.IG[id].test(x)));
         if(!falta.length){toast('No falta nada nuevo en el equipaje');return}
-        const A=JSON.stringify(E);falta.forEach(([,t])=>E.own.push({id:'x'+HER.id(),g:'Otros',t}));
-        if(!HER.graba('valija',E))return;toast('Agregué lo que faltaba al equipaje');
-        HER.deshacer('Cosas del desierto agregadas',()=>HER.graba('valija',JSON.parse(A)))};
+        const N=falta.map(([,t])=>({id:'x'+HER.id(),g:'Otros',t:IDM.t(t)}));E.own.push(...N);
+        if(!HER.graba('valija',E))return;VIS.pinta();
+        HER.deshacer('Cosas del desierto agregadas',()=>{const W=HER.lee('valija'),S_=new Set(N.map(x=>x.id));W.own=W.own.filter(x=>!S_.has(x.id));HER.graba('valija',W);VIS.pinta()})};
     DZ.dia('Noche en el desierto',R10.caja(h('p',{class:'m'},'Marca lo que ya tienes. Lo que falte se puede sumar al equipaje, sin repetir lo que ya está.'),cielo,lista,
       h('div',{class:'links'},HER.btn('Sumar lo que falta al equipaje',suma)),
       h('p',{class:'nota2'},'En el desierto el día y la noche piden cosas distintas, y la señal suele fallar. Avisa dónde vas a dormir.'))).classList.add('r5f5');
-    pin()}
+    pin();ACM9.noche(cielo)}
 };
 
 /* 9. Noches de estrellas */
@@ -15063,19 +15123,22 @@ const NES={
   k:'r10-estrellas',
   async abre(){
     if(!await DZ.mapa())return;let q=null;try{q=await HER.datos()}catch(e){}
-    const V=R10.lee(NES.k);if(V.v&&V.v!==R10.via())V.c='';V.v=R10.via();
+    const V=R10.lee(NES.k);
     let c=V.c||(q&&q.C[0])||DZ.casa();
-    const out=h('div',{class:'r5l'}),cielo=h('div',{class:'r5cielo','aria-hidden':'true'}),
-      pin=()=>{R10.gr(NES.k,{v:R10.via(),c});const o=MNO.J[c];if(!o){out.replaceChildren(h('p',{class:'m'},'No hay datos de este país.'));return}
-        const Q=q?HER.dias(q).filter(x=>x.c===c&&x.f):[],F=Q.length?Q.map(x=>x.f):Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return HER.iso(d)});
-        const filas=F.slice(0,21).map(f=>{const t=REM.inst(o.z,f,'22:00').getTime(),fase=LUF.luna(t),nom=LUF.fase(t)[1],osc=R10.oscura(o.la,o.lo,o.z,f),luz=Math.round((1-Math.cos(2*Math.PI*fase))*50),pts=(osc||0)/60+(100-luz)/40;return{f,nom,osc,luz,pts}});
-        const mejor=[...filas].sort((a,b)=>b.pts-a.pts).slice(0,3).map(x=>x.f);
-        out.replaceChildren(...filas.map(x=>h('div',{class:'r5e'+(mejor.includes(x.f)?' r5ok':'')},h('b',null,HER.largo(x.f,{weekday:'long',day:'numeric',month:'long'})),h('small',null,h('span',null,x.nom),HER.nt('span',' · '),h('span',null,'luna iluminada'),HER.nt('span',' '),HER.nt('span',x.luz+' %')),h('small',null,x.osc==null?h('span',null,'Oscuridad no calculada'):[h('span',null,'Horas con el sol bajo −18°:'),HER.nt('span',' '+Math.round(x.osc/6)/10)]),mejor.includes(x.f)?h('small',null,'Mejor noche de esta lista'):null)));
+    const out=h('div',{class:'r5l'}),cielo=h('div',{class:'r5cielo est','aria-hidden':'true'}),
+      pin=()=>{R10.gr(NES.k,{c});const o=MNO.J[c];if(!o){out.replaceChildren(h('p',{class:'m'},'No hay datos de este país.'));return}
+        const hoy=FZ.hoy(),Q=q?HER.dias(q).filter(x=>x.c===c&&x.f&&x.f>=hoy):[],F=Q.length?Q.map(x=>x.f):Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return HER.iso(d)});
+        const filas=F.slice(0,21).map(f=>{const t=REM.inst(o.z,f,'22:00').getTime(),luz=Math.round((1-Math.cos(2*Math.PI*LUF.luna(t)))*50),x=R10.oscura(o.la,o.lo,o.z,f);return{f,nom:LUF.fase(t)[1],luz,x,pts:x&&x.n?x.s/60+(x.n-x.s)/60*(1-luz/100)*.7:0}});
+        /* se destaca como máximo un tercio de la lista, y solo noches con al menos dos horas oscuras de verdad */
+        const mejor=[...filas].filter(x=>x.pts>=2).sort((a,b)=>b.pts-a.pts).slice(0,Math.max(1,Math.min(3,Math.floor(filas.length/3)))).map(x=>x.f);
+        const hr=m=>HER.nt('span',' '+R10.n1(m/60)+' h');
+        out.replaceChildren(h('p',{class:'m'},Q.length?'Noches de tu viaje en este país.':'Sin fechas de viaje por delante en este país: van los próximos siete días.'),...(mejor.length?[]:[h('p',{class:'r5no'},'En estas fechas no hay una noche bien oscura: hay luna o el sol baja poco.')]),
+          ...filas.map(x=>h('div',{class:'r5e'+(mejor.includes(x.f)?' r5mej':'')},h('b',null,HER.largo(x.f,{weekday:'long',day:'numeric',month:'long'})),h('small',null,h('span',null,x.nom),HER.nt('span',' · '),h('span',null,'luna iluminada'),HER.nt('span',' '+x.luz+' %')),h('small',null,x.x==null?h('span',null,'Oscuridad no calculada'):[h('span',null,'Horas de noche cerrada:'),hr(x.x.n),HER.nt('span',' · '),h('span',null,'de ellas, sin luna:'),hr(x.x.s)]),mejor.includes(x.f)?h('small',{class:'r5ok'},'De las mejores noches de esta lista'):null)),...(Q.length>21?[h('p',{class:'m'},'Se muestran las primeras 21 noches.')]:[]));
         ACM9.estrellas(cielo)},
       pais=DZ.paises(c,v=>{c=v;pin()});
     DZ.dia('Noches de estrellas',R10.caja(h('p',{class:'m'},'Para las fechas del viaje, o los próximos días si aún no hay fecha: fase de la luna y horas de oscuridad. No promete cielo despejado.'),
       h('label',{class:'field'},'País',pais),cielo,out,
-      h('p',{class:'nota2'},'El cálculo se hace en este equipo, con la ubicación de la capital y las fórmulas de la luna y el sol que ya usa Luz para fotos. Nubes, luna llena y luces de la ciudad cambian lo que se ve.'))).classList.add('r5f5');
+      h('p',{class:'nota2'},'Noche cerrada es con el sol a más de 18° bajo el horizonte. El cálculo es aproximado, se hace en este equipo y usa la ubicación de la capital. Las nubes y las luces de la ciudad cambian lo que se ve.'))).classList.add('r5f5');
     pin()}
 };
 
@@ -15084,25 +15147,24 @@ const MCL={
   k:'r10-coleccion',
   T:[['ciudad','Ciudades'],['isla','Islas'],['montana','Montañas'],['desierto','Desiertos'],['playa','Playas']],
   async junta(){
-    const V=R10.lee(MCL.k),H=HER.lee('hechos'),E=HER.lee('diario'),vis=new Set(),lug=[];
-    Object.keys(H).forEach(k=>{const[c,id]=k.split('|');if(byCode[c]&&id)vis.add(c+'|'+id)});
-    const diario=new Set(E.map(e=>e.c));
-    for(const c of new Set([...[...vis].map(k=>k.split('|')[0]),...diario])){
-      const d=await R10.pais(c,1);if(!d)continue;
-      d.places.forEach(p=>{const t=R10.tipo(p);if(!t)return;const id=c+'|'+p.id,hecho=vis.has(id),enDiario=diario.has(c)&&norm(E.filter(e=>e.c===c).map(e=>e.t).join(' ')).includes(norm(p.n));
-        if(V.menos[id])return;if(hecho||enDiario||V.mas[id])lug.push({c,p,t,id})})}
-    Object.keys(V.mas).forEach(id=>{if(lug.some(x=>x.id===id)||V.menos[id])return});
+    const V=R10.lee(MCL.k),E=HER.lee('diario'),vis=new Set(),lug=[],suma=H=>Object.keys(H).forEach(k=>{const[c,id]=k.split('|');if(byCode[c]&&id)vis.add(c+'|'+id)}),tex={};
+    /* los días cumplidos de todos los viajes, no solo del abierto */
+    suma(HER.lee('hechos'));TRI.lee().L.forEach(x=>{try{const H=x.d&&x.d['atlas-hechos'];if(H)suma(HER.sano.hechos(JSON.parse(H)))}catch(e){}});
+    E.forEach(e=>{if(byCode[e.c])tex[e.c]=(tex[e.c]||'')+' '+norm(e.t)});
+    for(const c of new Set([...vis,...Object.keys(V.mas)].map(k=>k.split('|')[0]).concat(Object.keys(tex)))){
+      if(!byCode[c])continue;const d=await R10.pais(c,1);if(!d){lug.falta=1;continue}
+      d.places.forEach(p=>{const t=R10.tipo(p),id=c+'|'+p.id;if(!t||V.menos[id])return;if(vis.has(id)||V.mas[id]||tex[c]&&(tex[c].includes(norm(p.n))||tex[c].includes(norm(IDM.t(p.n)))))lug.push({c,p,t,id})})}
     return lug},
   async abre(){
-    const out=h('div'),sellos=h('div',{class:'r5sello'}),
+    if(!await DZ.mapa())return;const out=h('div',{class:'r5l'}),sellos=h('div',{class:'r5sello'}),
       pin=async()=>{const L=await MCL.junta(),V=R10.lee(MCL.k);
         const por=MCL.T.map(([k,n])=>[n,L.filter(x=>x.t===k)]);
         const cont={};L.forEach(x=>{const r=contOf(byCode[x.c].reg);cont[r]=(cont[r]||0)+1});
         sellos.replaceChildren(...L.slice(0,24).map(x=>h('div',null,h('b',null,x.p.n),h('small',null,IDM.nom(x.c)))));
         ACM9.sello([...sellos.children]);
-        out.replaceChildren(h('p',{class:'m'},HER.nt('span',String(L.length)),HER.nt('span',' '),h('span',null,'lugares en tu colección.')),
-          ...por.map(([n,A])=>h('div',{class:'r5e'},h('b',null,n),h('span',null,String(A.length)))),
-          h('div',{class:'r5e'},h('b',null,'Por continente'),...Object.entries(cont).map(([k,n])=>h('small',null,h('span',null,k),HER.nt('span',' · '+n)))),
+        out.replaceChildren(h('p',{class:'m'},HER.nt('span',String(L.length)),HER.nt('span',' '),h('span',null,L.length===1?'lugar en tu colección.':'lugares en tu colección.')),
+          ...por.map(([n,A])=>h('div',{class:'r5e'},h('b',null,n),HER.nt('span',String(A.length)))),
+          L.falta?h('p',{class:'r5no'},'Faltó cargar algún país. Revisa tu conexión.'):'',L.length?h('div',{class:'r5e'},h('b',null,'Por continente'),...Object.entries(cont).map(([k,n])=>h('small',null,h('span',null,RNOM[k]||k),HER.nt('span',' · '+n)))):'',L.length>24?h('p',{class:'m'},'Arriba van los primeros 24 sellos; los totales cuentan todos.'):'',
           h('p',{class:'m'},'Sale de los días cumplidos y de los nombres que aparecen en el diario. Puedes corregir a mano.'),
           h('div',{class:'links'},HER.btn('Marcar un lugar a mano',()=>MCL.marca(pin),'ghost sm'),Object.keys(V.mas).length||Object.keys(V.menos).length?HER.btn('Borrar correcciones',()=>{const A=JSON.stringify(V);R10.gr(MCL.k,{mas:{},menos:{}});pin();HER.deshacer('Correcciones borradas',()=>{R10.gr(MCL.k,JSON.parse(A));pin()})},'ghost sm'):null))};
     DZ.dia('Mi colección',R10.caja(h('p',{class:'m'},'Ciudades, islas, montañas, desiertos y playas que ya visitaste.'),sellos,out)).classList.add('r5f5');
@@ -15110,30 +15172,43 @@ const MCL={
   async marca(pin){
     let c=DZ.casa(),D_=await R10.pais(c);if(!D_)return;const V=R10.lee(MCL.k),
       sel=h('select',{'aria-label':'Lugar'}),
-      llena=()=>{sel.replaceChildren(...D_.places.filter(p=>R10.tipo(p)).map(p=>h('option',{value:p.id},p.n)))},
-      pais=DZ.paises(c,async v=>{c=v;D_=await R10.pais(c);if(D_)llena()});
+      llena=()=>{sel.replaceChildren(...D_.places.filter(p=>R10.tipo(p)).sort((a,b)=>IDM.t(a.n).localeCompare(IDM.t(b.n),IDM.loc)).map(p=>h('option',{value:p.id},p.n)))},
+      pais=DZ.paises(c,async v=>{const d=await R10.pais(v);if(!d){pais.value=c;return}if(pais.value!==v)return;c=v;D_=d;llena()});
     llena();
     DZ.dia('Corregir la colección',R10.caja(h('label',{class:'field'},'País',pais),h('label',{class:'field'},'Lugar',sel),
-      h('div',{class:'links'},HER.btn('Ya estuve',()=>{if(!sel.value)return;const id=c+'|'+sel.value;V.mas[id]=1;delete V.menos[id];R10.gr(MCL.k,V);pin()}),HER.btn('No estuve',()=>{if(!sel.value)return;const id=c+'|'+sel.value;V.menos[id]=1;delete V.mas[id];R10.gr(MCL.k,V);pin()},'ghost'))))}
+      h('div',{class:'links'},HER.btn('Ya estuve',()=>{if(!sel.value)return;const id=c+'|'+sel.value;V.mas[id]=1;delete V.menos[id];if(R10.gr(MCL.k,V))toast('Anotado en tu colección');pin()}),HER.btn('No estuve',()=>{if(!sel.value)return;const id=c+'|'+sel.value;V.menos[id]=1;delete V.mas[id];if(R10.gr(MCL.k,V))toast('Fuera de tu colección');pin()},'ghost'))))}
 };
 
 /* aviso único: altura que sube demasiado rápido */
 const R10A={
-  aviso(){
-    const V=R10.lee(SDP.k);if(V.v&&V.v!==R10.via())return[];const A=SDP.avisos(V.L);if(!A.length)return[];
-    const firma=V.L.map(x=>x.n+':'+x.a).join('|'),S_=R10.lee('r10-avisos');if(S_.ok===firma)return[];
-    return[{k:'r10alt',i:'⛰️',n:[h('span',null,'La altura de tus noches sube rápido'),h('span',null,A[0])],b:['Abrir',()=>SDP.abre()],go:()=>SDP.abre(),u:1}]},
-  calla(){const V=R10.lee(SDP.k);R10.gr('r10-avisos',{ok:V.L.map(x=>x.n+':'+x.a).join('|')})}
+  firma:V=>V.L.map(x=>x.n+':'+x.a).join('|').slice(0,2000),
+  /* con el viaje terminado ya no avisa */
+  aviso(X){
+    if(X&&X.fin&&X.fin<FZ.hoy())return[];const V=R10.lee(SDP.k),A=SDP.avisos(V.L);if(!A.length||R10.lee('r10-avisos').ok===R10A.firma(V))return[];
+    return[{k:'r10alt',i:'⛰️',n:[h('span',null,'La altura de tus noches sube rápido'),HER.nt('span',': '+A[0].n)],b:['Abrir',()=>SDP.abre()],go:()=>SDP.abre(),u:1}]},
+  calla(){R10.gr('r10-avisos',{ok:R10A.firma(R10.lee(SDP.k))})}
 };
 
 /* Llevar a otro equipo: suma los datos de esta fase y omite viajes borrados */
 {
   const arma=R9L.arma,une=R9L.une,abre=R9L.abre;
-  R9L.arma=async function(){const j=await arma();const vi=new Set(TRI.lee().L.map(x=>x.id));R10.K.forEach(k=>{const v=R10.lee(k);if(v.v&&!vi.has(v.v))return;j.datos[k]=v});j.atlas='r10';return j};
+  R9L.arma=async function(){const j=await arma();const vi=new Set(TRI.lee().L.map(x=>x.id));R10.K.forEach(k=>{const v=R10.todo(k);if(v.T)v.T=Object.fromEntries(Object.entries(v.T).filter(([i])=>vi.has(i)));j.datos[k]=v});j.atlas='r10';return j};
   R9L.une=async function(j){
-    if(j&&j.atlas==='r10'){const r=await une({...j,atlas:'r9'});const vi=new Set(TRI.lee().L.map(x=>x.id));let n=0;
-      for(const k of R10.K){if(!j.datos||j.datos[k]==null)continue;const v=R10.sano(k,j.datos[k]);if(v.v&&!vi.has(v.v))continue;const a=R10.lee(k);if(JSON.stringify(a)===JSON.stringify(R10.sano(k,{}))){if(R10.gr(k,v))n++}}
-      return{n:r.n+n,f:r.f}}
+    if(j&&j.atlas==='r10'){const r=await une({...j,atlas:'r9'}),W=TRI.lee(),vi=new Set(W.L.map(x=>x.id)),D_=R10.obj(j.datos);let n=0,f=0;
+      const igual=(a,b)=>JSON.stringify(a)===JSON.stringify(b),tope={'r10-islas':12,'r10-altura':30};
+      for(const k of R10.K){
+        if(D_[k]==null||k==='r10-avisos')continue;const nada=R10.sano(k,{}),A=R10.todo(k),n0=n;
+        if(!R10.VIA.includes(k)){
+          const v=R10.sano(k,D_[k]);if(k===MCL.k){[['mas','menos'],['menos','mas']].forEach(([a,b])=>Object.keys(v[a]).forEach(id=>{if(!A[a][id]&&!A[b][id]){A[a][id]=1;n++}}));if(n>n0&&!HER.graba(k,A))throw new Error('espacio')}
+          else if(igual(A,nada)&&!igual(v,nada)){if(!HER.graba(k,v))throw new Error('espacio');n++}
+          continue}
+        /* lo de aquí manda: un viaje sin datos los recibe; en las listas se suma lo que falta */
+        Object.entries(R10.viajes(k,D_[k]).T).forEach(([i,v])=>{if(igual(v,nada))return;const t=vi.has(i)?i:W.act,a=A.T[t];
+          if(!a||igual(a,nada)){A.T[t]=v;n++;return}
+          if(a.L){const ya=new Set(a.L.map(x=>x.id));v.L.forEach(x=>{if(ya.has(x.id))return;if(a.L.length>=tope[k]){f++;return}a.L.push(x);n++})}});
+        if(n>n0&&!HER.graba(k,A))throw new Error('espacio')}
+      AVI.re();
+      return{n:r.n+n,f:r.f+f}}
     return une(j)};
   R9L.abre=function(pin){const d=abre(pin);const p=d.querySelector('p.m');if(p)p.append(document.createTextNode(' '),h('span',null,'También lleva lo de esta fase: viaje que calza, ciudad, playa, mar, islas, altura, caminata, desierto, estrellas y colección.'));return d};
 }
@@ -15156,7 +15231,7 @@ const ORG={
     ['','Noches por resolver','Noches sin alojamiento y dónde dormir','🛏️','hotel falta noches dormir reserva booking missing nights lodging',()=>NOC.abre()],['','Antes de cada parada','Consejos y época de tus lugares','💡','consejos tips recomendaciones epoca temporada advice season',()=>CNS.abre()],['','Guardados que te faltan','Favoritos sin día cerca de ti','⭐','favoritos pendientes sueltos cerca saved favorites nearby',()=>GCH.abre()],['','Intercambiar dos días','Cambia un día por otro','🔀','cambiar mover intercambiar reordenar swap switch days',()=>ICD.abre()],['','Cuentas al volver','El balance y lo pendiente tras el viaje','🧮','balance cierre regreso vuelta postviaje after trip settle',()=>CVU.abre()],
     ['','Liberar un día','Reparte sus planes entre otros días','🧹','vaciar despejar cancelar imprevisto enfermo cansado descanso reprogramar clear free up cancel reschedule',()=>LBD.abre()],['','¿Qué alcanzo a hacer?','Qué planes sin hora caben hoy','🧩','cabe caben alcanza tiempo restante acomodar sin hora fit remaining time left schedule',()=>QAL.abre()],['','Descanso entre días','Horas entre tu último plan y levantarte','🛌','dormir sueno noche corta descanso madrugar trasnochar sleep rest short night',()=>DED.abre()],['','Excursión por el día','Ida y vuelta desde donde duermes','🏞️','excursion paseo ida vuelta escapada day trip excursion round trip',()=>EXD.abre()],['','Hoja del día sin internet','Plan, reservas y contactos para guardar','📄','offline sin conexion senal resumen copia descargar respaldo itinerario sheet offline cheat download',()=>HSR.abre()],['','Ruta sin volver atrás','Otro orden de días con menos kilómetros','🪢','optimizar orden ciudades recorrido zigzag ordenar ruta optimize reorder backtracking route',()=>RVA.abre()],['','Lugar en el día equivocado','Lugares que calzan mejor otro día','📍','lejos mal ubicado error mover equivocado wrong day far misplaced',()=>LEQ.abre()],['','Plata realmente libre','Lo que queda tras los pagos pendientes','👛','disponible saldo comprometido restante presupuesto libre por dia available left committed remaining budget',()=>PRL.abre()],['','Reconfirmar reservas','Revisa tus reservas antes de llegar','☑️','confirmar confirmacion verificar comprobar reconfirm confirm verify booking reservation',()=>RCR.abre()],['','Lecciones para el próximo viaje','Qué cambiar la próxima vez','🎓','aprendizaje errores aprendizajes balance proximo viaje lessons learned debrief next trip review',()=>LEC.abre()],
     ['','Lo que viene','Todo lo que tiene fecha en una línea de tiempo','🗓️','proximos agenda fechas vencimientos linea de tiempo upcoming timeline agenda deadlines',()=>LQV.abre()],['','Fechas importantes','Cumpleaños y trámites que se repiten','🎂','cumpleanos aniversario tramite mensual anual semanal birthday anniversary recurring',()=>FIM.abre()],['','Suscripciones y pruebas gratis','Renovaciones y plazos para cancelar','🔁','suscripcion streaming membresia renovacion cancelar pausar subscription free trial renewal',()=>SUS.abre()],['','Cuentas de la casa','Arriendo, luz e internet mientras viajas','🏠','cuentas hogar arriendo alquiler luz agua internet servicios bills rent home utilities',()=>CSA.abre()],['','Cuotas del viaje','Cuánto pagas cada mes, también al volver','📆','cuotas mensualidades credito tarjeta installments instalments monthly payments',()=>CUO.abre()],['','Vales y créditos por vencer','Créditos de aerolínea, millas y cupones','🎟️','vales creditos millas puntos cupon tarjeta de regalo aerolinea vencimiento voucher credit miles gift card coupon expiry',()=>VCR.abre()],['','Archivador de boletas','Fotos y PDF de tus boletas en un lugar','🗂️','boletas recibos facturas comprobantes pdf zip receipts invoices archive',()=>ABO.abre()],['','Compras en tu ruta','Qué comprar cada día y qué pedir antes','🛍️','compras souvenirs recuerdos entrega despacho shopping delivery route',()=>CRU.abre()],['','Versiones del itinerario','Guarda, compara y restaura tu plan','🗃️','versiones copia respaldo restaurar comparar historial versions snapshot restore compare',()=>VER.abre()],['','Imprescindibles a salvo','Protege los lugares que no quieres perder','🛡️','imprescindibles prioridad esenciales proteger must see essentials priority',()=>IMS.abre()],
-    ['','¿Qué viaje me calza?','Tres destinos según mes, días, plata y gusto','🧳','calza destino mes presupuesto ciudad naturaleza frio calor match trip',()=>QVC.abre()],['','La ciudad en 1, 2 o 3 días','Lugares cercanos y un plan que se puede deshacer','🏙️','ciudad dias recorrido cercano itinerario city days walk',()=>C13.abre()],['','Mes ideal de playa','Buena, regular o mala época, mes a mes','🏖️','playa mes temporada banarse beach month season',()=>MIP.abre()],['','Mar seguro','Banderas, resaca y lo que dice el salvavidas','🚩','bandera playa resaca corriente mar seguro flag rip current',()=>MRS.abre()],['','Saltar entre islas','Orden, noches, ferry y un día de colchón','⛴️','isla ferry barco noches colchon island hop ferry',()=>SAI.abre()],['','Subir de a poco','Avisa si la altura de cada noche sube muy rápido','⛰️','altura montana aclimatar noche altitud altitude acclimatize',()=>SDP.abre()],['','Preparar la caminata','Distancia, desnivel, vuelta, luz, permiso y aviso','🥾','caminata trekking sendero desnivel permiso hike trail',()=>PCM.abre()],['','Noche en el desierto','Día, noche, agua, arena y lo que falta en la maleta','🏜️','desierto noche agua arena senal desert night',()=>NDE.abre()],['','Noches de estrellas','Luna y horas oscuras, sin prometer cielo despejado','✨','estrellas luna oscuridad cielo stars moon dark',()=>NES.abre()],['','Mi colección','Ciudades, islas, montañas, desiertos y playas visitadas','🏅','coleccion visitado sello ciudad isla montana desierto playa collection stamp',()=>MCL.abre()]],
+    ['','¿Qué viaje me calza?','Tres destinos según mes, días, plata y gusto','🧳','calza destino mes presupuesto ciudad naturaleza frio calor match trip',()=>QVC.abre()],['','La ciudad en 1, 2 o 3 días','Lugares cercanos y un plan que se puede deshacer','🏙️','ciudad dias recorrido cercano itinerario city days walk',()=>C13.abre()],['','Mes ideal de playa','La mejor, buena o mala época, mes a mes','🏖️','playa mes temporada banarse beach month season',()=>MIP.abre()],['','Mar seguro','Banderas, resaca y lo que dice el salvavidas','🚩','bandera playa resaca corriente mar seguro flag rip current',()=>MRS.abre()],['','Saltar entre islas','Orden, noches, ferry y un día de colchón','⛴️','isla ferry barco noches colchon island hop ferry',()=>SAI.abre()],['','Subir de a poco','Avisa si la altura de cada noche sube muy rápido','⛰️','altura montana aclimatar noche altitud altitude acclimatize',()=>SDP.abre()],['','Preparar la caminata','Distancia, desnivel, vuelta, luz, permiso y aviso','🥾','caminata trekking sendero desnivel permiso hike trail',()=>PCM.abre()],['','Noche en el desierto','Día, noche, agua, arena y lo que falta en la maleta','🏜️','desierto noche agua arena senal desert night',()=>NDE.abre()],['','Noches de estrellas','Luna y horas oscuras, sin prometer cielo despejado','✨','estrellas luna oscuridad cielo stars moon dark',()=>NES.abre()],['','Mi colección','Ciudades, islas, montañas, desiertos y playas visitadas','🏅','coleccion visitado sello ciudad isla montana desierto playa collection stamp',()=>MCL.abre()]],
   /* [clave, icono, tema, qué resuelve, [[grupo, funciones (clave de vista o nombre)]]] */
   T:[['planear','🗺️','Planear','Tu ruta, tus lugares y el grupo',[['Tu ruta',['plan','calendario','revision','Horarios que chocan','Horario del día','Ordenar mi día','La ciudad en 1, 2 o 3 días','Ritmo de tus días','Intercambiar dos días','Ruta sin volver atrás','Lugar en el día equivocado','Versiones del itinerario','Cuenta regresiva del viaje','Mover el viaje','Mis viajes','Reservas que abren con fecha','Plan B para días de lluvia','Semana y cronograma','Pasar a Google Calendar','Llevar a Notion','Encuentro del tour']],['Lugares',['¿Para dónde me alcanza?','Comparar dos destinos','¿Qué viaje me calza?','lugares','Lugares por ciudad','Guardados que te faltan','buscar','opciones','Buscar en mi viaje','Tablero de ideas','Imprescindibles a salvo','Buscar un vuelo']],['En grupo',['Compartir tu plan','Votación del grupo','Repartir al grupo']]]],
     ['papeles','🎫','Reservas y papeles','Códigos, pagos, visas y documentos',[['Reservas y pagos',['reservas','Pegar una reserva','pagos','Llegada tarde al hotel','Noches por resolver','Reconfirmar reservas']],['Papeles',['documentos','guia','Días permitidos','tramites','Aduana y regreso a Chile','Vigencia del pasaporte','Permisos electrónicos de entrada']]]],

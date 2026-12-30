@@ -304,10 +304,26 @@ Diferencia con lo parecido:
 
 Datos de esta fase, revisados el 30-12-2026:
 
-- Altura: CDC Yellow Book 2026. Evitar pasar de baja altura a dormir a 2.750 m o más en un día. Sobre 3.000 m, subir la altura de dormir como máximo 500 m por día y sumar un día de aclimatación cada 1.000 m. No se recetan remedios.
+- Altura: CDC Yellow Book 2026. Evitar pasar de baja altura a dormir a 2.750 m o más en un día. Sobre 3.000 m, subir la altura de dormir como máximo 500 m por noche y sumar una noche de aclimatación cada 1.000 m. No se recetan remedios. «Baja altura» como menos de 1.500 m es criterio del Atlas.
 - Resaca: NOAA. Relajarse, flotar, nadar en paralelo a la costa y pedir ayuda. No entrar al agua a rescatar.
-- Banderas: Chile, DIRECTEMAR (verde apta, roja prohibido bañarse). Reino Unido, RNLI (roja y amarilla, roja, negra y blanca). Estados Unidos, USLA. Australia, SLSA (nadar entre las banderas roja y amarilla). En España solo confirmé Cataluña, Protección Civil (verde, amarilla, roja); otras comunidades pueden sumar banderas. El resto de los países queda sin sistema confirmado: se muestra una referencia internacional etiquetada como tal, y se dice que manda el salvavidas del lugar.
+- Banderas, solo con fuente abierta y leída: Chile (DIRECTEMAR), Reino Unido (RNLI), Estados Unidos (USLA, con las dos rojas de agua cerrada), Australia (Gobierno de Queensland) y España (Canarias, Decreto 116/2018; la página de Cataluña no se pudo abrir y se quitó). El resto queda sin sistema confirmado: se muestra una referencia internacional etiquetada como tal, y se dice que manda el salvavidas del lugar.
 - Caminata: NPS. Fijar una hora para dar la vuelta y dejar un plan a alguien.
 - No se agregaron fotos, restaurantes, hoteles ni países.
 
 Un solo aviso nuevo en Inicio: si las noches de altura suben demasiado rápido. Se puede callar y vuelve si cambian las alturas.
+
+### Revisión de Claude (30-12-2026)
+
+Corregido en la misma rama:
+
+- Los datos de seis funciones y el aviso callado se guardan por viaje (`{T:{viaje:datos}}`, `R10.VIA`). Antes, abrirlas en otro viaje borraba lo anotado. «Llevar a otro equipo» omite viajes borrados, suma islas y noches que faltan y no reemplaza nada.
+- Los botones de opción marcan lo elegido (`aria-pressed`).
+- ¿Qué viaje me calza?: no propone destinos con aviso oficial de no viajar o de evitar los viajes, ni el país de casa; muestra el aviso de seguridad de la ficha; suma el gasto extra de viajar solo; el calor y el frío miran la época y la latitud.
+- La ciudad en 1, 2 o 3 días: lista de zonas con lugares a menos de 40 km. Un día con actividades propias, reservas o ya pasado no cuenta como vacío, y avisa si solo cupo una parte.
+- Mes ideal de playa: mandan los meses que nombra la ficha (`MIP.meses`); cada mes se lee también sin color.
+- Mar seguro: banderas de dos colores dibujadas como son.
+- Subir de a poco: reconoce la noche de aclimatación, detecta el salto desde baja altura en cualquier noche, no guarda una altura en blanco como 0 m, y el aviso termina con el viaje.
+- Preparar la caminata: fecha propia; la última luz se recalcula al cambiar país o fecha, salvo que la persona la escriba.
+- Noche en el desierto: no repite lo que ya trae la lista del equipaje.
+- Noches de estrellas: cuenta la noche completa, resta las horas con luna sobre el horizonte y no destaca noches malas.
+- Mi colección: aparecen los lugares marcados a mano en cualquier país y los días cumplidos de todos los viajes.
