@@ -100,7 +100,8 @@
 
 ## Ronda 10, Fase 3: ocho destinos nuevos (30-12-2026)
 
-- `sitio/` tiene **144 destinos, 1.999 lugares, 8 rankings** más la Antártida y **216 funciones**. Son 401 archivos de un máximo de 480 (faltan las ocho portadas).
+- `sitio/` tiene **144 destinos, 1.999 lugares, 8 rankings** más la Antártida y **216 funciones**. Son 409 archivos de un máximo de 480.
 - Nuevos: Hong Kong, Macao, Kazajistán, Kirguistán, Tayikistán (en vez de Catar), Azerbaiyán, Andorra y Moldavia.
 - Para sumar un país: datos en `ronda-10/fase-3/paises.py`, `lugares.py` y `hoteles.py`; `armar.py` los pone en todos los archivos; `genera-tipos.py`; y `comparar_pais.py` dice qué falta frente a un país completo.
 - Fuentes y lo que quedó por confirmar: `ronda-10/fuentes-fase-3.md`.
+- 119 de los 121 lugares nuevos tienen foto de Wikimedia Commons con autor y licencia. Sin foto: `kz-mus` y `g-az-4`.

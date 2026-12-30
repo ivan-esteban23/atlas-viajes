@@ -64,3 +64,7 @@ XE, 28-12-2026: https://www.xe.com/currencytables/?from=USD. Pesos chilenos por 
 ## Rankings
 
 Los ocho entran en «En otros países del Atlas» de ciudades, y según el caso en playas y desiertos, sin puntaje. El top 30 no cambió. Hong Kong podría entrar al top 30 de ciudades, pero sacaría a la última (Santiago): lo decide Iván.
+
+## Fotos
+
+119 fotos de Wikimedia Commons, con autor, licencia y enlace en la ficha de cada lugar. Sin foto libre: `kz-mus` (Kazajistán) y `g-az-4` (Azerbaiyán).
