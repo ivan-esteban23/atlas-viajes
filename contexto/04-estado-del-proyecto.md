@@ -132,3 +132,15 @@
 - Un aviso nuevo en Inicio: altura de las noches que sube rápido. Se puede callar y vuelve si cambian las alturas.
 - Fuentes y diferencias con funciones parecidas: `analisis-ronda-10.md`, sección 9.
 - No se agregaron países, fotos, restaurantes ni hoteles.
+
+## Prompt Maestro, Fase 1: evolucionar el planificador (30-12-2026)
+
+- Se cerraron huecos reales de las diez funciones y de las animaciones que faltaban, sobre el Atlas que ya existía. Siguen **226 funciones**: no se duplicó lo que ya funcionaba.
+- Viajes: crear con fecha, viajeros y notas; duplicar; notas del viaje, también si el viaje todavía no tiene países; desde la ficha, «Añadir a un día» eligiendo viaje y día. Las actividades pueden llevar duración y costo estimado.
+- Recorridos: se mantiene la distancia en línea recta y Google Maps para el camino real. El orden se llama «sugerido», no óptimo.
+- Gastos: cada uno puede marcarse estimado o pagado y guarda la fecha del cambio. No se cambió el proveedor de monedas.
+- Clima: el pronóstico pide viento; si Open-Meteo responde 429, se dice que llegó al límite del día. El clima habitual sigue rotulado como editorial, no como pronóstico.
+- Reservas: dirección, enlace https, monto y moneda. Un documento puede ligarse a una reserva y sigue solo en el navegador.
+- Equipaje: se puede duplicar la lista. Compartir sigue siendo un enlace local, sin cuentas ni sincronización fingida.
+- Animaciones nuevas o completadas, con `MOV.quieto()`: parallax suave en la portada, trazo de la ruta, revelado del itinerario, estrella al guardar y barras del presupuesto.
+- Pruebas de cálculo: `python3 pruebas/fase1.py`. No se publicó nada.
