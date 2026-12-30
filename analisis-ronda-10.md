@@ -265,3 +265,11 @@ Mozambique es el caso más delicado. Se puede incluir limitándolo al centro y s
 54 lugares en 20 destinos de África, Indonesia y Oceanía (1.878 en total). Solo Cuba queda bajo 12, a propósito.
 
 **Fotos del segundo y tercer grupo:** 110 de 113, de Wikimedia Commons. Quedaron sin foto Las Flores y El Cuco, Funafala y Punta del Millón de Dólares; no se usaron fotos de sitios parecidos.
+
+## 8. Fase 3: ocho destinos nuevos (30-12-2026, Claude)
+
+- **Destinos:** Hong Kong, Macao, Kazajistán, Kirguistán, Tayikistán, Azerbaiyán, Andorra y Moldavia: 121 lugares (1.999 en total) y 119 fotos. Tayikistán reemplaza a Catar por el aviso de la Cancillería de Chile.
+- **Comparador:** `ronda-10/fase-3/comparar_pais.py` da COMPLETO en los ocho frente a Uzbekistán o Georgia.
+- **Rankings:** entran en «En otros países del Atlas» sin puntaje; el top 30 no cambió. Con la fórmula actual Hong Kong tendría unos 91 puntos (cerca del puesto 12) y sacaría a Santiago: lo decide Iván.
+- **Pendiente:** las fichas de Omán, Emiratos Árabes Unidos, Jordania, Egipto y Turquía no muestran el aviso de la Cancillería del 13-10-2026. En las pruebas, «Lupa» se salió 195 px del ancho de la pantalla; no se comprobó si ya pasaba antes.
+- **Falla antigua:** en inglés, los resúmenes de lugares poco conocidos y de restaurantes conservan nombres en español.
