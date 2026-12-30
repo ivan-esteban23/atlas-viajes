@@ -119,5 +119,6 @@
 - Mozambique queda en el centro y el sur: no hay lugares en Cabo Delgado, ni en Memba y Eráti (Nampula), ni en Mecula, Marrupa y Nipepe (Niassa).
 - Datos en `ronda-10/fase-4/`. `armar.py` parte de `bcf3aef`. Después: `genera-tipos.py`, `comparar_pais.py` y `rankings.py`.
 - Fuentes y lo que quedó por confirmar: `ronda-10/fuentes-fase-4.md`.
-- 92 de los 113 lugares nuevos tienen foto libre, con autor y licencia. Los otros 21 quedan sin foto, a propósito.
+- 102 de los 113 lugares nuevos tienen foto libre, con autor y licencia. Los otros 11 quedan sin foto: no hay una libre que muestre el lugar.
+- Pendiente antiguo: en teléfonos de 360 y 375 px de ancho, la píldora de distancia de la portada pisa el nombre de varios países (10 y 63).
 - Islas: Turcas y Caicos entra al top 30 con los 20 puntos que ya tenía. Holbox sale y conserva su ficha.

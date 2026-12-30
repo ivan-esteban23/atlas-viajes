@@ -52,7 +52,7 @@ Precios de Booking para la noche del 9 al 10 de marzo de 2027, dos adultos, cons
 
 ## Fotos
 
-Todas las fotos usadas se miraron. Autor, licencia y página están en cada ficha. Sin foto, a propósito: `tc-con`, `tc-sap`, `g-tc-1`, `g-ky-1`, `g-ky-3`, `vc-owi`, `g-vc-3`, `g-vc-5`, `g-kn-3`, `g-kn-5`, `g-kn-6`, `mc-ros`, `g-mc-3`, `g-sm-1`, `g-sm-5`, `g-sm-6`, `g-sz-2`, `g-sz-3`, `mz-est`, `g-mz-1`, `g-mz-2`.
+Todas las fotos usadas se miraron. Autor, licencia y página están en cada ficha. Son 102. Sin foto, porque no hay una libre que muestre el lugar: `tc-con`, `tc-sap`, `g-tc-1`, `g-ky-1`, `g-ky-3`, `vc-owi`, `g-vc-3`, `g-vc-5`, `g-kn-3`, `g-mc-3` y `g-sz-3`. En la revisión se sumaron diez (`g-kn-5`, `g-kn-6`, `mc-ros`, `g-sm-1`, `g-sm-5`, `g-sm-6`, `g-sz-2`, `mz-est`, `g-mz-1`, `g-mz-2`) y se cambiaron tres (`mz-xai`, `mz-gor`, `vc-can`).
 
 ## Rankings
 
