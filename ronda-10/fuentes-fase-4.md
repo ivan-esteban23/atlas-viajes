@@ -52,7 +52,7 @@ Precios de Booking para la noche del 9 al 10 de marzo de 2027, dos adultos, cons
 
 ## Fotos
 
-Todas las fotos usadas se miraron. Autor, licencia y página están en cada ficha. Son 102. Sin foto, porque no hay una libre que muestre el lugar: `tc-con`, `tc-sap`, `g-tc-1`, `g-ky-1`, `g-ky-3`, `vc-owi`, `g-vc-3`, `g-vc-5`, `g-kn-3`, `g-mc-3` y `g-sz-3`. En la revisión se sumaron diez (`g-kn-5`, `g-kn-6`, `mc-ros`, `g-sm-1`, `g-sm-5`, `g-sm-6`, `g-sz-2`, `mz-est`, `g-mz-1`, `g-mz-2`) y se cambiaron tres (`mz-xai`, `mz-gor`, `vc-can`).
+Todas las fotos usadas se miraron. Autor, licencia y página están en cada ficha. Son 102. Sin foto, porque no hay una libre que muestre el lugar: `tc-con`, `tc-sap`, `g-tc-1`, `g-ky-1`, `g-ky-3`, `vc-owi`, `g-vc-3`, `g-vc-5`, `g-kn-3`, `g-mc-3` y `g-sz-3`. En la revisión se sumaron diez (`g-kn-5`, `g-kn-6`, `mc-ros`, `g-sm-1`, `g-sm-5`, `g-sm-6`, `g-sz-2`, `mz-est`, `g-mz-1`, `g-mz-2`) y se cambiaron dos (`mz-xai`, `mz-gor`). Canouan (`vc-can`) conserva la foto del aeropuerto de Kevin Stroup, CC BY 3.0: la vista aérea de Charlestown en Commons no nombra al autor (la página dice «Not specified» y la fuente es cruisemapper.com).
 
 ## Rankings
 
