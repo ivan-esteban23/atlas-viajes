@@ -4,7 +4,7 @@ Consultadas el 30 de diciembre de 2026, salvo donde se indica otra fecha.
 
 Destinos: Hong Kong, Macao, Kazajistán, Kirguistán, Tayikistán, Azerbaiyán, Andorra y Moldavia. Son 121 lugares.
 
-**Catar quedó fuera.** La Cancillería de Chile pide evitar los viajes a esa región (13-10-2026): https://www.consulado.gob.cl/medio-oriente-informacion-ante-la-actual-situacion-de-seguridad. Lo reemplaza Tayikistán. El mismo aviso nombra a Omán, Emiratos Árabes Unidos, Jordania, Egipto y Turquía, que ya están en el Atlas y todavía no lo muestran.
+**Catar quedó fuera.** La Cancillería de Chile pide evitar los viajes a esa región (13-10-2026): https://www.consulado.gob.cl/medio-oriente-informacion-ante-la-actual-situacion-de-seguridad. Lo reemplaza Tayikistán. Los consulados de la zona que lista el aviso cubren Omán, Emiratos Árabes Unidos, Jordania, Egipto y Turquía, que ya están en el Atlas y lo muestran desde el 30-12-2026.
 
 ## Avisos de seguridad
 

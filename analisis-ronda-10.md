@@ -271,5 +271,6 @@ Mozambique es el caso más delicado. Se puede incluir limitándolo al centro y s
 - **Destinos:** Hong Kong, Macao, Kazajistán, Kirguistán, Tayikistán, Azerbaiyán, Andorra y Moldavia: 121 lugares (1.999 en total) y 119 fotos. Tayikistán reemplaza a Catar por el aviso de la Cancillería de Chile.
 - **Comparador:** `ronda-10/fase-3/comparar_pais.py` da COMPLETO en los ocho frente a Uzbekistán o Georgia.
 - **Rankings:** entran en «En otros países del Atlas» sin puntaje; el top 30 no cambió. Con la fórmula actual Hong Kong tendría unos 91 puntos (cerca del puesto 12) y sacaría a Santiago: lo decide Iván.
-- **Pendiente:** las fichas de Omán, Emiratos Árabes Unidos, Jordania, Egipto y Turquía no muestran el aviso de la Cancillería del 13-10-2026. En las pruebas, «Lupa» se salió 195 px del ancho de la pantalla; no se comprobó si ya pasaba antes.
+- **Aviso de la Cancillería:** desde el 30-12-2026 lo muestran Omán, Emiratos Árabes Unidos, Jordania, Egipto y Turquía.
+- **Pendiente:** en las pruebas, «Lupa» se salió 195 px del ancho de la pantalla; no se comprobó si ya pasaba antes.
 - **Falla antigua:** en inglés, los resúmenes de lugares poco conocidos y de restaurantes conservan nombres en español.

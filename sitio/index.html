@@ -1036,7 +1036,7 @@ body{overflow-x:clip!important;overflow-y:visible!important}:root:has(#sheet.on,
 /* contraste mínimo 4,5 a 1 */
 :root{--mal:#ff7a6e}:root[data-modo=claro]{--warn:#945300;--mal:#b3301f}
 :root[data-modo=claro] .rk .tag{color:#5f5f64}
-.alertbox h3{color:var(--mal)}
+.alertbox h3{color:var(--mal)}.alertbox .aof{display:inline-block;margin-top:4px;padding:10px 0;font-weight:600;color:var(--mal);text-decoration:underline}
 @media(prefers-contrast:more){
 :root{--mut:#d1d1d6;--line:#8e8e93;--glass:var(--bg2);--gl:#aeaeb2}
 :root[data-modo=claro]{--mut:#3a3a3c;--line:#6e6e73;--glass:#fff;--gl:#6e6e73}
@@ -2605,7 +2605,7 @@ $('lvSel').value=S.lv;
 const TABS=[['mundo','Mundo','◍'],['explorar','Explorar','◎'],['ruta','Ruta','↝'],['comer','Comer','✦'],['dormir','Dormir','☾'],['cuando','Cuándo','☼'],['costos','Costos','¥'],['confirmar','Por confirmar','⚠'],['rankings','Rankings','♛'],['viaje','Mi viaje','★']];
 
 /* hero */
-function renderAlert(){$('estLead').textContent=IDM.l!=='es'&&D.meta.estTxt?(IDM.norte(S.c)?'Las estaciones van al revés que en Chile.':'Las estaciones van igual que en Chile.'):D.meta.estTxt?'Estaciones: '+D.meta.estTxt+'.':D.meta.south?'Las estaciones van igual que en Chile.':'Las estaciones van al revés que en Chile.';const a=D.meta.alert,b=$('alertBox');b.hidden=!a;b.replaceChildren();if(a)b.append(h('h3',null,'⚠ '+a.t),h('ul',null,...a.l.map(x=>h('li',null,x))))}
+function renderAlert(){$('estLead').textContent=IDM.l!=='es'&&D.meta.estTxt?(IDM.norte(S.c)?'Las estaciones van al revés que en Chile.':'Las estaciones van igual que en Chile.'):D.meta.estTxt?'Estaciones: '+D.meta.estTxt+'.':D.meta.south?'Las estaciones van igual que en Chile.':'Las estaciones van al revés que en Chile.';const a=D.meta.alert,b=$('alertBox');b.hidden=!a;b.replaceChildren();if(a)b.append(h('h3',null,'⚠ '+a.t),h('ul',null,...a.l.map(x=>h('li',null,x))));if(a&&a.u)b.append(h('a',{class:'aof',href:a.u[1],target:'_blank',rel:'noopener'},a.u[0]))}
 
 /* filtros */
 const GRUPOS_ALL=['Lugares','Hidden gems','Islas','Montañas','Termas','Castillos','Música'];
