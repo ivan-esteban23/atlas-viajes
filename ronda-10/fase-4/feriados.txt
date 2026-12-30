@@ -1,0 +1,56 @@
+Boxing Day|Día de San Esteban
+Christmas Day|Navidad
+Commonwealth Day|Día de la Mancomunidad
+Constitution Day|Día de la Constitución
+Easter Monday|Lunes de Pascua
+Emancipation Day|Día de la Emancipación
+Good Friday|Viernes Santo
+JAGS McCartney Day|Día de JAGS McCartney
+King's Birthday|Cumpleaños del Rey
+National Day of Thanksgiving|Día Nacional de Acción de Gracias
+National Heritage Day|Día del Patrimonio Nacional
+National Youth Day|Día Nacional de la Juventud
+New Year's Day|Año Nuevo
+Ash Wednesday|Miércoles de Ceniza
+Discovery Day|Día del Descubrimiento
+National Heroes Day|Día de los Héroes Nacionales
+Remembrance Day|Día del Recuerdo
+Carnival Monday|Lunes de Carnaval
+Carnival Tuesday|Martes de Carnaval
+Independence Day|Día de la Independencia
+National Heroes' Day|Día de los Héroes Nacionales
+National Spiritual Baptist Day|Día Nacional Bautista Espiritual
+National Workers' Day|Día Nacional de los Trabajadores
+Pentecost Monday|Lunes de Pentecostés
+Carnival Day|Día de Carnaval
+Carnival Day - Last Lap|Último día de Carnaval
+Culturama Day - Last Lap|Último día de Culturama
+Labor Day|Día del Trabajo
+All Saints' Day|Día de Todos los Santos
+Ascension Day|Ascensión
+Assumption Day|Asunción
+Corpus Christi|Corpus Christi
+Immaculate Conception|Inmaculada Concepción
+Prince's Day|Día del Príncipe
+Saint Devote's Day|Día de Santa Devota
+Anniversary of the Arengo|Aniversario del Arengo
+Anniversary of the Fall of Fascism and Freedom Day|Aniversario de la caída del fascismo y Día de la Libertad
+Anniversary of the Liberation of the Republic and Feast of Saint Agatha|Aniversario de la Liberación y fiesta de Santa Águeda
+Commemoration of the Dead|Conmemoración de los Difuntos
+Easter Sunday|Domingo de Pascua
+Epiphany|Epifanía
+Investiture of Captains Regent|Investidura de los Capitanes Regentes
+Saint Marinus' Day, Anniversary of the Founding of the Republic|Día de San Marino y aniversario de la fundación de la República
+Saint Stephen's Day|Día de San Esteban
+Workers' Day|Día de los Trabajadores
+Birthday of Late King Sobhuza|Cumpleaños del difunto rey Sobhuza
+National Flag Day|Día de la Bandera
+Armed Forces Day|Día de las Fuerzas Armadas
+Family Day|Día de la Familia
+Heroes' Day|Día de los Héroes
+International Fraternalism Day|Día Internacional del Fraternalismo
+International Workers' Day|Día Internacional de los Trabajadores
+National Independence Day|Día de la Independencia Nacional
+Peace and Reconciliation Day|Día de la Paz y la Reconciliación
+Victory Day|Día de la Victoria
+Women's Day|Día de la Mujer

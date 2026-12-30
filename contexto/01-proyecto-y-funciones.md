@@ -18,7 +18,7 @@ Ronda 10, fase 1 (siguen 216 funciones): rankings de ciudades, playas y desierto
 
 ## 2. De qué trata el proyecto
 
-- Es una guía de viajes personal, en una sola página web: **144 destinos** de todos los continentes con **1.999 lugares**, más la Antártida, y ocho rankings (ciudades, playas, desiertos, islas, montañas y treks, castillos con gótico y museos, termas, música y vinilos).
+- Es una guía de viajes personal, en una sola página web: **152 destinos** de todos los continentes con **2.112 lugares**, más la Antártida, y ocho rankings (ciudades, playas, desiertos, islas, montañas y treks, castillos con gótico y museos, termas, música y vinilos).
 - Cada país tiene lugares, comida, restaurantes, hoteles en tres niveles (low, mid, lujo), itinerario, presupuesto, mejor época, requisitos de llegada, mapa y fotos.
 - **«Mi viaje»** es la parte más usada: acompaña a la persona antes, durante y después del viaje con **216 funciones**.
 - Iván viaja desde Chile, con el peso chileno (CLP) como moneda base. Primer viaje previsto: China, y luego Japón y Corea del Sur.
