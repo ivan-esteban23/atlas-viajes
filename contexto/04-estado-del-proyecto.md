@@ -120,5 +120,5 @@
 - Datos en `ronda-10/fase-4/`. `armar.py` parte de `bcf3aef`. Después: `genera-tipos.py`, `comparar_pais.py` y `rankings.py`.
 - Fuentes y lo que quedó por confirmar: `ronda-10/fuentes-fase-4.md`.
 - 102 de los 113 lugares nuevos tienen foto libre, con autor y licencia. Los otros 11 quedan sin foto: no hay una libre que muestre el lugar.
-- Pendiente antiguo: en teléfonos de 360 y 375 px de ancho, la píldora de distancia de la portada pisa el nombre de varios países (10 y 63).
+- Portada en teléfonos (30-12-2026): el nombre del país siempre empieza debajo de la píldora de distancia. Se achica solo si hace falta, el globo del vuelo usa el espacio libre y, en pantallas bajas, los botones van en una fila que se desliza. Está en `ronda-10/fase-4/portada.py`, que va después de `armar.py`. Probado con los 152 destinos.
 - Islas: Turcas y Caicos entra al top 30 con los 20 puntos que ya tenía. Holbox sale y conserva su ficha.
