@@ -122,3 +122,12 @@
 - 102 de los 113 lugares nuevos tienen foto libre, con autor y licencia. Los otros 11 quedan sin foto: no hay una libre que muestre el lugar.
 - Portada en teléfonos (30-12-2026): el nombre del país siempre empieza debajo de la píldora de distancia. Se achica solo si hace falta, el globo del vuelo usa el espacio libre y, en pantallas bajas, los botones van en una fila que se desliza. Está en `ronda-10/fase-4/portada.py`, que va después de `armar.py`. Probado con los 152 destinos.
 - Islas: Turcas y Caicos entra al top 30 con los 20 puntos que ya tenía. Holbox sale y conserva su ficha.
+
+## Ronda 10, Fase 5: diez funciones y diez animaciones (30-12-2026)
+
+- `sitio/` tiene **152 destinos, 2.112 lugares, 8 rankings** más la Antártida y **226 funciones**.
+- Funciones: ¿Qué viaje me calza?, La ciudad en 1, 2 o 3 días, Mes ideal de playa, Mar seguro, Saltar entre islas, Subir de a poco, Preparar la caminata, Noche en el desierto, Noches de estrellas y Mi colección.
+- Código en `R10`; las diez animaciones nuevas, en `ACM9`. Datos en `atlas-r10-*`, también en «Llevar a otro equipo».
+- Un aviso nuevo en Inicio: altura de las noches que sube rápido. Se puede callar y vuelve si cambian las alturas.
+- Fuentes y diferencias con funciones parecidas: `analisis-ronda-10.md`, sección 9.
+- No se agregaron países, fotos, restaurantes ni hoteles.

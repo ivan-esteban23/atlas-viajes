@@ -274,3 +274,40 @@ Mozambique es el caso más delicado. Se puede incluir limitándolo al centro y s
 - **Aviso de la Cancillería:** desde el 30-12-2026 lo muestran Omán, Emiratos Árabes Unidos, Jordania, Egipto y Turquía.
 - **Pendiente:** en las pruebas, «Lupa» se salió 195 px del ancho de la pantalla; no se comprobó si ya pasaba antes.
 - **Falla antigua:** en inglés, los resúmenes de lugares poco conocidos y de restaurantes conservan nombres en español.
+
+## 9. Fase 5: diez funciones y diez animaciones (30-12-2026)
+
+Punto de partida comprobado en el navegador: `MAN.length` 152 y `FUN.todas().length` 216. Las diez funciones de reserva no hacen falta: ninguna de las diez pedidas existía completa.
+
+Lista escrita antes de programar, con el problema que resuelve cada una:
+
+1. **¿Qué viaje me calza?** (QVC). Elige entre muchos destinos con mes, días, presupuesto, ciudad o naturaleza, y frío o calor. Animación: las tarjetas descartadas se apartan y quedan tres.
+2. **La ciudad en 1, 2 o 3 días** (C13). Arma un recorrido corto con lugares cercanos y lo suma al itinerario sin pisar lo que ya hay. Animación: la ruta se dibuja parada por parada.
+3. **Mes ideal de playa** (MIP). Dice, mes a mes, si una playa está en buena, regular o mala época. Animación: la marea sube en los meses buenos.
+4. **Mar seguro** (MRS). Explica las banderas del país y qué hacer ante una corriente de resaca. Animación: la bandera flamea una vez.
+5. **Saltar entre islas** (SAI). Ordena islas, noches y un día de colchón antes del vuelo de vuelta; los ferris los escribe la persona. Animación: el barco cruza de isla a isla.
+6. **Subir de a poco** (SDP). Avisa si la altura de cada noche sube demasiado rápido, con la guía del CDC. Animación: el perfil de la montaña se dibuja noche por noche.
+7. **Preparar la caminata** (PCM). Junta distancia, desnivel, hora de vuelta, última luz, permiso y a quién se avisó. Animación: el sendero se completa con cada punto listo.
+8. **Noche en el desierto** (NDE). Lista lo del día y la noche, y suma al equipaje lo que falte. Animación: el día pasa a noche una sola vez.
+9. **Noches de estrellas** (NES). Calcula en el equipo la luna y las horas de oscuridad, y marca las mejores noches. Animación: las estrellas aparecen de a una.
+10. **Mi colección** (MCL). Cuenta ciudades, islas, montañas, desiertos y playas visitadas, con corrección a mano. Animación: el sello cae en su casillero.
+
+Diferencia con lo parecido:
+
+- **Ruleta** elige al azar entre opciones escritas. **¿Qué viaje me calza?** puntúa destinos del Atlas con las respuestas y muestra el motivo.
+- **Ordenar mi día** reordena un día ya armado. **Tiempo libre** propone un rato suelto. **La ciudad en 1, 2 o 3 días** arma el recorrido desde cero con lugares cercanos.
+- **Clima** muestra el pronóstico. **Mes ideal de playa** usa la nota de estación de cada playa del Atlas.
+- **Traslados** explica cómo ir de una ciudad a otra. **Ruta sin volver atrás** reordena días ya puestos. **Saltar entre islas** arma el orden, las noches y el colchón; no inventa horarios de ferry.
+- **Hora de volver** avisa una hora de regreso. **Agua del día** cuenta vasos. **Preparar la caminata** junta los datos de la salida antes de partir.
+- **Luz para fotos** da la hora dorada y la fase de la luna de un día. **Planes sin luz de día** avisa planes al aire libre de noche. **Noches de estrellas** compara las noches del viaje por oscuridad y luna, sin prometer cielo despejado.
+- **Logros** cuenta medallas. **Cuántos destinos me faltan** cuenta países. **Mi colección** cuenta lugares por tipo y continente.
+
+Datos de esta fase, revisados el 30-12-2026:
+
+- Altura: CDC Yellow Book 2026. Evitar pasar de baja altura a dormir a 2.750 m o más en un día. Sobre 3.000 m, subir la altura de dormir como máximo 500 m por día y sumar un día de aclimatación cada 1.000 m. No se recetan remedios.
+- Resaca: NOAA. Relajarse, flotar, nadar en paralelo a la costa y pedir ayuda. No entrar al agua a rescatar.
+- Banderas: Chile, DIRECTEMAR (verde apta, roja prohibido bañarse). Reino Unido, RNLI (roja y amarilla, roja, negra y blanca). Estados Unidos, USLA. Australia, SLSA (nadar entre las banderas roja y amarilla). En España solo confirmé Cataluña, Protección Civil (verde, amarilla, roja); otras comunidades pueden sumar banderas. El resto de los países queda sin sistema confirmado: se muestra una referencia internacional etiquetada como tal, y se dice que manda el salvavidas del lugar.
+- Caminata: NPS. Fijar una hora para dar la vuelta y dejar un plan a alguien.
+- No se agregaron fotos, restaurantes, hoteles ni países.
+
+Un solo aviso nuevo en Inicio: si las noches de altura suben demasiado rápido. Se puede callar y vuelve si cambian las alturas.
