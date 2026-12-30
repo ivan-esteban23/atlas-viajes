@@ -255,3 +255,13 @@ Mozambique es el caso más delicado. Se puede incluir limitándolo al centro y s
 - **Avisos:** Bolivia tenía estado de emergencia y paros de transporte en diciembre de 2026; está dicho en La Paz. El Pergamon de Berlín reabre en parte el 4-6-2027.
 - **Sin confirmar:** si la cumbre del Cotopaxi está abierta y la calidad del agua del lago Ypacaraí. La página lo dice en ambos casos.
 - **Fotos:** se agregaron 67 de Wikimedia Commons. Quedan 24 lugares antiguos sin foto libre que los muestre; no se usaron fotos de sitios parecidos.
+
+### Segundo grupo de la Fase 2 (29-12-2026)
+
+59 lugares en 14 destinos de Centroamérica y el Caribe, todos en 12 (1.824 en total). Cuba no recibió lugares por el aviso de no viajar. 125 ubicaciones confirmadas y 4 corregidas.
+
+### Tercer grupo de la Fase 2 (29-12-2026)
+
+54 lugares en 20 destinos de África, Indonesia y Oceanía (1.878 en total). Solo Cuba queda bajo 12, a propósito.
+
+**Fotos del segundo y tercer grupo:** 110 de 113, de Wikimedia Commons. Quedaron sin foto Las Flores y El Cuco, Funafala y Punta del Millón de Dólares; no se usaron fotos de sitios parecidos.

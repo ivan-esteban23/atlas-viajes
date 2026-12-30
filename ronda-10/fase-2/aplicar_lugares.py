@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Agrega a sitio/data los lugares de lugares.py. Se puede repetir: reemplaza los que ya estén."""
-import json,os,re,sys
+"""Agrega a sitio/data los lugares de lugares.py, o de otro módulo: python3 aplicar_lugares.py lugares_2
+Se puede repetir: reemplaza los que ya estén."""
+import importlib,json,os,re,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from lugares import L
+L=importlib.import_module(sys.argv[1] if len(sys.argv)>1 else 'lugares').L
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','sitio');D=os.path.join(R,'data')
 def lee(n):return json.load(open(os.path.join(D,n+'.json'),encoding='utf-8'))
 def pon(n,d):open(os.path.join(D,n+'.json'),'w',encoding='utf-8').write(json.dumps(d,ensure_ascii=False,separators=(',',':')))
@@ -17,7 +18,8 @@ def meses(t):
     for x in t.split(', '):
         p=[AB.index(y) for y in x.split('–')];o|=set(rango(p[0],p[-1]))
     return o
-CONT={'america':'CL AR PE BR CO EC BO UY PY CA','europa':'DE ES','resto':'EG KE TZ ZA AU'}
+SITIO=[('niuepocketguide','Niue Pocket Guide'),('ncdc.gov.pg','NCDC'),('sandals.','Sandals'),('fodors','Fodor’s'),('ticotimes','The Tico Times'),('audleytravel','Audley Travel'),('rosehall','Rose Hall'),('jamaicaobserver','Jamaica Observer'),('whc.unesco','UNESCO'),('discoverpuertorico','Discover Puerto Rico'),('visitcentroamerica','Visit Centroamérica')]
+CONT={'america':'CL AR PE BR CO EC BO UY PY CA AW BB BS BZ CR CW DO GT HN JM NI PA PR SV','europa':'DE ES','asia':'ID','resto':'EG KE TZ ZA AU BW MA MU NA CK FJ FM KI MH NC NU PF PG PW SB TO TV VU WS'}
 MEN=dict(zip(AB,'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()))
 def en_meses(t):return 'all year' if t=='todo el año' else re.sub('[a-z]{3}',lambda m:MEN[m[0]],t)
 fotos={}
@@ -50,7 +52,7 @@ for c in dict.fromkeys(x[0] for x in L):
         for e in d['est']:
             a,b=[ME.index(y) for y in e['m'].split(' a ')];r=rango(a,b);z=sum(m in M for m in r)
             est[e['k']]=3 if z==3 else 2 if z else 1
-        fu='Wikivoyage' if 'wikivoyage' in src else 'Wikipedia' if 'wikipedia' in src else 'Turismo Rocha'
+        fu='Wikivoyage' if 'wikivoyage' in src else 'Wikipedia' if 'wikipedia' in src else next((n for d,n in SITIO if d in src),'Turismo Rocha')
         p={'id':pid,'n':n,'g':'Lugares','cat':cat,'city':city,'lat':la,'lng':lo,'approx':bool(ap),'mejor':mj,'est':est,'note':no,'q':q}
         if pid not in fotos and pid in d['photos']:fotos[pid]=d['photos'][pid]
         if pid in fotos:p['photo']=pid;d['photos'][pid]=fotos[pid]

@@ -82,3 +82,18 @@
 - En `S.json`, la clave `k` admite un tercer dato con la parte del ranking que se abre desde el buscador.
 - **Fotos:** 67 de Wikimedia Commons, puestas con `ronda-10/fase-2/poner_fotos.py`. Todos los lugares nuevos tienen foto y quedan 24 antiguos sin una (lista en `ronda-10/fuentes-fase-2.md`).
 - **Falta de la Fase 2:** la foto de Dhigurah, ubicaciones aproximadas y los demás países con menos de 12 lugares.
+
+## Al día (29-12-2026, ronda 10, fase 2, segundo grupo)
+
+- `sitio/` tiene **136 destinos, 1.824 lugares, 8 rankings** más la Antártida y **216 funciones**. Son 393 archivos de un máximo de 480.
+- 59 lugares nuevos: 14 destinos de Centroamérica y el Caribe quedaron con 12 (AW, BB, BS, BZ, CR, CW, DO, GT, HN, JM, NI, PA, PR, SV). Datos en `ronda-10/fase-2/lugares_2.py`; se aplican con `python3 aplicar_lugares.py lugares_2`, luego `ubicaciones.py` y `ronda-10/genera-tipos.py`.
+- **Cuba queda en 6 a propósito:** su aviso dice que no se viaje por ahora. Se puso al día con el aviso británico y europeo del 28-12-2026. No agregar lugares hasta que cambie.
+- **Ubicaciones:** se compararon las 750 aproximadas con Wikipedia. 125 lugares de un solo punto quedaron confirmados y 4 zonas que estaban lejos se corrigieron. Quedan 637 aproximadas, casi todas zonas extensas (parques, islas, lagos, valles, rutas) o fichas que juntan varios sitios.
+
+## Al día (29-12-2026, ronda 10, fase 2, tercer grupo)
+
+- `sitio/` tiene **136 destinos, 1.878 lugares, 8 rankings** más la Antártida y **216 funciones**.
+- 54 lugares nuevos en 20 destinos de África, Indonesia y Oceanía (BW, MA, MU, NA, ID, CK, FJ, FM, KI, MH, NC, NU, PF, PG, PW, SB, TO, TV, VU, WS). Datos en `ronda-10/fase-2/lugares_3.py`; se aplican con `python3 aplicar_lugares.py lugares_3`.
+- **Todos los destinos tienen 12 lugares o más, salvo Cuba (6), a propósito.** Con eso termina la parte de lugares de la Fase 2.
+- **Fotos:** 110 de los 113 lugares nuevos ya tienen la suya, de Wikimedia Commons, puestas con `poner_fotos.py`. Autores y licencias en `ronda-10/fuentes-fase-2.md`.
+- **Falta de la Fase 2:** 27 lugares sin foto libre que sirva: 24 antiguos y 3 nuevos (Las Flores y El Cuco, Funafala, Punta del Millón de Dólares).
