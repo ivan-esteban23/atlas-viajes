@@ -70,7 +70,7 @@ for c in NU:
             if not OPC.get(x+' '+q):f.append(x+' '+q)
     fa={x for x in pag(M)-pag(c) if not re.match(r"\d:|E$|T$|const FR_NO|X$|FR_NO",x)}
     # Esuatini: la visa sigue por confirmar porque gov.sz no respondió; no se inventa un plazo en DIP.M
-    if c=='SZ' and 'por confirmar' in str(lee('G.json')['paises'].get(c,{}).get('visa',{}).get('t','')):
+    if c=='SZ' and 'por confirmar' in str(lee('G.json')['paises'].get(c,{}).get('visa',{}).get('t','')).lower():
         fa.discard('M')
     if fa:f.append('index.html: '+', '.join(sorted(fa)))
     A0=s[s.index('const PSD={'):];A0=A0[:A0.index('\n};')]

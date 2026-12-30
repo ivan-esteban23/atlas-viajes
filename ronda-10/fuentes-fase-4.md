@@ -67,3 +67,15 @@ Turcas y Caicos ya tenía 20 puntos (13 de premios + 3 de acceso + 3 de variedad
 
 - Visa y plazo de Esuatini.
 - Precio de la eVisa de Mozambique.
+
+## Revisión de Claude (30-12-2026)
+
+- **Ubicaciones:** 35 puntos cambiados con OpenStreetMap (Nominatim). Varios estaban a más de 1 km: Villa Paloma, playa Cockleshell, colina Timothy, Ezulwini, Bilene y Costa del Sol, entre otros.
+- **Colores de los países:** la paleta se había calculado sin las reglas del proyecto. Sobre fondo oscuro, Turcas y Caicos y Caimán quedaban en azul casi negro. Se rehízo con las reglas de siempre.
+- **Frases y voz:** Mozambique apuntaba a una lengua sin archivo (`pt`) y Esuatini a otra (`ss`). Por eso fallaba «Guardar para usar sin internet». Ahora usan `pt-PT` y `en`, y `armar.py` se detiene si una lengua no existe.
+- **Banderas:** la hoja pesaba 652 KB sin pérdida; ahora 172 KB, con la misma calidad que las fases anteriores.
+- **Esuatini:** Wikipedia (https://en.wikipedia.org/wiki/Visa_requirements_for_Chilean_citizens) indica sin visa por 30 días. La lista oficial de gov.sz tampoco abrió desde Chrome. Sigue «por confirmar».
+- **Island Fish Fry** (Turcas y Caicos): jueves desde las 18:00 en Stubbs Diamond Plaza, https://www.visittci.com/providenciales/fish-fry.
+- **Jardín Exótico de Mónaco:** reabrió el 30-3-2026, https://www.monaco-tribune.com/en/2026/03/monacos-exotic-garden-to-reopen-after-six-years-of-renovation/. La gruta se visita con guía, https://www.montecarlosbm.com/en/inspiration/exotic-garden-rebirth-monaco.
+- **Restaurantes revisados por segunda fuente:** los seis de Maputo (lista de Tripadvisor 2026), Rock Lobster (reseña de agosto de 2026) y Veejays (reseña de marzo de 2026). El resto se apoya en lo que anotó la entrega.
+- **Inglés:** se tradujo «Sin una estación claramente mejor.», los nombres de hidden gems del resumen de cada país y la fuente de la eSIM.

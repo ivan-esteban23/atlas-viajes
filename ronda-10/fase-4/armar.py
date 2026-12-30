@@ -81,7 +81,7 @@ SE={'TC':'Yellow fever: no certificate required. Malaria: no risk. Vaccine: teta
 'SM':'Yellow fever: no certificate required. Vaccine: tetanus. Check again near your trip.',
 'SZ':'Yellow fever: no risk here; a certificate is required if you arrive from or transit a country with risk. Malaria: risk from November to May in the north and east, including Lubombo; no risk in Mbabane. Vaccines: hepatitis A and tetanus. Check again near your trip.',
 'MZ':'Yellow fever: no risk here; a certificate is required if you arrive from or transit a country with risk. Malaria: high risk throughout the country. Vaccines: hepatitis A and tetanus. Cholera is present in some areas: take care with water and food. Check again near your trip.'}
-TI={'TC':'Your passport must be valid for at least 6 months.¶The officer sets the length of stay, up to 90 days.','KY':'Your passport must remain valid beyond your return ticket.¶Carry a return or onward ticket.','VC':'Foreign Affairs says most visitors get up to 1 month; National Security says other countries may get up to 3 months. The officer sets the period.¶La Soufrière is an active volcano: check the notice before you climb.','KN':'Every visitor needs an electronic travel authorisation before travel, at knatravelform.kn.','MC':'Monaco asks for the same documents as France.¶Your passport must have been issued less than 10 years ago and be valid at least 3 months beyond departure.','SM':'You enter through Italy and the Schengen area.¶A stay of more than 30 days needs a permit from the Gendarmerie.','SZ':'The official country table could not be opened on 30 December 2026, so the stay for a Chilean passport is still to be confirmed.¶A visit of more than 30 days needs a temporary residence permit.','MZ':'Apply for the eVisa only at evisa.gov.mz, before you travel.¶Do not travel to the northern areas named in the safety notice.'}
+TI={'TC':'Your passport must be valid for at least 6 months.¶The officer sets the length of stay, up to 90 days.','KY':'Your passport must remain valid beyond your return ticket.¶Carry a return or onward ticket.','VC':'Foreign Affairs says most visitors get up to 1 month; National Security says other countries may get up to 3 months. The officer sets the period.¶La Soufrière is an active volcano: check the notice before you climb.','KN':'Every visitor needs an electronic travel authorisation before travel, at knatravelform.kn.','MC':'Monaco asks for the same documents as France.¶Your passport must have been issued less than 10 years ago and be valid at least 3 months beyond departure.','SM':'You enter through Italy and the Schengen area.¶A stay of more than 30 days needs a permit from the Gendarmerie.','SZ':'To be confirmed: Wikipedia says Chileans enter without a visa for up to 30 days, but the official government list was not opening on 30 December 2026. Confirm it with an Eswatini embassy before you buy.¶A visit of more than 30 days needs a temporary residence permit.','MZ':'Apply for the eVisa only at evisa.gov.mz, before you travel.¶Do not travel to the northern areas named in the safety notice.'}
 for c in NU:
     pe(c,'salud:'+c,SE[c]);pe(c,'tips:'+c,TI[c]);pe(c,'Booking.com, 9–10 mar 2027, 2 adultos, consultado el 30-12-2026','Booking.com, 9–10 Mar 2027, 2 adults, checked 30-12-2026')
     if P[c].get('alert'):pe(c,'⚠ '+JS[c]['meta']['alert']['t'],'⚠ '+P[c]['alert'][0].split('¦')[1].strip())
@@ -154,6 +154,7 @@ FR=lee('FRASES')
 for c in NU:
     FR['P'][c]=P[c]['fr']
     if P[c]['H']:FR['H'][c]=P[c]['H']
+assert all(x in FR['L'] for v in FR['P'].values() for x in v),'lengua sin frases ni voz'
 pon('FRASES',FR)
 G=lee('G')
 f=lambda n,u:{'n':n,'u':u,'d':HOY,'c':True}
@@ -167,7 +168,7 @@ for c in NU:
     st,ss=SALUD[c];su=THP+ss if ss!='hong-kong-china' else 'https://travelhealthpro.org.uk/pdfs/generate/country.php?cnt=102'
     G['paises'][c]={'visa':{'t':p['visa'],'ok':c not in ('SZ','MZ'),'f':[f(*p['reqf'][:2]),f('Pasaporte.cl: requisitos para chilenos','https://pasaporte.cl/requisitos/'+p['reqf'][2]+'/')],'rev':[],'k':p.get('visak',0)},
      'enchufe':{'t':en,'ok':True,'f':[f('Wikipedia: red eléctrica por país (copia 30-nov-2026)','https://en.wikipedia.org/wiki/Mains_electricity_by_country')],'rev':[{'n':'IEC: enchufes y voltajes del mundo','u':'https://www.iec.ch/technical-resources/world-plugs'}]},
-     'sim':{'t':f'<b>eSIM (precio referencial)</b>: {si}. Con las apps <b>Airalo</b> o <b>Saily</b> (iOS y Android) compras el plan del país y se activa al llegar; revisa antes que tu celular admita eSIM y esté liberado. <b>Precios y planes cambian: confirma en la app.</b>','ok':False,'f':[f('Airalo: eSIM de '+p['name']+' (2026)','https://www.airalo.com/'+p['simu']),f('Saily: app eSIM (iOS y Android)','https://saily.com/')],'rev':[]},
+     'sim':{'t':f'<b>eSIM (precio referencial)</b>: {si}. Con las apps <b>Airalo</b> o <b>Saily</b> (iOS y Android) compras el plan del país y se activa al llegar; revisa antes que tu celular admita eSIM y esté liberado. <b>Precios y planes cambian: confirma en la app.</b>','ok':False,'f':[f('Airalo: eSIM de '+c+' (página del país, 2026)','https://www.airalo.com/'+p['simu']),f('Saily: app eSIM (iOS y Android)','https://saily.com/')],'rev':[]},
      'salud':{'t':st+' Revisa la ficha cerca del viaje.','ok':True,'f':[f('TravelHealthPro (UKHSA, Reino Unido)',su)],'rev':[{'n':'OMS: viajes y salud','u':'https://www.who.int/health-topics/travel-and-health'}]},
      'seguro':{'t':('Francia pide seguro médico de al menos 30.000 € para entrar a Schengen, y Mónaco usa las mismas reglas de entrada. ' if c=='MC' else 'Se entra por Italia, así que valen las reglas de Schengen. ' if c=='SM' else 'No encontré una exigencia de seguro médico en la fuente oficial de entrada. ')+'<b>Por confirmar</b>; igual conviene viajar con uno.','ok':False,'f':[f(*p['reqf'][:2])],'rev':[]}}
 pon('G',G)
@@ -302,9 +303,9 @@ for i,c in enumerate(TO):
 vieja=Image.open(io.BytesIO(git('data/banderas.webp'))).convert('RGB');h2.paste(vieja,(0,0))
 for i,c in enumerate(NU):
     j=len(O)+i;h2.paste(BD[c],(j%12*120,j//12*90))
-h2.save(D+'/banderas.webp',lossless=True,quality=100,method=6)
+h2.save(D+'/banderas.webp',quality=90,method=6) # sin pérdida pesaba 652 KB; así, unos 170 KB
 import numpy as np
-v0=np.asarray(vieja,int);v1=np.asarray(Image.open(D+'/banderas.webp').convert('RGB'),int);n0=len(O);ok=all(np.array_equal(v0[(i//12)*90:(i//12+1)*90,(i%12)*120:(i%12+1)*120],v1[(i//12)*90:(i//12+1)*90,(i%12)*120:(i%12+1)*120]) for i in range(n0));print('banderas anteriores iguales:',ok,v0.shape)
+v0=np.asarray(vieja,int);v1=np.asarray(Image.open(D+'/banderas.webp').convert('RGB'),int)[:v0.shape[0]];print('banderas, diferencia media con las de antes:',round(float(np.abs(v0-v1).mean()),2))
 # ---------- paletas (mismas reglas que las demás) ----------
 src=open('/mnt/project-files/atlas/apple/temas/paleta.py',encoding='utf-8').read() if os.path.exists('/mnt/project-files/atlas/apple/temas/paleta.py') else ''
 PA=os.path.join(AQ,'paleta.json')
@@ -345,6 +346,8 @@ m=re.search(r'const FRASES=(\{.*?\});',s);cam(m[1],m[1][:-1]+','+jj({c:par(c,P[c
 cam("O:'"+' '.join(O)+"'","O:'"+' '.join(O+NU)+"'")
 # la hoja pasa de 12 x 12 a 12 x 13: el alto del fondo y la fila usan 13
 cam('url(data/banderas.webp) 0 0/1236% 1236%','url(data/banderas.webp) 0 0/1236% 1339%')
+cam("ab=(L,n)=>L.slice(0,n).join(', ')","ab=(L,n)=>L.slice(0,n).flatMap((x,i)=>i?[', ',x]:[x])") # cada nombre en su propio texto, para que se traduzca
+cam("s?h('small',null,s):null);\n      if(!VID.quieto())VID.mov","s?h('small',null,...[].concat(s)):null);\n      if(!VID.quieto())VID.mov")
 cam('una hoja de 12 x 12','una hoja de 12 x 13')
 cam('background-position:${BAN.p(i%12)}% ${BAN.p(Math.floor(i/12))}%','background-position:${BAN.p(i%12,12)}% ${BAN.p(Math.floor(i/12),13)}%')
 cam('p:k=>+(((k+.5)*1.03-.5)/(12*1.03-1)*100).toFixed(3)','p:(k,n)=>+(((k+.5)*1.03-.5)/(n*1.03-1)*100).toFixed(3)')
@@ -379,6 +382,7 @@ for c in NU:
 for a,b in list(LEN):
     if FV in a:LE.append([a.replace(FV,FN),b.replace('Andorra and Moldova, on 30 Dec 2026','Andorra and Moldova, on 30 Dec 2026; Turks and Caicos, Cayman, Saint Vincent, Saint Kitts and Nevis, Monaco, San Marino, Eswatini and Mozambique, on 30 Dec 2026')])
 LE+=[[f'Tu progreso por los {ND} destinos del Atlas, según lo que marcaste visitado en el diario.',f'Your progress through the {ND} Atlas destinations, based on what you marked as visited in the diary.']]
+LE+=[['Sin una estación claramente mejor.','No season clearly stands out.']]
 for a,b in list(MCj(LE)):
     if a not in YL and a!=b:YL.add(a);LEN.append([a,b])
 pon('L-en',LEN)
