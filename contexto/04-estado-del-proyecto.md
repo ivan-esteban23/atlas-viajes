@@ -105,3 +105,9 @@
 - Para sumar un país: datos en `ronda-10/fase-3/paises.py`, `lugares.py` y `hoteles.py`; `armar.py` los pone en todos los archivos; `genera-tipos.py`; y `comparar_pais.py` dice qué falta frente a un país completo.
 - Fuentes y lo que quedó por confirmar: `ronda-10/fuentes-fase-3.md`.
 - 119 de los 121 lugares nuevos tienen foto de Wikimedia Commons con autor y licencia. Sin foto: `kz-mus` y `g-az-4`.
+
+## Aviso de Medio Oriente (30-12-2026)
+
+- Omán, Emiratos, Jordania, Egipto y Turquía muestran que la Cancillería de Chile recomienda evitar los viajes a la región (13-10-2026), con enlace al aviso oficial y lo que dice el Reino Unido.
+- Sale de `ronda-10/avisos/poner_avisos.py`. Revisar el enlace antes de cada entrega: si la Cancillería lo levanta, hay que quitarlo.
+- `meta.alert` admite ahora un enlace opcional: `u:[texto, dirección]`.
