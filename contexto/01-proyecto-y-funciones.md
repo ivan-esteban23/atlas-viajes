@@ -16,11 +16,13 @@ Y 10 más (216 en total, ronda 9): Lo que viene (LQV), Fechas importantes (FIM),
 
 Ronda 10, fase 1 (siguen 216 funciones): rankings de ciudades, playas y desiertos, y «Viajar por tipo de lugar» en Mundo y Explorar. El código está en `R10T` y `R10K`; las cinco animaciones, en `ACM9`. No guarda datos nuevos. Detalle en `analisis-ronda-10.md`.
 
+Ronda 10, fase 5 (226 funciones, 30-12-2026): ¿Qué viaje me calza? (QVC), La ciudad en 1, 2 o 3 días (C13), Mes ideal de playa (MIP), Mar seguro (MRS), Saltar entre islas (SAI), Subir de a poco (SDP), Preparar la caminata (PCM), Noche en el desierto (NDE), Noches de estrellas (NES) y Mi colección (MCL). Ayudas en `R10`; animaciones en `ACM9`; claves `atlas-r10-*`. Detalle en `analisis-ronda-10.md`.
+
 ## 2. De qué trata el proyecto
 
 - Es una guía de viajes personal, en una sola página web: **152 destinos** de todos los continentes con **2.112 lugares**, más la Antártida, y ocho rankings (ciudades, playas, desiertos, islas, montañas y treks, castillos con gótico y museos, termas, música y vinilos).
 - Cada país tiene lugares, comida, restaurantes, hoteles en tres niveles (low, mid, lujo), itinerario, presupuesto, mejor época, requisitos de llegada, mapa y fotos.
-- **«Mi viaje»** es la parte más usada: acompaña a la persona antes, durante y después del viaje con **216 funciones**.
+- **«Mi viaje»** es la parte más usada: acompaña a la persona antes, durante y después del viaje con **226 funciones**.
 - Iván viaja desde Chile, con el peso chileno (CLP) como moneda base. Primer viaje previsto: China, y luego Japón y Corea del Sur.
 - El sitio está en Cloudflare Workers como archivos estáticos y es **público**. Iván sube cada versión a mano.
 - En los dictados de Iván, «la tienda» quiere decir el Atlas.
