@@ -165,12 +165,66 @@ try {
   ok(await evalJs(c, `document.body.innerText.includes('Calle Mayor 12') && document.body.innerText.includes('Abrir el enlace')`), 'la tarjeta de reserva muestra dirección y enlace');
   await shot(c, 'fase1-reservas-1366-es');
 
+  await evalJs(c, `VIS.ver('presupuesto')`);
+  await wait(700);
+  ok(await evalJs(c, `document.body.innerText.includes('Presupuesto por día') && document.body.innerText.includes('Presupuesto por viajero')`), 'el presupuesto muestra el monto por día y por viajero');
+  await shot(c, 'fase1-presupuesto-1366-es');
+
   await evalJs(c, `VIS.ver('clima')`);
-  await wait(2500);
+  for (let i = 0; i < 20; i++) {
+    await wait(500);
+    if (await evalJs(c, `document.body.innerText.includes('Promedio histórico') && !document.body.innerText.includes('Consultando el promedio histórico')`)) break;
+  }
   const clima = await evalJs(c, `document.body.innerText`);
   ok(/pronóstico|clima habitual|límite de hoy|no es un pronóstico/i.test(clima), 'el clima distingue pronóstico y clima habitual');
   ok(!/como pronóstico del día/.test(clima) || /no es un pronóstico/.test(clima), 'el clima habitual no se presenta como pronóstico');
+  ok(clima.includes('Promedio histórico'), 'las fechas lejanas muestran el promedio histórico');
+  ok(clima.includes('no un pronóstico del día'), 'el promedio histórico dice que no es un pronóstico');
+  const hist = await evalJs(c, `(()=>{const V=JSON.parse(localStorage.getItem('atlas-clima-hist')||'null');if(!V||!V.P)return null;const k=Object.keys(V.P)[0];const D=V.P[k]&&V.P[k].D;return D&&D['03-10']||null})()`);
+  ok(Array.isArray(hist) && hist.length===5 && hist[4]>=8, 'el promedio histórico queda guardado por día del calendario');
+  await evalJs(c, `[...document.querySelectorAll('.ccl')].find(e=>e.textContent.includes('Promedio histórico'))?.scrollIntoView({block:'center'})`);
+  await wait(200);
   await shot(c, 'fase1-clima-1366-es');
+
+  await evalJs(c, `VIS.ver('calendario')`);
+  for (let i = 0; i < 20; i++) {
+    await wait(400);
+    if (await evalJs(c, `document.body.innerText.includes('Promedio histórico') && document.body.innerText.includes('No es un pronóstico del día')`)) break;
+  }
+  ok(await evalJs(c, `document.body.innerText.includes('Promedio histórico') && document.body.innerText.includes('No es un pronóstico del día')`), 'el calendario muestra el promedio histórico y dice que no es un pronóstico');
+  await shot(c, 'fase1-calendario-1366-es');
+
+  const ruta = await evalJs(c, `(async()=>{
+    const ctry=PLAN.order[0]||S.c, d=await getData(ctry);
+    IT.data[ctry]=d;
+    const ids=(d.places||[]).filter(p=>p.lat!=null).slice(0,2).map(p=>p.id);
+    if(ids.length<2)return {ok:false,why:'pocos lugares'};
+    store.set('favs-'+ctry, ids);
+    if(S.c===ctry)S.favs=new Set(ids);
+    IT.guarda(ctry,[ids]);
+    RUD.dia(ctry,d,0,PLAN.ini);
+    await new Promise(r=>setTimeout(r,300));
+    const t=document.querySelector('dialog[open]')?.innerText||'';
+    document.querySelector('dialog[open]')?.close();
+    return {ok:/~\\d+ min/.test(t) && t.includes('no el tiempo de Google Maps') && t.includes('no es una ruta óptima'), t:t.slice(0,500)};
+  })()`);
+  ok(ruta && ruta.ok, 'la ruta del día muestra minutos aproximados y no se llama óptima');
+  if (!(ruta && ruta.ok)) console.log('ruta:', ruta);
+  await evalJs(c, `document.querySelector('dialog[open]')?.close()`);
+  await shot(c, 'fase1-ruta-1366-es');
+
+  const pdf = await evalJs(c, `(async()=>{
+    PLAN.notas='Ritmo tranquilo'; savePlan();
+    const V=HER.lee('reservas');
+    const r=V.L.find(x=>x.id==='r-fase1'); if(r) r.cod='SECRETO99';
+    HER.graba('reservas', V);
+    const K=await VJ.armar();
+    const box=document.getElementById('printDoc');
+    box.replaceChildren(...K);
+    const t=box.innerText;
+    return {notas:t.includes('Ritmo tranquilo'), hotel:t.includes('Hotel Sol'), codigo:t.includes('SECRETO99'), equipaje:/Equipaje/.test(t), aviso:t.includes('Sin códigos de confirmación')};
+  })()`);
+  ok(pdf && pdf.notas && pdf.hotel && !pdf.codigo && pdf.equipaje && pdf.aviso, 'el PDF lleva notas, reserva y equipaje, sin el código');
 
   await evalJs(c, `VIS.ver('equipaje')`);
   await wait(700);
@@ -235,6 +289,20 @@ try {
   ok(en.includes('Trip notes'), 'en inglés aparecen las notas del viaje');
   ok(!en.includes('Notas del viaje'), 'no queda «Notas del viaje» en inglés');
   ok(!en.includes('Añadir a un día'), 'no queda «Añadir a un día» en la vista del plan en inglés');
+  await evalJs(c, `VIS.ver('presupuesto')`);
+  await wait(700);
+  const enPre = await evalJs(c, `document.body.innerText`);
+  ok(enPre.includes('Budget per day') && enPre.includes('Budget per traveler'), 'en inglés el presupuesto dice Budget per day y Budget per traveler');
+  ok(!enPre.includes('Presupuesto por día'), 'no queda «Presupuesto por día» en inglés');
+  await evalJs(c, `VIS.ver('clima')`);
+  for (let i = 0; i < 20; i++) {
+    await wait(500);
+    if (await evalJs(c, `/Historical average|historical average/i.test(document.body.innerText)`)) break;
+  }
+  const enCli = await evalJs(c, `document.body.innerText`);
+  ok(/Historical average/i.test(enCli), 'en inglés aparece Historical average');
+  ok(!enCli.includes('Promedio histórico'), 'no queda «Promedio histórico» en inglés');
+  ok(/not a daily forecast|not a forecast/i.test(enCli), 'en inglés el promedio histórico no se presenta como pronóstico');
   await shot(c, 'fase1-viaje-390-en');
 
   await viewport(c, 1366, 900);

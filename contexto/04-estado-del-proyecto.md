@@ -150,6 +150,17 @@
 - Pruebas: `python3 pruebas/fase1.py` y, con el sitio servido, `node pruebas/fase1-navegador.mjs`.
 - Sin probar: pronóstico y viento en vivo, teléfonos reales, Safari y Firefox.
 
+## Prompt Maestro, Fase 1: huecos que quedaban (31-12-2026)
+
+- Siguen **226 funciones** y 152 destinos. No se rehizo el sitio ni se cambió el diseño.
+- Clima: para fechas fuera de los 16 días de pronóstico, Open-Meteo histórico (`archive-api`, 2016–2025) muestra el promedio de ese día del calendario. Se rotula «Promedio histórico» y se dice que no es un pronóstico. El clima editorial de la época sigue debajo. El pronóstico de esta semana y el promedio histórico se piden a la vez. Caché en `atlas-clima-hist`, fuera del respaldo. Si hay 429 o no hay red, queda el último promedio o el clima habitual. El calendario del día también muestra ese promedio.
+- Presupuesto: en la vista de presupuesto aparecen el monto por día y por viajero, con la moneda que ya usa el Atlas.
+- Ruta del día: minutos aproximados a pie o en auto, en línea recta. Sigue sin ser una ruta óptima.
+- Itinerario en PDF: suma notas del viaje, reservas sin códigos y la lista de equipaje.
+- No se tocaron monedas, no se agregó MapLibre ni OSRM, no hay cuentas ni sincronización.
+- Pruebas: `python3 pruebas/fase1.py` y, con el sitio servido, `node pruebas/fase1-navegador.mjs`. El pronóstico y el promedio histórico se vieron en vivo en Chrome.
+- Sin probar: teléfonos reales, Safari y Firefox.
+
 ## Fase 2, etapa 1: visas, inglés y tablet (31-12-2026)
 
 - Siguen 226 funciones y 152 destinos. No se borró contenido.

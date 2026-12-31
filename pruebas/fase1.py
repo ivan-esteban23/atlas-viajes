@@ -59,7 +59,9 @@ ok(not re.fullmatch(r"https://[^\s]+", "javascript:alert(1)"), "javascript recha
 ok("function" not in HTML or "num(s){s=String(s).trim()" in HTML, "GAS.num sigue en el sitio")
 ok("open.er-api.com/v6/latest/USD" in HTML, "sigue el proveedor de cambio actual")
 ok("api.open-meteo.com/v1/forecast" in HTML, "sigue Open-Meteo para el pronóstico")
+ok("archive-api.open-meteo.com/v1/archive" in HTML, "Open-Meteo histórico para fechas lejanas")
 ok("wind_speed_10m_max" in HTML, "el pronóstico pide viento")
+ok("start_date=2016-01-01&end_date=2025-12-31" in HTML, "el histórico pide un rango fijo de años pasados")
 ok("maplibre" not in HTML.lower() and "osrm" not in HTML.lower(), "sin MapLibre ni OSRM")
 ok("Sugerir un orden más corto" in HTML, "el orden se llama sugerido")
 ok("no es una ruta óptima" in HTML, "no se afirma ruta óptima")
@@ -81,15 +83,47 @@ need = [
     "Es un estimado, todavía no lo pagué",
     "Por pagar, estimado",
     "Es el clima editorial de la época, no un pronóstico del día.",
+    "Promedio histórico",
+    "Presupuesto por día",
+    "Presupuesto por viajero",
+    "Los minutos son una estimación en línea recta, no el tiempo de Google Maps.",
     "Copiar esta lista a otro viaje",
     "Ya lo pagué",
-    "Sin internet: ves lo guardado en este equipo. El pronóstico y Google Maps necesitan conexión.",
+    "Sin internet: ves lo guardado en este equipo. El pronóstico, el promedio histórico y Google Maps necesitan conexión.",
     "Añadido al día {n}",
     "Orden sugerido: {n} km menos en línea recta",
     "Abrir este viaje",
 ]
 for s in need:
     ok(s in KEYS, "inglés: " + s)
+
+# Promedio histórico: misma regla que CLI.prom
+def clima_prom(daily):
+    acc = {}
+    for i, t in enumerate(daily["time"]):
+        mx, mn = daily["temperature_2m_max"][i], daily["temperature_2m_min"][i]
+        if mx is None or mn is None:
+            continue
+        k = t[5:]
+        a = acc.setdefault(k, {"n": 0, "mx": 0, "mn": 0, "ll": 0})
+        a["n"] += 1
+        a["mx"] += mx
+        a["mn"] += mn
+        if (daily["precipitation_sum"][i] or 0) >= 1:
+            a["ll"] += 1
+    return {k: [round(a["mx"] / a["n"]), round(a["mn"] / a["n"]), a["ll"], a["n"]] for k, a in acc.items() if a["n"]}
+
+prom = clima_prom({
+    "time": ["2016-03-10", "2017-03-10", "2018-03-10"],
+    "temperature_2m_max": [10, 14, 12],
+    "temperature_2m_min": [1, 3, 2],
+    "precipitation_sum": [0.2, 4.0, 1.0],
+})
+ok(prom["03-10"] == [12, 2, 2, 3], "promedio histórico de un mismo día")
+ok("prom(d){" in HTML and "precipitation_sum" in HTML, "el sitio calcula el promedio histórico")
+ok("no un pronóstico del día" in HTML, "el promedio histórico no se presenta como pronóstico")
+ok("Presupuesto por día" in HTML and "Presupuesto por viajero" in HTML, "el presupuesto muestra día y viajero")
+ok("Sin códigos de confirmación" in HTML, "el PDF no lleva códigos de reserva")
 
 # Sintaxis del JavaScript
 scripts = re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", HTML, re.S)
