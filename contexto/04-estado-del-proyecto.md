@@ -133,14 +133,19 @@
 - Fuentes y diferencias con funciones parecidas: `analisis-ronda-10.md`, sección 9.
 - No se agregaron países, fotos, restaurantes ni hoteles.
 
-## Prompt Maestro, Fase 1: evolucionar el planificador (30-12-2026)
+## Prompt Maestro, Fase 1: evolucionar el planificador (30-12-2026, revisada)
 
-- Se cerraron huecos reales de las diez funciones y de las animaciones que faltaban, sobre el Atlas que ya existía. Siguen **226 funciones**: no se duplicó lo que ya funcionaba.
-- Viajes: crear con fecha, viajeros y notas; duplicar; notas del viaje, también si el viaje todavía no tiene países; desde la ficha, «Añadir a un día» eligiendo viaje y día. Las actividades pueden llevar duración y costo estimado.
-- Recorridos: se mantiene la distancia en línea recta y Google Maps para el camino real. El orden se llama «sugerido», no óptimo.
-- Gastos: cada uno puede marcarse estimado o pagado y guarda la fecha del cambio. No se cambió el proveedor de monedas.
-- Clima: el pronóstico pide viento; si Open-Meteo responde 429, se dice que llegó al límite del día. El clima habitual sigue rotulado como editorial, no como pronóstico.
-- Reservas: dirección, enlace https, monto y moneda. Un documento puede ligarse a una reserva y sigue solo en el navegador.
-- Equipaje: se puede duplicar la lista. Compartir sigue siendo un enlace local, sin cuentas ni sincronización fingida.
-- Animaciones nuevas o completadas, con `MOV.quieto()`: parallax suave en la portada, trazo de la ruta, revelado del itinerario, estrella al guardar y barras del presupuesto.
-- Pruebas de cálculo: `python3 pruebas/fase1.py`. No se publicó nada.
+- Siguen **226 funciones** y 152 destinos: se completó lo que ya existía.
+- Viajes: crear con fecha, viajeros y notas; duplicar (copia también lo que R10 guarda aparte por viaje); notas del viaje, que se conservan al sumar un respaldo o volver a una versión.
+- «Añadir a un día» desde la ficha: elige viaje y día, muestra el día en que ya está y se puede deshacer. En teléfono el botón dice «+ Día».
+- Actividades: duración y costo estimado, que se pueden corregir; suman por día y la duración va al calendario.
+- Gastos: lo estimado se guarda en `gastos.E`, aparte de `gastos.L`. **Nunca mezclarlos**: más de veinte funciones suman `L` como dinero ya gastado (saldos entre personas, efectivo, avisos de presupuesto). «Ya lo pagué» (`GAS.paga`) pasa uno a `L` con el cambio de hoy.
+- El cambio se fecha solo si se conoce el día (`cambio-dia`) y la moneda es otra.
+- Reservas: dirección con Google Maps, enlace https, monto y moneda de una lista. Un monto que no se entiende no se guarda en silencio.
+- Equipaje: «Copiar esta lista a otro viaje» lleva lo agregado y lo quitado, sin marcas.
+- Clima: viento en el pronóstico y aviso propio si Open-Meteo responde 429. El clima habitual se rotula como no pronóstico.
+- Compartir es una copia del momento, sin cuentas ni sincronización.
+- Animaciones con `MOV.quieto()`: portada con movimiento suave (respeta el encuadre de las fotos verticales), trazo de la ruta, itinerario y barras. Las dos últimas solo al entrar, no con cada cambio.
+- Ojo: `.rev` ya es una clase de Revisión (rejilla). El itinerario usa `.entra`. Antes de crear una clase corta, buscarla.
+- Pruebas: `python3 pruebas/fase1.py` y, con el sitio servido, `node pruebas/fase1-navegador.mjs`.
+- Sin probar: pronóstico y viento en vivo, teléfonos reales, Safari y Firefox.

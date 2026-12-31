@@ -5,7 +5,7 @@ import {mkdirSync, writeFileSync} from 'node:fs';
 import {setTimeout as wait} from 'node:timers/promises';
 
 const BASE = process.env.ATLAS_URL || 'http://127.0.0.1:8000';
-const ART = '/opt/cursor/artifacts';
+const ART = process.env.ATLAS_ART || '/tmp/atlas-fase1';
 mkdirSync(ART, {recursive: true});
 const PORT = 9333;
 const chrome = spawn('google-chrome', [
@@ -99,11 +99,11 @@ try {
   ok(!!place?.id, 'hay un lugar para probar');
   await evalJs(c, `openSheet(${JSON.stringify(place.id)})`);
   await wait(400);
-  ok(await evalJs(c, `[...document.querySelectorAll('#sheet button')].some(b=>b.textContent==='Añadir a un día')`), 'la ficha tiene Añadir a un día');
+  ok(await evalJs(c, `[...document.querySelectorAll('#sheet button')].some(b=>b.getAttribute('aria-label')==='Añadir a un día')`), 'la ficha tiene Añadir a un día');
   await evalJs(c, `ANAD.abre(${JSON.stringify(place.id)})`);
   await wait(300);
   ok(await evalJs(c, `[...document.querySelectorAll('dialog[open] h3, dialog[open] .dh, dialog[open]')].some(e=>e.textContent.includes('Añadir a un día'))`), 'se abre el diálogo de añadir a un día');
-  await evalJs(c, `ANAD.pon(${JSON.stringify(place.id)}, TRI.lee().act, 0, document.querySelector('dialog[open]'))`);
+  await evalJs(c, `ANAD.pon(${JSON.stringify(place.id)}, S.c, D, TRI.lee().act, 0, document.querySelector('dialog[open]'))`);
   await wait(300);
   const saved = await evalJs(c, `JSON.parse(localStorage.getItem('atlas-favs-'+S.c)||'[]').includes(${JSON.stringify(place.id)})`);
   ok(saved, 'el lugar queda guardado');
@@ -135,12 +135,12 @@ try {
     V.L.push({id:'g-fase1',f:'2026-12-30',c:S.c,cat:'Comida',t:'Cena estimada', ...g, est:1, fx:'2026-12-30'});
     HER.graba('gastos', V);
     VIS.pinta();
-    const W=HER.lee('gastos').L.find(e=>e.id==='g-fase1');
-    return W && W.est===1 && W.fx==='2026-12-30' && W.m===12500;
+    const G=HER.lee('gastos'),W=G.E.find(e=>e.id==='g-fase1');
+    return W && !G.L.some(e=>e.id==='g-fase1') && W.fx==='2026-12-30' && W.m===12500;
   })()`);
-  ok(gasto, 'el gasto estimado y la fecha de cambio sobreviven al sanitizar');
+  ok(gasto, 'el gasto estimado queda aparte y no suma como gastado');
   await wait(300);
-  ok(await evalJs(c, `document.body.innerText.includes('Estimado') && document.body.innerText.includes('cambio del')`), 'el gasto se muestra como estimado con fecha de cambio');
+  ok(await evalJs(c, `document.body.innerText.includes('Por pagar, estimado') && document.body.innerText.includes('Ya lo pagué')`), 'el gasto se muestra por pagar');
   await shot(c, 'fase1-gastos-1366-es');
 
   await evalJs(c, `VIS.ver('reservas')`);
@@ -174,7 +174,7 @@ try {
 
   await evalJs(c, `VIS.ver('equipaje')`);
   await wait(700);
-  ok(await evalJs(c, `[...document.querySelectorAll('button')].some(b=>b.textContent==='Duplicar esta lista')`), 'equipaje tiene Duplicar esta lista');
+  ok(await evalJs(c, `[...document.querySelectorAll('button')].some(b=>b.textContent==='Copiar esta lista a otro viaje')`), 'equipaje se puede copiar a otro viaje');
 
   await evalJs(c, `VIS.ver('guia')`);
   await wait(700);
@@ -242,7 +242,7 @@ try {
   await wait(800);
   await evalJs(c, `openSheet(${JSON.stringify(place.id)})`);
   await wait(400);
-  ok(await evalJs(c, `[...document.querySelectorAll('#sheet button')].some(b=>b.textContent==='Add to a day')`), 'en inglés la ficha dice Add to a day');
+  ok(await evalJs(c, `[...document.querySelectorAll('#sheet button')].some(b=>b.getAttribute('aria-label')==='Add to a day')`), 'en inglés la ficha dice Add to a day');
   await shot(c, 'fase1-ficha-1366-en');
 
   const serious = errors.filter(e => e && !/open-meteo|429|Failed to fetch|net::ERR/i.test(e));

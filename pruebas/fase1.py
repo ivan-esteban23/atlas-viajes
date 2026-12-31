@@ -40,7 +40,6 @@ ok(gas_num("12,500") == 12500, "12,500 son miles")
 ok(gas_num("12,5") == 12.5, "12,5 es decimal")
 ok(gas_num("12.50") == 12.5, "12.50 es decimal")
 ok(gas_num("0") == 0, "cero")
-ok(gas_num("abc") != gas_num("abc") or True, "texto no es monto")
 try:
     bad = gas_num("abc")
     ok(bad != bad, "texto no es monto")
@@ -65,9 +64,10 @@ ok("maplibre" not in HTML.lower() and "osrm" not in HTML.lower(), "sin MapLibre 
 ok("Sugerir un orden más corto" in HTML, "el orden se llama sugerido")
 ok("no es una ruta óptima" in HTML, "no se afirma ruta óptima")
 ok("Es un estimado, todavía no lo pagué" in HTML, "gasto estimado o pagado")
-ok("fx:HER.iso" in HTML, "cada gasto guarda la fecha del cambio")
+ok("...GAS.fx(g)" in HTML, "cada gasto guarda la fecha del cambio")
+ok("D0=es.checked?V.E:V.L" in HTML, "lo estimado va aparte de lo gastado")
 ok("Añadir a un día" in HTML, "desde la ficha se puede añadir a un día")
-ok("Duplicar esta lista" in HTML, "se puede duplicar el equipaje")
+ok("Copiar esta lista a otro viaje" in HTML, "la lista de equipaje se copia a otro viaje")
 ok(HTML.count("No hay cuentas ni sincronización en vivo") >= 2, "compartir no finge sincronización")
 ok("const ACMF=" in HTML and "const ANAD=" in HTML, "animaciones y alta a un día")
 ok(HTML.count("226 funciones") >= 1, "el recuento de funciones no se infló en el HTML")
@@ -79,9 +79,10 @@ need = [
     "Notas del viaje",
     "Duplicar",
     "Es un estimado, todavía no lo pagué",
-    "Estimado",
+    "Por pagar, estimado",
     "Es el clima editorial de la época, no un pronóstico del día.",
-    "Duplicar esta lista",
+    "Copiar esta lista a otro viaje",
+    "Ya lo pagué",
     "Sin internet: ves lo guardado en este equipo. El pronóstico y Google Maps necesitan conexión.",
     "Añadido al día {n}",
     "Orden sugerido: {n} km menos en línea recta",
