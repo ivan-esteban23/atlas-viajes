@@ -149,3 +149,14 @@
 - Ojo: `.rev` ya es una clase de Revisión (rejilla). El itinerario usa `.entra`. Antes de crear una clase corta, buscarla.
 - Pruebas: `python3 pruebas/fase1.py` y, con el sitio servido, `node pruebas/fase1-navegador.mjs`.
 - Sin probar: pronóstico y viento en vivo, teléfonos reales, Safari y Firefox.
+
+## Fase 2, etapa 1: visas, inglés y tablet (31-12-2026)
+
+- Siguen 226 funciones y 152 destinos. No se borró contenido.
+- Visas para pasaporte chileno: revisadas con pasaporte.cl y, donde se pudo, con la fuente oficial. `G.json` manda; `req` de cada país, los bloques `R-*.json` y `DIP` deben decir lo mismo. `python3 pruebas/visas.py` lo comprueba.
+- Quedan marcadas sin confirmar: Dominica, Islas Salomón, Nueva Caledonia, Niue y Suazilandia, además de los costos que dicen «sin confirmar».
+- Inglés: los textos de Rankings deben estar en `D-rankings-en.json`. Unos 270 solo estaban en los archivos de continente y salían en español si ese continente no estaba abierto. El `alt` de las fotos ahora también se traduce.
+- Tablet: bloque de estilos «tablet (fase 2, etapa 1)». Horizontal (900 a 1180 px): el menú completo cabe. Vertical: meses en dos filas y número de avisos junto a su icono.
+- Los scripts de `fase-2/etapa-1/` ya están aplicados: `visas.py` no se vuelve a correr sobre `main`.
+- Pruebas: `python3 pruebas/visas.py`, `python3 pruebas/fase1.py`, `node pruebas/fase1-navegador.mjs` y `node pruebas/etapa1-navegador.cjs`.
+- Sin probar: tablets y teléfonos reales, Safari y Firefox.
