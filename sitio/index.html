@@ -3117,7 +3117,7 @@ async function cfBadge(){
   $('cfPie').textContent='Ver los '+all.length.toLocaleString(IDM.loc)+' datos por confirmar'}
 
 function notasCampo(){
-  const t=h('textarea',{class:'triN',maxlength:'400',on:{input:e=>{PLAN.notas=e.target.value.slice(0,400);savePlan()},change:e=>{PLAN.notas=e.target.value.trim().slice(0,400);e.target.value=PLAN.notas;savePlan()}}});
+  const t=h('textarea',{class:'triN',maxlength:'801',on:{input:e=>{PLAN.notas=e.target.value.slice(0,801);savePlan()},change:e=>{PLAN.notas=e.target.value.trim().slice(0,801);e.target.value=PLAN.notas;savePlan()}}});
   t.value=PLAN.notas||'';
   return h('label',{class:'field',style:'grid-column:1/-1'},'Notas del viaje',t)}
 /* mi viaje sin nada guardado */
@@ -3326,7 +3326,7 @@ async function openPlace(c,id){await openCountry(c,'explorar');if(byId[id])openS
 /* plan multipaís */
 const PLAN=Object.assign({order:[],days:{},pers:2,imp:10,fly:0,notas:''},store.get('plan',{}));
 if(typeof PLAN.notas!=='string')PLAN.notas='';
-const savePlan=()=>store.set('plan',{order:PLAN.order,days:PLAN.days,pers:PLAN.pers,imp:PLAN.imp,fly:PLAN.fly,it:PLAN.it,ini:PLAN.ini,notas:String(PLAN.notas||'').slice(0,400)});
+const savePlan=()=>store.set('plan',{order:PLAN.order,days:PLAN.days,pers:PLAN.pers,imp:PLAN.imp,fly:PLAN.fly,it:PLAN.it,ini:PLAN.ini,notas:String(PLAN.notas||'').slice(0,801)});
 const favsOf=c=>c===S.c?[...S.favs]:store.get('favs-'+c,[]);
 function planCodes(){MAN.forEach(m=>{if(favsOf(m.code).length&&!PLAN.order.includes(m.code))PLAN.order.push(m.code)});PLAN.order=PLAN.order.filter(c=>byCode[c]);return PLAN.order}
 function unfav(c,id){const a=favsOf(c).filter(x=>x!==id);store.set('favs-'+c,a);if(c===S.c){S.favs=new Set(a);refreshPins()}}
@@ -3622,13 +3622,15 @@ const VJ={
       h('div',{class:'links'},b('Sumar',()=>VJ.aplicar(datos,true),' '),b('Reemplazar',()=>VJ.aplicar(datos,false)),b('Cancelar',()=>box.replaceChildren())));
     box.scrollIntoView({block:'center'})
   },
+  /* al sumar un respaldo se conservan las notas de los dos, sin repetir */
+  notas(a,b){a=typeof a==='string'?a.trim():'';b=typeof b==='string'?b.trim():'';return a.includes(b)?a:b.includes(a)?b:(a+'\n'+b).slice(0,801)},
   aplicar(datos,sumar){
     const antes={};VJ.claves().forEach(k=>antes[k]=localStorage.getItem(k));
     try{
       if(sumar){for(const k in datos){const v=JSON.parse(datos[k]);let r=null;
         if(k.startsWith('atlas-favs-'))r=[...new Set([...VJ.leer(k,[]),...v])];
         else if(k==='atlas-rk-favs'){r=VJ.leer(k,[]);v.forEach(x=>{if(!r.some(y=>y.t===x.t&&y.id===x.id))r.push(x)})}
-        else if(HER.une[k])r=HER.une[k](VJ.leer(k,null),v);else if(k==='atlas-plan'){const p=VJ.leer(k,null);r=p&&p.order&&p.order.length?Object.assign({},p,{order:[...new Set([...p.order,...v.order])],days:Object.assign({},v.days,p.days),it:Object.assign({},v.it,p.it),ini:p.ini||v.ini,notas:p.notas||v.notas}):Object.assign({},v,p&&p.notas?{notas:p.notas}:{},p&&p.ini?{ini:p.ini}:{})}
+        else if(HER.une[k])r=HER.une[k](VJ.leer(k,null),v);else if(k==='atlas-plan'){const p=VJ.leer(k,null);r=p&&p.order&&p.order.length?Object.assign({},p,{order:[...new Set([...p.order,...v.order])],days:Object.assign({},v.days,p.days),it:Object.assign({},v.it,p.it),ini:p.ini||v.ini,notas:VJ.notas(p.notas,v.notas)}):Object.assign({},v,{notas:VJ.notas(p&&p.notas,v.notas)},p&&p.ini?{ini:p.ini}:{})}
         if(r)localStorage.setItem(k,JSON.stringify(r))}}
       else{Object.keys(antes).filter(k=>/^atlas-(favs-|rk-favs$|plan$)/.test(k)).forEach(k=>localStorage.removeItem(k));for(const k in datos)localStorage.setItem(k,datos[k])}
     }catch(e){VJ.claves().forEach(k=>localStorage.removeItem(k));for(const k in antes)localStorage.setItem(k,antes[k]);$('vjConf').replaceChildren(h('p',null,'No se pudo cargar. Tus datos quedaron como estaban.'));return}
@@ -14485,7 +14487,7 @@ const VER={
     try{const set=(k,v)=>localStorage.setItem('atlas-'+k,JSON.stringify(v));set(VER.k,nueva);
       C.forEach(c=>{const L=s.C.includes(c)?[...new Set([...favsOf(c),...s.fv[c],...s.it[c].flat()])]:[];set('favs-'+c,L);if(c===S.c)S.favs=new Set(L)});
       PLAN.order=[...s.C];PLAN.days={...PLAN.days};PLAN.it={...(PLAN.it||{})};C.forEach(c=>{if(s.C.includes(c)){PLAN.days[c]=s.it[c].length;PLAN.it[c]=s.it[c].map(L=>[...L])}else{delete PLAN.days[c];delete PLAN.it[c]}});PLAN.ini=s.ini;
-      set('plan',{order:PLAN.order,days:PLAN.days,pers:PLAN.pers,imp:PLAN.imp,fly:PLAN.fly,it:PLAN.it,ini:PLAN.ini,notas:String(PLAN.notas||'').slice(0,400)});
+      set('plan',{order:PLAN.order,days:PLAN.days,pers:PLAN.pers,imp:PLAN.imp,fly:PLAN.fly,it:PLAN.it,ini:PLAN.ini,notas:String(PLAN.notas||'').slice(0,801)});
       const A=AGE.lee();s.C.forEach(c=>{if(s.hr[c])A.hr[c]=s.hr[c];else delete A.hr[c]});set('agenda',{hr:A.hr,act:[...A.act.filter(a=>!s.C.includes(a.c)),...s.act]})}
     catch(e){vuelve();toast('No se pudo guardar: falta espacio en este navegador');return null}
     re();return()=>{vuelve();re();raw.forEach(([k,v])=>v==null?localStorage.removeItem(k):localStorage.setItem(k,v))}},
