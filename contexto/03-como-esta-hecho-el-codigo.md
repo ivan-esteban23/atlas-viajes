@@ -25,7 +25,7 @@ JavaScript puro, sin dependencias ni compilación. Haz cambios pequeños sobre `
 
 **Para sumar una animación:** usa la API `element.animate()` o CSS, solo con `transform` y `opacity`. Empieza con `if (MOV.quieto()) return;` y deja el estado final correcto cuando están apagadas. No bloquees toques (`pointer-events: none`), limpia lo que creas y no uses bucles sin fin fuera de pantalla.
 
-**Diseño:** estilo Apple. Usa las variables CSS que ya existen (`--bg`, `--card`, `--ink`, `--mut`, `--line`, `--gold`, `--ok`, `--warn`…), que cambian solas en claro, oscuro y con los colores de la bandera de cada país. Nada de colores fijos.
+**Diseño:** estilo Apple. Usa las variables CSS que ya existen (`--bg`, `--card`, `--ink`, `--mut`, `--line`, `--gold`, `--ok`, `--warn`…), que cambian solas en claro y oscuro. Nada de colores fijos.
 
 **Traducción:** el español va en el código. Cada texto visible nuevo necesita su par `["texto en español", "English text"]` en `data/L-en.json`. La coincidencia es exacta, por nodo de texto. Revisa si el texto ya existe con otro sentido. Conocidos: «Ver» sale como «Sum», así que usa «Abrir»; «Baños» es una ciudad.
 

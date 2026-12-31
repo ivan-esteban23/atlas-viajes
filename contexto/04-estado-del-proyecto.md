@@ -4,7 +4,7 @@
 
 - **Recién terminado:** tu tercera entrega (10 funciones y 10 animaciones), revisada, corregida y unida al sitio. Total: 161 funciones.
 - **Qué se corrigió de tu entrega, para no repetirlo:** `nodo.append(null)` escribe la palabra «null» (usa `''`); los textos con espacio al inicio o al final no se traducen; una animación no debe repetirse si nada cambió; enlaces que no abrían; reglas viejas o sin confirmar presentadas como oficiales (pasaporte en China, límite de dos baterías, mínimos de la UE). En la segunda: la tarjeta de dieta decía «no pongan: vegetariano», que significa lo contrario; animaciones aplicadas a una fila que se reemplazaba en el acto, así que no se veían; `hidden` sin efecto porque la clase usa `display:grid`; avisos que seguían después del viaje; pases por días del calendario calculados por horas; ETIAS presentado sin decir que aún no funciona; y el zip pesaba 29 MB en vez de menos de 5. En la tercera: variables CSS que no existen (`--ln`, `--bad`); usar el resultado de `ARM.abre` y `HOY.pinta` sin esperar, aunque son `async`; buscar elementos que no existen (`.hoy1`); usar `HOY.i` en vez de `HOY.k`; aeropuertos elegidos por orden de lista y no por cercanía; horas de Google Calendar sin el huso del lugar; tiendas y barrios sin fuente de 2026; datos solo en español.
-- **Hecho antes:** notificaciones del equipo, avisos con el Atlas cerrado, copia cifrada entre computador y teléfono, temas con los colores de cada bandera, uso sin internet y traducción al inglés.
+- **Hecho antes:** notificaciones del equipo, avisos con el Atlas cerrado, copia cifrada entre computador y teléfono, uso sin internet y traducción al inglés.
 - **Publicado:** la versión de 161 funciones, en Cloudflare (revisada el 28-12).
 - **Datos:** Países Bajos quedó sin tiendas de conveniencia por falta de una fuente actual.
 - **Pendiente de Iván:** activar los avisos con el Atlas cerrado siguiendo la guía de la página, y probar en su teléfono.
@@ -175,3 +175,16 @@
 - Los scripts de `fase-2/etapa-1/` ya están aplicados: `visas.py` no se vuelve a correr sobre `main`.
 - Pruebas: `python3 pruebas/visas.py`, `python3 pruebas/fase1.py`, `node pruebas/fase1-navegador.mjs` y `node pruebas/etapa1-navegador.cjs`.
 - Sin probar: tablets y teléfonos reales, Safari y Firefox.
+
+## Limpieza: sin colores por país (31-12-2026)
+
+- Siguen **226 funciones** y 152 destinos. No se agregó ninguna función ni se cambiaron datos de países.
+- Se quitó el tema adaptativo (`TEM`): la paleta por bandera, el panel del botón de modo y la franja de colores de arriba. La página usa solo el tema claro y el oscuro, con los colores de siempre, en todas las pestañas y países.
+- Las banderas (iconos, circle-flags, listas y tarjetas) se quedan. El botón de sol/luna vuelve a cambiar solo entre claro y oscuro, y sigue respetando `prefers-color-scheme`.
+- El álbum, el resumen de Mi viaje y la imagen para compartir usan el azul del Atlas, sin franja de bandera.
+- `--rl` y `--rd` siguen en `:root` con el azul del Atlas (`#0066cc` / `#4da3ff`). `setCol` sigue pintando el color de cada región.
+- La clave `atlas-tema` de `localStorage` se borra al iniciar. Un respaldo antiguo que la traiga se carga y se ignora. `sessionStorage` `atlas-tema` de Mi viaje (el tema de funciones) no se tocó.
+- `TEM` no estaba en `ORG.N` ni en `ORG.T`. El total de funciones no cambia.
+- Fuera de `sitio/` quedan paletas viejas, sin borrar: `ronda-10/fase-3/paleta.json` y `ronda-10/fase-4/paleta.json`. `paleta.py` no está en este repositorio.
+- Prueba nueva: `node pruebas/sin-colores-pais.cjs`.
+- Sin probar: teléfonos reales, Safari y Firefox.
