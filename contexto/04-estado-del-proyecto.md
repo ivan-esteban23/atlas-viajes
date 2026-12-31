@@ -159,6 +159,10 @@
 - Itinerario en PDF: suma notas del viaje, reservas sin códigos y la lista de equipaje.
 - No se tocaron monedas, no se agregó MapLibre ni OSRM, no hay cuentas ni sincronización.
 - Pruebas: `python3 pruebas/fase1.py` y, con el sitio servido, `node pruebas/fase1-navegador.mjs`. El pronóstico y el promedio histórico se vieron en vivo en Chrome.
+- Revisión de Claude (PR 16): Open-Meteo cuenta diez años de datos como muchas consultas. Con 8 lugares responde, pero lo que se pida en el minuto siguiente recibe 429 (probado en vivo). Por eso el histórico se pide una sola vez por lugar, no vence y «Actualizar clima» no lo repite; los pedidos van de a uno (`CLI.hist`). No cambiarlo.
+- También se corrigió: «Consultando…» que no terminaba, viajes pasados que pedían el histórico, minutos absurdos en tramos largos (se estima hasta 12 km a pie y 60 en auto), fechas del PDF y qué incluye el presupuesto por día.
+- El PDF del itinerario sale siempre en español, también desde la página en inglés: es así desde antes.
+- Prueba nueva, sin internet: `node pruebas/clima-historico.cjs`.
 - Sin probar: teléfonos reales, Safari y Firefox.
 
 ## Fase 2, etapa 1: visas, inglés y tablet (31-12-2026)

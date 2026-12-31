@@ -3725,9 +3725,9 @@ const VJ={
       s.append(h('h3',null,'Hoteles cerca de la ruta, nivel '+LVN[S.lv]));
       s.append(H.length?h('table',null,...H.map(a=>fila(h('span',null,h('a',{href:a.u||maps(a.n+' '+a.z)},a.n),' · '+a.z,h('br'),h('span',{class:'nota'},a.s||'')),clp(a.p)+' por noche'))):h('p',{class:'nota'},'No hay hoteles de este nivel guardados cerca de estas ciudades. Revisa la pestaña Dormir.'));
       K.push(s)});
-    if(PLAN.notas)K.splice(2,0,h('h2',null,'Notas del viaje'),h('p',null,PLAN.notas));
-    const RV=HER.lee('reservas').L.slice().sort(RSV.ord);
-    if(RV.length)K.push(h('h2',null,'Reservas'),h('p',{class:'nota'},'Sin códigos de confirmación: quedan solo en este equipo.'),h('table',null,...RV.map(x=>h('tr',null,h('td',null,h('b',null,RSV.K[x.k][0]+': '+x.t),x.dir?h('span',null,' · '+x.dir):null,x.c?h('span',{class:'nota'},' · '+byCode[x.c].name):null),h('td',null,(x.f2?x.f+' – '+x.f2:x.f)+(x.h?' '+x.h:''))))));
+    if(PLAN.notas)K.splice(2,0,h('h2',null,'Notas del viaje'),h('p',{style:'white-space:pre-line'},PLAN.notas));
+    const RV=HER.lee('reservas').L.slice().sort(RSV.ord),fc=f=>HER.fecha(f).toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'});
+    if(RV.length)K.push(h('h2',null,'Reservas'),h('p',{class:'nota'},'Sin códigos de confirmación: quedan solo en este equipo.'),h('table',null,...RV.map(x=>h('tr',null,h('td',null,h('b',null,RSV.K[x.k][0]+': '+x.t),x.dir?h('span',null,' · '+x.dir):null,x.c?h('span',{class:'nota'},' · '+byCode[x.c].name):null),h('td',null,(x.f2?fc(x.f)+' – '+fc(x.f2):fc(x.f))+(x.h?' '+x.h:''))))));
     try{const G=await getG(),Veq=HER.lee('valija'),q={C:codes,D:Object.fromEntries(codes.map((c,i)=>[c,ds[i]]))},T=EQU.arma(q,Veq,G).o.filter(x=>!Veq.off[x.id]).concat(Veq.own||[]);
       if(T.length){K.push(h('h2',null,'Equipaje'));EQU.G.forEach(g=>{const L=T.filter(x=>x.g===g);if(L.length)K.push(h('h3',null,g),h('p',null,L.map(x=>x.t+(x.ca>1?' ×'+x.ca:'')).join(' · ')))})}}catch(e){}
     K.push(h('p',{class:'nota'},'En los países donde repartiste lugares, los días son los tuyos; en los demás, es la ruta sugerida recortada a los días que elegiste. Precios estimados; los hoteles son sugerencias para 2 adultos en las fechas consultadas, no reservas. Confirma visas, precios y horarios antes de viajar.'));
@@ -4792,37 +4792,44 @@ const CLI={
     const D={};for(const k in A){const a=A[k];if(a.n)D[k]=[Math.round(a.mx/a.n),Math.round(a.mn/a.n),a.ll,a.nv?Math.round(a.vi/a.nv):null,a.n]}return D},
   deH(D,f){if(!D||!f)return null;const k=f.slice(5);return D[k]||(k==='02-29'?D['02-28']||null:null)},
   /* años ya pasados y fijos: no se envían las fechas del viaje */
-  async hist(G,ya){
+  /* de a uno: el segundo pedido encuentra lo que guardó el primero y no repite la consulta */
+  hist(G){return CLI.hq=(CLI.hq||Promise.resolve()).catch(()=>{}).then(()=>CLI.hist1(G))},
+  /* los años son fijos: lo guardado no vence. Diez años pesan mucho en el límite gratis por minuto, así que «Actualizar clima» no lo vuelve a pedir */
+  async hist1(G){
     const V=CLI.hmem=CLI.hmem||store.get('clima-hist',null)||{P:{}};if(!V.P||typeof V.P!=='object')V.P={};
-    const K=[...new Map(G.map(g=>[CLI.k(g),g]))],f=K.filter(([k])=>ya||!V.P[k]||!V.P[k].D||Date.now()-V.P[k].t>2592e6);
+    const K=[...new Map(G.map(g=>[CLI.k(g),g]))],f=K.filter(([k])=>!V.P[k]||!V.P[k].D);
     if(!f.length)return V;if(VJ.claude)throw new Error('claude');
     const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);try{
       const r=await fetch('https://archive-api.open-meteo.com/v1/archive?latitude='+f.map(x=>x[1].lat.toFixed(2)).join()+'&longitude='+f.map(x=>x[1].lng.toFixed(2)).join()+'&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto',{signal:c.signal,referrerPolicy:'origin'});if(!r.ok){const er=new Error('http '+r.status);er.status=r.status;throw er}
       let j=await r.json();j=Array.isArray(j)?j:[j];if(j.length!==f.length)throw new Error('respuesta');
-      f.forEach(([k],i)=>{V.P[k]={t:Date.now(),D:CLI.prom(j[i]&&j[i].daily)}});
-      V.P=Object.fromEntries(Object.entries(V.P).sort((x,y)=>y[1].t-x[1].t).slice(0,40));store.set('clima-hist',V);return V}finally{clearTimeout(t)}},
+      f.forEach(([k],i)=>{const D=CLI.prom(j[i]&&j[i].daily);if(Object.keys(D).length)V.P[k]={t:Date.now(),D}});
+      /* primero los lugares de este viaje: nunca se botan para guardar otros */
+      const mio=new Set(K.map(x=>x[0]));V.P=Object.fromEntries(Object.entries(V.P).sort((x,y)=>mio.has(y[0])-mio.has(x[0])||y[1].t-x[1].t).slice(0,Math.max(24,mio.size)));store.set('clima-hist',V);return V}finally{clearTimeout(t)}},
   /* true si algún día puede tener pronóstico */
   cerca(X){const a=new Date(),h0=HER.iso(new Date(a.getFullYear(),a.getMonth(),a.getDate()-1)),h1=HER.iso(new Date(a.getFullYear(),a.getMonth(),a.getDate()+16));return X.some(x=>x.f&&x.f>=h0&&x.f<=h1)},
-  lejos(X){return X.some(x=>x.f&&!CLI.cerca([x]))},
+  /* true si algún día que viene queda fuera de los 16 días de pronóstico (hoy y los 15 siguientes) */
+  lejos(X){const a=new Date(),h1=HER.iso(new Date(a.getFullYear(),a.getMonth(),a.getDate()+15));return X.some(x=>x.f&&x.f>h1)},
   tira(L){return h('div',{class:'cti'},...L.map(({f,v,n})=>{const[c,a,b,p,vi]=v,w=CLI.cod(c);return h('div',null,n?h('strong',{title:n},n):null,HER.nt('small',HER.largo(f,{weekday:'short',day:'numeric'}).replace('.','')),h('i',{role:'img','data-w':ANI.w(c),'aria-label':w[2],title:w[2]},w[1]),HER.nt('b',a+'°'),HER.nt('span',b+'°'),p!=null?HER.nt('em','💧'+p+'%'):h('em'),vi!=null?HER.nt('em','💨 '+vi+' km/h'):null)}))},
-  tiraH(L){return h('div',{class:'cti'},...L.map(({f,v,n})=>{const[a,b,ll,vi,ny]=v;return h('div',null,n?h('strong',{title:n},n):null,HER.nt('small',HER.largo(f,{weekday:'short',day:'numeric'}).replace('.','')),h('i',{role:'img','aria-label':'Promedio histórico',title:'Promedio histórico'},'📅'),HER.nt('b',a+'°'),HER.nt('span',b+'°'),ny?h('em',null,h('span',null,'Lluvia'),HER.nt('span',' '+ll+'/'+ny)):h('em'),vi!=null?HER.nt('em','💨 '+vi+' km/h'):null)}))},
+  tiraH(L){return h('div',{class:'cti'},...L.map(({f,v,n})=>{const[a,b,ll,vi,ny]=v;return h('div',null,n?h('strong',{title:n},n):null,HER.nt('small',HER.largo(f,{weekday:'short',day:'numeric'}).replace('.','')),h('i',{role:'img','aria-label':'Promedio histórico',title:'Promedio histórico'},'🌡️'),HER.nt('b',a+'°'),HER.nt('span',b+'°'),ny?h('em',{style:'text-align:center'},h('span',null,'Lluvia'),HER.nt('span',' '+ll+'/'+ny)):h('em'),vi!=null?HER.nt('em','💨 '+vi+' km/h'):null)}))},
   habitual(d,M){const E=d.est.filter(e=>mesesDe(e.m).some(i=>M.includes(i)));return h('div',{class:'cha'},h('div',{class:'cro'},h('span',{class:'rot'},'Clima habitual'),h('span',null,...M.flatMap((m,i)=>[i?', ':'',h('span',null,MES[m])]))),h('p',{class:'nota2'},'Es el clima editorial de la época, no un pronóstico del día.'),...E.map(e=>h('p',null,e.j[1])))},
   cuando:t=>new Date(t).toLocaleString(IDM.loc,{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),
   /* línea del día: pronóstico si entra en 16 días; si no, promedio histórico */
   linea(x,q){const e=h('div');if(!x.f||VJ.claude)return e;
-    if(CLI.cerca([x])){CLI.grupos(q).then(async G=>{const g=G.find(g=>g.X.some(y=>y.f===x.f));if(!g)return;const V=await CLI.trae(G.filter(g=>CLI.cerca(g.X))),y=V.P[CLI.k(g)],D_=y&&y.D[x.f];if(D_)e.replaceChildren(h('div',{class:'cro',style:'margin-top:12px'},h('span',{class:'rot v'},'Pronóstico'),h('span',null,CLI.cod(D_[0])[2]),HER.nt('span',D_[2]+' – '+D_[1]+' °C')))}).catch(()=>{});return e}
-    CLI.grupos(q).then(async G=>{const g=G.find(g=>g.X.some(y=>y.f===x.f));if(!g)return;const V=await CLI.hist(G.filter(g=>CLI.lejos(g.X))),y=V.P[CLI.k(g)],D_=CLI.deH(y&&y.D,x.f);if(D_)e.replaceChildren(h('div',{class:'cro',style:'margin-top:12px'},h('span',{class:'rot'},'Promedio histórico'),HER.nt('span',D_[1]+' – '+D_[0]+' °C'),h('span',null,'No es un pronóstico del día.')))}).catch(()=>{});return e},
+    CLI.grupos(q).then(async G=>{const g=G.find(g=>g.X.some(y=>y.f===x.f));if(!g)return;const k=CLI.k(g);
+      if(CLI.cerca([x])){const V=await CLI.trae(G.filter(g=>CLI.cerca(g.X))).catch(()=>null),D_=V&&V.P[k]&&V.P[k].D[x.f];if(D_){e.replaceChildren(h('div',{class:'cro',style:'margin-top:12px'},h('span',{class:'rot v'},'Pronóstico'),h('span',null,CLI.cod(D_[0])[2]),HER.nt('span',D_[2]+' – '+D_[1]+' °C')));return}}
+      if(!CLI.lejos([x]))return;const V=await CLI.hist(G.filter(g=>CLI.lejos(g.X))),D_=CLI.deH(V.P[k]&&V.P[k].D,x.f);
+      if(D_)e.replaceChildren(h('div',{class:'cro',style:'margin-top:12px'},h('span',{class:'rot'},'Promedio histórico'),HER.nt('span',D_[1]+' – '+D_[0]+' °C'),h('span',null,'No es un pronóstico del día.')))}).catch(()=>{});return e},
   async pinta(b,q,ya){
     if(!q.C.length){b.replaceChildren(HER.vacio('El clima de tu viaje','Agrega un país a tu plan y verás qué tiempo te espera en cada ciudad.',HER.btn('Ir al plan',()=>VIS.ver('plan'))));return}
-    const G=await CLI.grupos(q);if(VIS.v!=='clima')return;const con=G.length&&G[0].X[0].f,cab=h('div',{class:'cab'},h('div',null,h('h3',{class:'sub'},'Clima del viaje'),h('p',{class:'m'},'El pronóstico real aparece desde 16 días antes de cada fecha. Para fechas más lejanas ves el promedio histórico de esos días y el clima habitual de la época. Ninguno de los dos es un pronóstico.')),CAL.campo());
+    const G=await CLI.grupos(q);if(VIS.v!=='clima')return;const con=G.length&&G[0].X[0].f,cab=h('div',{class:'cab'},h('div',null,h('h3',{class:'sub'},'Clima del viaje'),h('p',{class:'m'},VJ.claude?'El pronóstico real aparece desde 16 días antes de cada fecha. Mientras tanto ves el clima habitual de la época, que no es un pronóstico.':'El pronóstico real aparece desde 16 días antes de cada fecha. Para fechas más lejanas ves el promedio histórico de esos días y el clima habitual de la época. Ninguno de los dos es un pronóstico.')),CAL.campo());
     if(!CLI.pais||!q.C.includes(CLI.pais))CLI.pais=q.C[0];
     const pri=c=>{const g=G.find(g=>g.c===c);if(g)return g;const p=q.D[c].places.find(p=>p.lat!=null);return p?{c,n:p.city,lat:p.lat,lng:p.lng,X:[]}:null},viaje=G.filter(g=>CLI.cerca(g.X)),lejos=G.filter(g=>CLI.lejos(g.X)),hoyG=pri(CLI.pais),pide=viaje.concat(viaje.length||!hoyG?[]:[hoyG]);
-    let V=null,HV=null,mal='',malH='';const dib=()=>{
-      const D_=g=>{const y=V&&V.P[CLI.k(g)];return y?y.D:{}},DH=g=>{const y=HV&&HV.P[CLI.k(g)];return y?y.D:{}},hoy=HER.iso(new Date()),caj=!con?[]:q.C.filter(c=>G.some(g=>g.c===c)).map(c=>{const K=G.filter(g=>g.c===c),X=K.flatMap(g=>g.X.map(x=>({f:x.f,n:g.n,v:D_(g)[x.f],hv:CLI.deH(DH(g),x.f)}))),L=X.filter(x=>x.v),R=X.filter(x=>!x.v&&(x.f>=hoy||!L.length)),H=R.filter(x=>x.hv).map(x=>({f:x.f,n:x.n,v:x.hv})),a=X[0].f,z=X[X.length-1].f;
+    let V=null,HV=null,mal='',malH='',fin=0;const dib=()=>{
+      const D_=g=>{const y=V&&V.P[CLI.k(g)];return y?y.D:{}},DH=g=>{const y=HV&&HV.P[CLI.k(g)];return y?y.D:{}},hoy=HER.iso(new Date()),caj=!con?[]:q.C.filter(c=>G.some(g=>g.c===c)).map(c=>{const K=G.filter(g=>g.c===c),X=K.flatMap(g=>g.X.map(x=>({f:x.f,n:g.n,v:D_(g)[x.f],hv:CLI.lejos([x])?CLI.deH(DH(g),x.f):null}))),L=X.filter(x=>x.v),R=X.filter(x=>!x.v&&(x.f>=hoy||!L.length)),H=R.filter(x=>x.hv).map(x=>({f:x.f,n:x.n,v:x.hv})),a=X[0].f,z=X[X.length-1].f;
         return h('section',{class:'box ccl'},h('h3',null,byCode[c].name),HER.nt('p',HER.largo(a,{day:'numeric',month:'long'})+(z!==a?' – '+HER.largo(z,{day:'numeric',month:'long'}):'')),
           L.length?h('div',{class:'cro'},h('span',{class:'rot v'},'Pronóstico')):null,L.length?CLI.tira(L):null,
           H.length?h('div',{class:'cro'},h('span',{class:'rot'},'Promedio histórico')):null,H.length?CLI.tiraH(H):null,
-          H.length?h('p',{class:'nota2'},'Es el promedio de esos días entre 2016 y 2025, no un pronóstico del día. La lluvia cuenta en cuántos de esos años cayeron al menos 1 mm.'):R.length&&!VJ.claude&&!malH?h('p',{class:'nota2',role:'status'},'Consultando el promedio histórico…'):null,
+          H.length?h('p',{class:'nota2'},'Es el promedio de esos días entre 2016 y 2025, no un pronóstico del día. La lluvia cuenta en cuántos de esos años cayeron al menos 1 mm.'):CLI.lejos(R)&&!VJ.claude&&!fin?h('p',{class:'nota2',role:'status'},'Consultando el promedio histórico…'):null,
           R.length?CLI.habitual(q.D[c],[...new Set(R.map(x=>+x.f.slice(5,7)-1))]):null,
           R.length?h('p',{class:'nota2',style:'margin-top:10px'},...[...new Set(R.map(x=>x.n))].flatMap((n,i)=>[i?' · ':'',h('span',null,n)])):null)});
       const est=con?[]:q.C.map(c=>h('section',{class:'box ccl'},h('h3',null,byCode[c].name),h('p',{class:'nota2'},'Es el clima editorial de la época, no un pronóstico del día.'),...q.D[c].est.map(e=>h('div',{class:'cha'},h('div',{class:'cro'},h('span',{class:'rot'},'Clima habitual'),h('span',null,e.m)),h('p',null,e.j[1])))));
@@ -4835,7 +4842,7 @@ const CLI={
     V=CLI.mem||store.get('pronostico',null);HV=CLI.hmem||store.get('clima-hist',null);dib();
     if(VJ.claude)return;
     /* pronóstico e histórico a la vez: uno no espera al otro */
-    await Promise.all([CLI.trae(pide,ya).then(x=>{V=x},e=>{mal=e&&e.status===429?2:1}),lejos.length?CLI.hist(lejos,ya).then(x=>{HV=x},e=>{malH=e&&e.status===429?2:1}):null]);
+    await Promise.all([CLI.trae(pide,ya).then(x=>{V=x},e=>{mal=e&&e.status===429?2:1}),lejos.length?CLI.hist(lejos).then(x=>{HV=x},e=>{malH=e&&e.status===429?2:1}):null]);fin=1;
     if(VIS.v==='clima'&&S.tab==='viaje'&&b.contains(cab))dib()}
 };
 
@@ -5913,7 +5920,7 @@ const PRE={
       suma=GAS.C.filter(c=>c!=='Vuelos').map(cat=>{const F=A.P.map(x=>x.F.find(y=>y.cat===cat));return{cat,v:F.reduce((a,x)=>a+x.v,0),g:F.reduce((a,x)=>a+x.g,0)}}),mio=Object.values(V.pp||{}).some(o=>Object.keys(o).length);
     b.replaceChildren(h('div',{class:'cab'},h('div',null,h('h3',{class:'sub'},'Presupuesto y gasto real'),h('p',{class:'m'},'Compara lo que pensabas gastar con lo que llevas anotado, por país y por categoría.')),HER.btn('Anotar un gasto',()=>{GAS.f={...GAS.f,...(PRE.c?{c:PRE.c}:{})};VIS.ver('gastos')})),
       h('div',{class:'chips',role:'group','aria-label':'País'},h('button',{class:'chip',type:'button','aria-pressed':!PRE.c,on:{click:()=>{PRE.c='';VIS.pinta()}}},'Todo el viaje'),...q.C.map(c=>h('button',{class:'chip',type:'button','aria-pressed':c===PRE.c,on:{click:()=>{PRE.c=c;VIS.pinta()}}},BAN.n(c)))),
-      h('div',{class:'gto prt '+cl},h('div',{class:'prv'},h('i',{'aria-hidden':'true'},{bien:'✓',ojo:'!',mal:'!'}[cl]||'·'),h('b',null,tx)),h('div',{class:'big'},GAS.fmt(X.g)),PRE.barra(X.g,X.b,curso?esp/X.b:0),h('div',{class:'m'},h('span',null,'De un presupuesto de '+GAS.fmt(X.b))),h('div',{class:'m'},h('span',null,'Presupuesto por día'),HER.nt('span',': '+GAS.fmt(X.b/Math.max(1,uno?X.n:T.n)))),h('div',{class:'m'},h('span',null,'Presupuesto por viajero'),HER.nt('span',': '+GAS.fmt(X.b/Math.max(1,PLAN.pers)))),curso?h('div',{class:'m'},h('span',null,'La marca es lo previsto a hoy: '+GAS.fmt(esp))):null,curso&&uno&&X.g?h('div',{class:'m'},h('span',null,'A este ritmo terminarías en '+GAS.fmt(X.g/X.el*X.n))):null,X.fe?null:h('div',{class:'m'},'Pon la fecha de partida en el plan para saber si vas al ritmo previsto.')),
+      h('div',{class:'gto prt '+cl},h('div',{class:'prv'},h('i',{'aria-hidden':'true'},{bien:'✓',ojo:'!',mal:'!'}[cl]||'·'),h('b',null,tx)),h('div',{class:'big'},GAS.fmt(X.g)),PRE.barra(X.g,X.b,curso?esp/X.b:0),h('div',{class:'m'},h('span',null,'De un presupuesto de '+GAS.fmt(X.b))),h('div',{class:'m'},h('span',null,'Presupuesto por día'),HER.nt('span',': '+GAS.fmt(X.b/Math.max(1,uno?X.n:T.n)))),h('div',{class:'m'},h('span',null,'Presupuesto por viajero'),HER.nt('span',': '+GAS.fmt(X.b/Math.max(1,PLAN.pers)))),uno?null:h('div',{class:'m'},A.vu.v?'Los dos montos incluyen vuelos e imprevistos.':'Los dos montos incluyen imprevistos. Los vuelos se suman cuando pongas su precio.'),curso?h('div',{class:'m'},h('span',null,'La marca es lo previsto a hoy: '+GAS.fmt(esp))):null,curso&&uno&&X.g?h('div',{class:'m'},h('span',null,'A este ritmo terminarías en '+GAS.fmt(X.g/X.el*X.n))):null,X.fe?null:h('div',{class:'m'},'Pon la fecha de partida en el plan para saber si vas al ritmo previsto.')),
       h('div',{class:'dosc'},h('div',{class:'box'},h('h3',null,'Por categoría'),...(uno?uno.F.filter(x=>x.v||x.g||x.cat==='Otros gastos').map(x=>fila(uno.c,x)):[...suma.filter(x=>x.v||x.g).map(x=>h('div',{class:'prf'},h('span',null,x.cat),PRE.barra(x.g,x.v),h('div',{class:'prn'},HER.nt('b',GAS.fmt(x.g)),HER.nt('span',' / '+GAS.fmt(x.v))),h('small',{class:x.g>x.v?'mal':null},x.g>x.v?'Te pasaste por '+GAS.fmt(x.g-x.v):'Quedan '+GAS.fmt(x.v-x.g)))),fila('*',A.vu),fila('*',A.im),A.ot?h('div',{class:'prf'},h('span',null,'Fuera del plan'),h('span'),h('div',{class:'prn'},HER.nt('b',GAS.fmt(A.ot))),h('small')):null])),
         h('div',null,h('div',{class:'box'},h('h3',null,'Por país'),...A.P.map(x=>{const[k,t]=PRE.juicio(x);return h('button',{type:'button',class:'prp',on:{click:()=>{PRE.c=x.c;VIS.pinta()}}},BAN.n(x.c),PRE.barra(x.g,x.b,x.fe&&x.el>0&&x.el<x.n?x.el/x.n:0),h('span',{class:'prn'},HER.nt('b',GAS.fmt(x.g)),HER.nt('span',' / '+GAS.fmt(x.b))),h('small',{class:k},t))})),
           h('p',{class:'nota2'},uno?'Escribe tu propio monto en cada categoría. Si lo borras, vuelve el de referencia.':'Elige un país para cambiar sus montos.'),h('p',{class:'nota2'},'El reparto de partida es una referencia sobre el gasto diario estimado: 40 % alojamiento, 27 % comida, 13 % transporte, 12 % entradas y 8 % compras.'),mio?HER.btn('Volver a los montos de referencia',()=>{const W=HER.lee('gastos'),a=JSON.stringify(W);W.pp={};HER.graba('gastos',W);VIS.pinta();HER.deshacer('Montos de referencia puestos',()=>{HER.graba('gastos',JSON.parse(a));VIS.pinta()})},'ghost sm'):null)))}
@@ -6160,8 +6167,8 @@ const RUD={
   km(a,b){return a&&b&&a.lat!=null&&b.lat!=null?kmd([a.lat,a.lng],[b.lat,b.lng]):null},
   largo:P=>{let s=0;for(let i=1;i<P.length;i++)s+=RUD.km(P[i-1],P[i])||0;return s},
   fkm:k=>k<1?Math.max(50,Math.round(k*20)*50)+' m':k.toLocaleString(IDM.loc,{maximumFractionDigits:k<10?1:0})+' km',
-  /* minutos aproximados en línea recta: a pie 4,6 km/h con un 25 % de desvío; en auto 32 km/h con un 30 % */
-  min(k,m){if(k==null)return'';if(m==='walking')return ' · ~'+Math.max(1,Math.round(k*1.25/4.6*60))+' min';if(m==='driving')return ' · ~'+Math.max(1,Math.round(k*1.3/32*60))+' min';return''},
+  /* minutos aproximados en línea recta: a pie 4,6 km/h con un 25 % de desvío; en auto 32 km/h con un 30 %. En tramos largos (12 km a pie, 60 en auto) no se estima */
+  min(k,m){const n=k==null?0:m==='walking'&&k<12?k*1.25/4.6:m==='driving'&&k<=60?k*1.3/32:0,t=Math.max(1,Math.round(n*60));return!n?'':' · ~'+(t<60?t+' min':Math.floor(t/60)+' h'+(t%60?' '+t%60+' min':''))},
   /* orden más corto sin mover la primera parada: exacto hasta 8, después por cercanía */
   corto(P){
     if(P.length<4||P.some(p=>p.lat==null))return null;let B=null,b=1e9;const D_=(a,z)=>RUD.km(a,z);
@@ -6184,7 +6191,7 @@ const RUD={
           !T.length?h('p',{class:'m'},'Elige otro punto de partida para armar la ruta.'):tr?h('p',{class:'nota2'},'En transporte público Google Maps calcula un tramo a la vez: abre cada uno con «Ver cómo llegar».'):h('div',{class:'links'},...T.map((t,i)=>h('a',{class:'btn'+(i?' ghost':''),href:t.u,target:'_blank',rel:'noopener'},T.length>1?'Abrir parte '+(i+1)+' en Google Maps':'Abrir en Google Maps'))),
           T.length>1&&!tr?h('p',{class:'nota2'},RUD.tel()?'En el teléfono Google Maps acepta hasta 5 puntos por ruta: por eso va en partes.':'Google Maps acepta hasta 11 puntos por ruta: por eso va en partes.'):'',
           h('p',{class:'nota2'},'Las distancias son en línea recta. El orden sugerido no es una ruta óptima: Google Maps te da el camino real, el tiempo y los horarios.'),
-          m==='walking'||m==='driving'?h('p',{class:'nota2'},'Los minutos son una estimación en línea recta, no el tiempo de Google Maps.'):'')};
+          N.some((p,i)=>i&&RUD.min(RUD.km(N[i-1],p),m))?h('p',{class:'nota2'},'Los minutos son una estimación en línea recta, no el tiempo de Google Maps.'):'')};
     const d=HAL.dia('Ruta del día '+(j+1),f?h('p',{class:'m'},h('span',null,byCode[c].name),HER.nt('span',' · '+HER.largo(f))):h('p',{class:'m'},byCode[c].name),h('div',{class:'ruf'},seg,h('label',{class:'field'},'Punto de partida',de),h2?h('label',{class:'trc'},h('input',{type:'checkbox',on:{change:e=>{vue=e.target.checked;pin()}}}),h('span',null,'Volver al alojamiento al final')):null),out);pin();return d},
   /* botón del itinerario por días y de Hoy */
   dia(c,d,j,f){const L=IT.dias(c,d)[j].map(id=>d.places.find(p=>p.id===id)),hor=AGE.lista(c,d,j).some(x=>x.p&&x.h);RUD.abre(c,j,f,hor?AGE.lista(c,d,j).filter(x=>x.p).map(x=>x.p):L,hor?null:ids=>{const a=IT.dias(c,d);a[j]=ids;IT.guarda(c,a);if(VIS.v==='plan')IT.pinta();else VIS.pinta()})},

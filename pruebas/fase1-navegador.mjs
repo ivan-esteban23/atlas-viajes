@@ -206,7 +206,7 @@ try {
     await new Promise(r=>setTimeout(r,300));
     const t=document.querySelector('dialog[open]')?.innerText||'';
     document.querySelector('dialog[open]')?.close();
-    return {ok:/~\\d+ min/.test(t) && t.includes('no el tiempo de Google Maps') && t.includes('no es una ruta óptima'), t:t.slice(0,500)};
+    return {ok:/~\\d+ (min|h)/.test(t) && t.includes('no el tiempo de Google Maps') && t.includes('no es una ruta óptima'), t:t.slice(0,500)};
   })()`);
   ok(ruta && ruta.ok, 'la ruta del día muestra minutos aproximados y no se llama óptima');
   if (!(ruta && ruta.ok)) console.log('ruta:', ruta);
