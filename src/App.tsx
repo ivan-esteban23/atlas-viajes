@@ -1,5 +1,8 @@
-import { Aviso, Buscador, DocumentoImpreso, Ficha, MenuMas } from './componentes/Capas';
+import { Alerta } from './componentes/Alerta';
+import { Banda } from './componentes/Banda';
+import { Buscador } from './componentes/Buscador';
 import { Cabecera } from './componentes/Cabecera';
+import { Aviso, DocumentoImpreso, Ficha } from './componentes/Capas';
 import { Comer } from './componentes/Comer';
 import { Confirmar } from './componentes/Confirmar';
 import { Costos } from './componentes/Costos';
@@ -8,6 +11,7 @@ import { Dormir } from './componentes/Dormir';
 import { Explorar } from './componentes/Explorar';
 import { MiViaje } from './componentes/MiViaje';
 import { Mundo } from './componentes/Mundo';
+import { BarraInferior, MenuMas } from './componentes/Navegacion';
 import { Pie } from './componentes/Pie';
 import { Portada } from './componentes/Portada';
 import { Rankings } from './componentes/Rankings';
@@ -20,9 +24,9 @@ export function App() {
       <Cabecera />
       <Portada />
       <div id="historia" hidden />
-      <section className="banda" id="banda" hidden />
+      <Banda />
       <main className="wrap">
-        <div className="alertbox" id="alertBox" hidden />
+        <Alerta />
         <Confirmar />
         <Mundo />
         <Explorar />
@@ -35,7 +39,7 @@ export function App() {
         <MiViaje />
       </main>
       <Pie />
-      <nav className="bottom" id="bottom" aria-label="Secciones" />
+      <BarraInferior />
       <MenuMas />
       <Ficha />
       <Buscador />

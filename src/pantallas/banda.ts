@@ -1,9 +1,9 @@
 import { ph } from '../nucleo/datos-pais';
-import { $, h } from '../nucleo/dom';
+import { $ } from '../nucleo/dom';
 import { D, LVN, PL, S } from '../nucleo/estado';
 import { mejorEpoca } from '../nucleo/meses';
 import { MON, clp, usd } from '../nucleo/moneda';
-import { openSheet } from './ficha';
+import { actualiza } from '../nucleo/vista';
 
 /* banda de color con foto: abre cada pestaña del país */
 export const BCAT={ruta:/Cultura|Ciudad|Pueblo/,comer:/Mercado|Ciudad|Pueblo|Cultura/,dormir:/Onsen|Termas|Playa|Isla|Pueblo/,cuando:/Bosque|Naturaleza|Montaña|Parque/,costos:/Castillo|Museo|Cultura|Ciudad/};
@@ -12,6 +12,9 @@ export function fotosBanda(){
   const P=PL.filter(p=>ph(p)&&p.photo!==D.meta.heroKey),used=new Set(),o={};
   for(const t in BCAT){let p;for(const w of BCAT[t].source.split('|')){p=P.find(x=>!used.has(x.id)&&x.cat.includes(w));if(p)break}p=p||P.find(x=>!used.has(x.id))||P[0]||PL.find(ph);if(p)used.add(p.id);o[t]=p}
   return o}
+
+/* lo que muestra la banda: lo pinta componentes/Banda.tsx */
+export let datosBanda: null|{titulo:string;texto:string;cifras:[string,string][];lugar:any;foto:any}=null;
 
 export function renderBanda(){
   const b=$('banda'),t=S.tab;if(!BCAT[t]||!D){b.hidden=true;return}
@@ -23,6 +26,5 @@ export function renderBanda(){
   if(t==='cuando'){const [m,s]=mejorEpoca();T='Cuándo ir a '+N;L='El clima de cada estación, los papeles para entrar y lo que conviene saber antes de viajar.';F=[[m,s]]}
   if(t==='costos'){T='Presupuesto para '+N;L='Cambia los días, las personas o el tipo de cambio y el total se actualiza solo.';F=[[k(per),'por persona al día'],[usd(per),'nivel '+LVN[S.lv]]]}
   const p=fotosBanda()[t],f=p&&ph(p);
-  b.hidden=false;b.replaceChildren(h('div',{class:'bt'},h('h2',null,T),h('p',null,L),h('dl',null,...F.filter(Boolean).map(([a,c])=>h('div',null,h('dd',null,a),h('dt',null,c))))),
-    f?h('button',{class:'bf',style:`background-image:url("${f.f}")`,'aria-label':'Abrir '+p.n,on:{click:()=>openSheet(p.id)}},h('span',null,p.n)):null);
+  datosBanda={titulo:T,texto:L,cifras:F.filter(Boolean),lugar:p,foto:f};b.hidden=false;actualiza('banda');
 }

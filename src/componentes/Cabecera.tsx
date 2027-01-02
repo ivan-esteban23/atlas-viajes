@@ -1,9 +1,11 @@
+import { Secciones } from './Navegacion';
+
 /* Barra de arriba: logo, secciones, país, nivel, idioma, lupa y modo */
 export function Cabecera() {
   return (
     <header className="top"><div className="wrap">
     <div className="logo"><img className="lg" alt="" src="./icono.svg" />Atlas<small>DE VIAJES</small></div>
-    <nav className="nav" id="nav" aria-label="Secciones"></nav>
+    <Secciones />
     <div className="ctrl">
       <button className="pillsel" id="cBtn" aria-haspopup="dialog" aria-label="Buscar país o lugar"><span id="cBtxt"></span><svg viewBox="0 0 24 24" className="ic" style={{ width: '15px', height: '15px' }} aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></button><select id="cSel" hidden aria-hidden="true"></select>
       <select className="pillsel" id="lvSel" aria-label="Nivel de presupuesto"><option value="0">Low</option><option value="1">Mid</option><option value="2">Luxury</option></select>

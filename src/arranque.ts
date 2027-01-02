@@ -10,7 +10,7 @@ import { iniciarViajeVacio } from './pantallas/mi-viaje';
 import { iniciarFixData, iniciarSetCountry } from './nucleo/datos-pais';
 import { iniciarPLAN } from './nucleo/plan';
 import { iniciarGp, iniciarGpRender } from './pantallas/buscador';
-import { iniciarPendItems, iniciarOpenConf } from './pantallas/confirmar';
+import { iniciarOpenConf } from './pantallas/confirmar';
 import { iniciarREGS } from './datos/paises';
 import { iniciarBuildViajar } from './viaje/preparar';
 import { iniciarMOV } from './animaciones/movimiento';
@@ -99,7 +99,6 @@ export function arrancar() {
   iniciarPLAN();
   iniciarGp();
   iniciarGpRender();
-  iniciarPendItems();
   iniciarOpenConf();
   iniciarREGS();
   iniciarSetCountry();

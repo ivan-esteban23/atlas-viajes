@@ -55,7 +55,7 @@ export async function setCountry(c){
 /* lo que se pone en marcha al abrir la página; el orden lo lleva arranque.ts */
 export function iniciarSetCountry() {
 $('cSel').onchange=e=>setCountry(e.target.value);
-IDM.alCambiar=()=>{oriPon(IDM.casa||IDM.l);MON.pinta();closeSheet();buildNav();$('cfC').replaceChildren();POR.lv=null;renderAll();renderCostos();go(S.tab,true);document.title=IDM.titulo(S.c);if(GLO.G)GLO.G.pide();if(VUE.e&&S.tab==='explorar')VUE.entra()};
+IDM.alCambiar=()=>{oriPon(IDM.casa||IDM.l);MON.pinta();closeSheet();buildNav();POR.lv=null;renderAll();renderCostos();go(S.tab,true);document.title=IDM.titulo(S.c);if(GLO.G)GLO.G.pide();if(VUE.e&&S.tab==='explorar')VUE.entra()};
 (async()=>{await IDM.inicia(MAN);oriPon(IDM.casa||IDM.l);MON.pinta();if(!MAN.some(m=>m.code===S.c))S.c='JP';try{await load(S.c).catch(async e=>{const o=store.get('offline',null);if(!o||!o.codes.length)throw e;await load(o.codes[0]);toast('Sin conexión: se abrió '+D.meta.name)})}catch(e){document.querySelector('main').prepend(h('div',{class:'empty'},'No se pudieron cargar los datos del país.'));return}
   buildNav();initMap();buildMapBase();renderAll();renderCostos();document.title=IDM.titulo(S.c);{const a=location.hash.slice(1).split('/');if(a[0]==='rankings'&&RKT.some(x=>x[0]===a[1]))RK.t=a[1];go(a[0]||'explorar',true)}})();
 }

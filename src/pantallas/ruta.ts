@@ -1,12 +1,7 @@
-import { setLv } from '../nucleo/apariencia';
 import { NEAR, ph } from '../nucleo/datos-pais';
-import { $, h } from '../nucleo/dom';
-import { maps } from '../nucleo/enlaces';
-import { D, LVN, PL, S } from '../nucleo/estado';
-import { clp, usd } from '../nucleo/moneda';
-import { ic } from '../nucleo/piezas';
+import { D, PL, S } from '../nucleo/estado';
 import { norm } from '../nucleo/texto';
-import { openSheet } from './ficha';
+import { actualiza } from '../nucleo/vista';
 
 /* foto de cada día de la ruta: un lugar nombrado ese día o, si no, uno de la misma ciudad */
 export const FR_NO=['US|Nueva York|Barrio Francés','UZ|Tashkent|Gur-e-Amir','MY|Ipoh|George Town','CN|Yangshuo|Terrazas de Yuanyang','PT|Óbidos|Oporto','CH|Interlaken|Tren panorámico Bernina','NO|Oslo|Fiordo de Geiranger','DK|Odense|Legoland','RU|Moscú|Kremlin de Kazán','CA|Montreal|Vieux-Québec','CA|Montreal|Stanley Park','RU|San Petersburgo|Kremlin de Kazán','MX|Monte Albán|Ruinas y playas de Tulum','PF|Moorea|Monte Otemanu','ZA|Kruger|Cabo de Buena','TO|Fafa|Archipiélago de Vava','AG|Interior|Betty','GL|Nuuk|Fiordo helado','BS|Nassau|Pink Sands','TN|Sur|Oasis de montaña'].map(x=>x.split('|'));
@@ -21,17 +16,8 @@ export function fotosRuta(){const used=new Set(),W=/^(de|del|la|las|los|el|parqu
 
 export function ciudades(){const o=[];D.itin.forEach((d,i)=>{const l=o[o.length-1];if(l&&l.c===d.c)l.d.push(i);else o.push({c:d.c,d:[i]})});return o}
 
-/* ruta */
-export function nivelCards(fn){return h('div',{class:'nv3',role:'group','aria-label':'Nivel de presupuesto'},...LVN.map((l,i)=>h('button',{'aria-pressed':S.lv===i,on:{click:()=>setLv(i)}},h('span',{class:'nl'},l),h('strong',null,clp(D.dia[i])),h('small',null,'por persona al día, '+usd(D.dia[i])),...(fn?fn(i):[]))))}
-
-export function renderRuta(){
-  const per=D.dia[S.lv],n=D.itin.length,G=ciudades(),FT=fotosRuta();
-  $('rutaRes').replaceChildren(nivelCards(i=>[h('span',{class:'nd'},ic('dormir'),D.hotel[i]),h('span',{class:'nd'},ic('comer'),D.comer[i])]),
-    h('p',{class:'nota'},'En pareja, los '+n+' días suman '+clp(per*n*2)+' entre los dos. Viajando solo, '+clp((per+D.solo[S.lv])*n)+'. No incluye vuelos largos. Son estimaciones.'),
-    ...G.length>1?[h('div',{class:'tira','aria-label':'Paradas de la ruta'},...G.map((g,i)=>h('button',{style:'flex-grow:'+g.d.length,on:{click:()=>$('par'+i).scrollIntoView({behavior:'smooth',block:'start'})}},h('b',null,g.c),h('small',null,g.d.length+(g.d.length===1?' día':' días')))))]:[]);
-  $('tl').replaceChildren(...G.map((g,i)=>h('section',{class:'par',id:'par'+i},h('div',{class:'pt'},h('h3',null,g.c),h('p',null,g.d.length===1?'Día '+(g.d[0]+1):'Días '+(g.d[0]+1)+' a '+(g.d[g.d.length-1]+1))),
-    h('div',{class:'pd'},...g.d.map(j=>{const d=D.itin[j],f=FT[j];return h('article',{class:'day'+(f?' f':'')},h('div',{class:'n','aria-hidden':'true'},String(j+1)),h('div',{class:'b'},h('p',null,d.t),h('div',{class:'pl'},...d.q.map(s=>h('a',{href:maps(s),target:'_blank',rel:'noopener'},(D.places.find(p=>p.q===s)||{n:s}).n)))),f?h('button',{class:'dph','aria-label':'Abrir '+f.n,style:'background-image:url("'+ph(f).f+'")',on:{click:()=>openSheet(f.id)}},h('span',null,f.n)):null)})))));
-}
+/* la pinta componentes/Ruta.tsx */
+export function renderRuta(){actualiza('ruta')}
 
 /* paradas del itinerario con coordenadas: ciudad de N.json o, si falta, un lugar guardado de esa ciudad */
 /* ciudades del itinerario que no son lugar guardado ni zona de hotel (centro de la ciudad, aproximado) */

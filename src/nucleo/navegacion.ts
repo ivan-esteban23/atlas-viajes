@@ -3,10 +3,10 @@ import { MAN } from '../datos/paises';
 import { fitMap } from '../mapas/mapa-pais';
 import { regCol } from './apariencia';
 import { setCountry } from './datos-pais';
-import { $, h } from './dom';
+import { $ } from './dom';
 import { D, S } from './estado';
 import { IDM } from './idiomas';
-import { ic } from './piezas';
+import { actualiza } from './vista';
 import { renderBanda } from '../pantallas/banda';
 import { gp, gpClose } from '../pantallas/buscador';
 import { renderComer } from '../pantallas/comer';
@@ -28,12 +28,8 @@ export const TABS=[['mundo','Mundo','◍'],['explorar','Explorar','◎'],['ruta'
 /* navegación: en el celular, cuatro pestañas y «Más» */
 export const BAR=['mundo','explorar','ruta','viaje'];
 
-export function buildNav(){
-  $('nav').replaceChildren(...TABS.filter(t=>t[0]!=='confirmar').map(([k,l])=>h('button',{'data-k':k,on:{click:()=>go(k)}},l)));
-  const T=Object.fromEntries(TABS.map(t=>[t[0],t[1]]));
-  $('bottom').replaceChildren(...BAR.map(k=>h('button',{'data-k':k,on:{click:()=>{masClose();go(k)}}},ic(k),T[k])),h('button',{id:'masB','aria-expanded':'false','aria-controls':'mas',on:{click:()=>$('mas').hidden?masOpen():masClose()}},ic('mas'),'Más'));
-  $('mas').replaceChildren(...TABS.filter(t=>!BAR.includes(t[0])).map(([k,l])=>h('button',{'data-k':k,on:{click:()=>{masClose();go(k)}}},ic(k),l)));
-}
+/* las pinta componentes/Navegacion.tsx; go() marca la que está abierta */
+export function buildNav(){actualiza('navegacion')}
 
 export let masOpen=function(){$('mas').hidden=false;$('masB').setAttribute('aria-expanded','true')};
 
