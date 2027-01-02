@@ -1,0 +1,52 @@
+/* Sistema de diseño del Atlas: un solo lugar para letras, espacios, radios, sombras y movimiento.
+   Los colores (--bg, --card, --ink, --mut, --line, --ac…) ya existen en base.css y cambian solos en claro y oscuro:
+   aquí solo se suman los que faltaban y se les da nombre a los valores que se repetían. Usa estos nombres en lo nuevo. */
+:root {
+  /* letras */
+  --font-ui: -apple-system, Inter, 'Segoe UI', Roboto, sans-serif;
+  --fs-xs: 12.5px;
+  --fs-sm: 14px;
+  --fs-md: 16px;
+  --fs-lg: 19px;
+  --fs-xl: clamp(24px, 2.6vw, 30px);
+  --fs-2xl: clamp(34px, 5vw, 56px);
+  --fs-hero: clamp(42px, 8vw, 92px);
+  --lh-tight: 1.08;
+  --lh-body: 1.5;
+  --ls-tight: -0.03em;
+
+  /* espacios: escala de 4 px */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 72px;
+
+  /* formas */
+  --rad-sm: 12px;
+  --rad-md: 20px;
+  --rad-lg: 28px;
+  --rad-pill: 99px;
+  --tap: 44px; /* alto mínimo de lo que se toca con el dedo */
+
+  /* color de apoyo */
+  --ac-soft: color-mix(in srgb, var(--ac) 14%, var(--bg));
+  --on-foto: #fff;
+  --on-foto-2: rgb(255 255 255 / 0.82);
+  --vidrio-foto: rgb(255 255 255 / 0.16);
+  --vidrio-foto-borde: rgb(255 255 255 / 0.28);
+
+  /* sombras */
+  --sh-1: 0 1px 2px rgb(0 0 0 / 0.08), 0 2px 8px rgb(0 0 0 / 0.06);
+  --sh-2: 0 8px 30px rgb(0 0 0 / 0.16);
+  --sh-3: 0 24px 60px rgb(0 0 0 / 0.28);
+
+  /* movimiento */
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-1: 0.18s;
+  --dur-2: 0.32s;
+  --dur-3: 0.6s;
+}

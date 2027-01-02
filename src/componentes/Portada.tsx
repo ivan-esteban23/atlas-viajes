@@ -4,6 +4,7 @@ import { Caja, useVista } from '../nucleo/vista';
 import { cifrasPortada } from '../pantallas/portada';
 import { PorConfirmar } from './Confirmar';
 import { Enlace } from './piezas';
+import { ResumenPais } from './ResumenPais';
 
 /* Portada del país. El nombre, la frase y la foto de fondo los pone pantallas/portada.ts, que los mide y los anima */
 export function Portada() {
@@ -26,6 +27,7 @@ export function Portada() {
           </a>
           <PorConfirmar id="cfBadge" clase="cfbadge" />
         </div>
+        <ResumenPais />
         <Caja vista="portada" como="dl" className="key" id="stats">
           {cifrasPortada.map(([que, valor, nota]) => (
             <div key={que}>
