@@ -1,11 +1,16 @@
-# Arma el zip del sitio SOLO con lo que hay dentro de "sitio" (sin instrucciones ni contexto).
+# Construye el Atlas y arma el zip SOLO con el resultado ("dist"), sin codigo, instrucciones ni contexto. Necesita Node.js 22 o mas nuevo.
 # Usa barras normales (/) en las rutas del zip: Compress-Archive de Windows PowerShell 5.1 pone "\" y Cloudflare podria no entenderlas.
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $raiz = Split-Path -Parent $MyInvocation.MyCommand.Path
-$sitio = (Resolve-Path (Join-Path $raiz 'sitio')).Path
-if (-not (Test-Path (Join-Path $sitio 'index.html'))) { throw 'No encuentro sitio\index.html' }
+Push-Location $raiz
+try {
+  if (-not (Test-Path 'node_modules')) { npm ci; if ($LASTEXITCODE) { throw 'npm ci fallo' } }
+  npm run build; if ($LASTEXITCODE) { throw 'La construccion fallo' }
+} finally { Pop-Location }
+$sitio = (Resolve-Path (Join-Path $raiz 'dist')).Path
+if (-not (Test-Path (Join-Path $sitio 'index.html'))) { throw 'No encuentro dist\index.html' }
 $sello = Get-Date -Format 'yyyyMMdd-HHmm'
 $zip = Join-Path $raiz "atlas-sitio-$sello.zip"
 $z = [System.IO.Compression.ZipFile]::Open($zip, 'Create')

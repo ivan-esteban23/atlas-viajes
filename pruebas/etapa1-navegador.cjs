@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Fase 2, etapa 1: visas, inglés y tablet. Uso: node pruebas/etapa1-navegador.cjs (con sitio/ servido en ATLAS_URL) */
+/* Fase 2, etapa 1: visas, inglés y tablet. Uso: node pruebas/etapa1-navegador.cjs (con el Atlas servido en ATLAS_URL; ver pruebas/LEEME.md) */
 const {chromium} = require('playwright');
 const URL0 = process.env.ATLAS_URL || 'http://127.0.0.1:8000';
 let mal = 0; const ok = (c, m) => { console.log((c ? 'ok  ' : 'MAL ') + m); if (!c) mal++; };

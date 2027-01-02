@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atlas de Viajes</title>
+<meta name="claude:search" content="Guía de viajes personal con 152 destinos, 2.112 lugares, ocho rankings, la Antártida y 226 funciones. Lugares con foto y mapa, itinerarios, alojamientos, restaurantes y presupuesto en pesos chilenos. Diseño limpio inspirado en los principios de Apple, claro y oscuro.">
+<meta name="description" content="152 destinos con mapa, lugares, hoteles, restaurantes, itinerario, mejor época y presupuesto en pesos chilenos.">
+<link rel="icon" href="./icono.svg">
+<link rel="apple-touch-icon" href="icono.png">
+<meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0c0b" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Atlas de Viajes">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="Atlas de Viajes">
+<meta property="og:description" content="152 destinos con mapa, lugares, hoteles, restaurantes, itinerario, mejor época y presupuesto en pesos chilenos.">
+<meta property="og:image" content="https://atlas-viajes.ivanestebang46.workers.dev/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="/src/estilos/base.css">
+<link rel="stylesheet" href="/src/estilos/idiomas.css">
+<link rel="stylesheet" href="/src/estilos/viajar.css">
+</head>
+<body>
+<script>
+/* elección propia sobre las animaciones: 'si' o 'no' manda sobre el ajuste del equipo; sin elección, manda el equipo */
+(function(){var q='(prefers-reduced-motion:reduce)',nat=window.matchMedia.bind(window),v=null;try{v=JSON.parse(localStorage.getItem('atlas-mov'))}catch(_){}
+if(v!=='si'&&v!=='no')v=null;window.ATMOV={v:v,equipo:function(){return nat(q).matches}};if(!v)return;
+var f=function(t){t=t.replace(/\s/g,'');return t===q?(v==='no'?'all':'not all'):t==='(prefers-reduced-motion:no-preference)'?(v==='si'?'all':'not all'):v==='si'&&t==='(prefers-reduced-transparency:reduce)'?'not all':null};
+window.matchMedia=function(t){return nat(f(String(t))||t)};
+(function anda(L){for(var i=0;i<L.length;i++){var r=L[i],m=r.media&&f(r.media.mediaText);if(m)r.media.mediaText=m;if(r.cssRules)anda(r.cssRules)}})([].slice.call(document.styleSheets).map(function(s){try{return{cssRules:s.cssRules}}catch(_){return{}}}))})();
+</script>
+<div class="ini" id="ini" hidden aria-hidden="true"><div class="ibg"></div><b>Atlas</b></div>
+<script>
+/* antes de pintar nada: el código para vincular sale de la dirección; modo guardado y, una vez por visita, la apertura */
+(function(){function v(e){if(!/^#vincular=/.test(location.hash))return;try{window.atlasVinc=decodeURIComponent(location.hash)}catch(_){window.atlasVinc=location.hash}history.replaceState(null,'',location.pathname+location.search+'#viaje');if(e){e.stopImmediatePropagation();if(window.NUB)NUB.llega()}}v();addEventListener('hashchange',v)})();
+(function(){var e=document.getElementById('ini'),r=document.documentElement;
+try{var m=localStorage.getItem('atlas-modo');if(m?m==='"claro"':matchMedia('(prefers-color-scheme: light)').matches)r.dataset.modo='claro'}catch(_){}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches||!/^#?(mundo|explorar)?$/.test(location.hash))return;
+try{if(sessionStorage.getItem('atlas-ini'))return;sessionStorage.setItem('atlas-ini','1')}catch(_){}
+e.hidden=false})();
+</script>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

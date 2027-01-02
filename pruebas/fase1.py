@@ -4,7 +4,7 @@ import json, re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HTML = (ROOT / "sitio" / "index.html").read_text()
+from codigo import CODIGO as HTML, esta
 LEN = json.loads((ROOT / "sitio" / "data" / "L-en.json").read_text())
 KEYS = {a.split("@@")[0] for a, _ in LEN}
 fail = 0
@@ -56,22 +56,22 @@ ok(not re.fullmatch(r"https://[^\s]+", "http://ejemplo.cl"), "http rechazado")
 ok(not re.fullmatch(r"https://[^\s]+", "javascript:alert(1)"), "javascript rechazado")
 
 # El código real sigue usando las mismas reglas
-ok("function" not in HTML or "num(s){s=String(s).trim()" in HTML, "GAS.num sigue en el sitio")
-ok("open.er-api.com/v6/latest/USD" in HTML, "sigue el proveedor de cambio actual")
-ok("api.open-meteo.com/v1/forecast" in HTML, "sigue Open-Meteo para el pronóstico")
-ok("archive-api.open-meteo.com/v1/archive" in HTML, "Open-Meteo histórico para fechas lejanas")
-ok("wind_speed_10m_max" in HTML, "el pronóstico pide viento")
-ok("start_date=2016-01-01&end_date=2025-12-31" in HTML, "el histórico pide un rango fijo de años pasados")
+ok(esta("num(s) { s = String(s).trim()"), "GAS.num sigue en el sitio")
+ok(esta("open.er-api.com/v6/latest/USD"), "sigue el proveedor de cambio actual")
+ok(esta("api.open-meteo.com/v1/forecast"), "sigue Open-Meteo para el pronóstico")
+ok(esta("archive-api.open-meteo.com/v1/archive"), "Open-Meteo histórico para fechas lejanas")
+ok(esta("wind_speed_10m_max"), "el pronóstico pide viento")
+ok(esta("start_date=2016-01-01&end_date=2025-12-31"), "el histórico pide un rango fijo de años pasados")
 ok("maplibre" not in HTML.lower() and "osrm" not in HTML.lower(), "sin MapLibre ni OSRM")
-ok("Sugerir un orden más corto" in HTML, "el orden se llama sugerido")
-ok("no es una ruta óptima" in HTML, "no se afirma ruta óptima")
-ok("Es un estimado, todavía no lo pagué" in HTML, "gasto estimado o pagado")
-ok("...GAS.fx(g)" in HTML, "cada gasto guarda la fecha del cambio")
-ok("D0=es.checked?V.E:V.L" in HTML, "lo estimado va aparte de lo gastado")
-ok("Añadir a un día" in HTML, "desde la ficha se puede añadir a un día")
-ok("Copiar esta lista a otro viaje" in HTML, "la lista de equipaje se copia a otro viaje")
+ok(esta("Sugerir un orden más corto"), "el orden se llama sugerido")
+ok(esta("no es una ruta óptima"), "no se afirma ruta óptima")
+ok(esta("Es un estimado, todavía no lo pagué"), "gasto estimado o pagado")
+ok(esta("...GAS.fx(g)"), "cada gasto guarda la fecha del cambio")
+ok(esta("D0=es.checked?V.E:V.L"), "lo estimado va aparte de lo gastado")
+ok(esta("Añadir a un día"), "desde la ficha se puede añadir a un día")
+ok(esta("Copiar esta lista a otro viaje"), "la lista de equipaje se copia a otro viaje")
 ok(HTML.count("No hay cuentas ni sincronización en vivo") >= 2, "compartir no finge sincronización")
-ok("const ACMF=" in HTML and "const ANAD=" in HTML, "animaciones y alta a un día")
+ok("const ACMF" in HTML and "const ANAD" in HTML, "animaciones y alta a un día")
 ok(HTML.count("226 funciones") >= 1, "el recuento de funciones no se infló en el HTML")
 
 need = [
@@ -120,10 +120,10 @@ prom = clima_prom({
     "precipitation_sum": [0.2, 4.0, 1.0],
 })
 ok(prom["03-10"] == [12, 2, 2, 3], "promedio histórico de un mismo día")
-ok("prom(d){" in HTML and "precipitation_sum" in HTML, "el sitio calcula el promedio histórico")
-ok("no un pronóstico del día" in HTML, "el promedio histórico no se presenta como pronóstico")
-ok("Presupuesto por día" in HTML and "Presupuesto por viajero" in HTML, "el presupuesto muestra día y viajero")
-ok("Sin códigos de confirmación" in HTML, "el PDF no lleva códigos de reserva")
+ok(esta("prom(d){") and esta("precipitation_sum"), "el sitio calcula el promedio histórico")
+ok(esta("no un pronóstico del día"), "el promedio histórico no se presenta como pronóstico")
+ok(esta("Presupuesto por día") and esta("Presupuesto por viajero"), "el presupuesto muestra día y viajero")
+ok(esta("Sin códigos de confirmación"), "el PDF no lleva códigos de reserva")
 
 # Sintaxis del JavaScript
 scripts = re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", HTML, re.S)

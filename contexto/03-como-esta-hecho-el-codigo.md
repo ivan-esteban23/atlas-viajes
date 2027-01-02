@@ -1,10 +1,24 @@
 # Cómo está hecho el código y cómo probarlo
 
-La carpeta `sitio/` es la raíz del sitio. Para probar: `cd sitio` y `python -m http.server 8000`, luego abre http://localhost:8000/?l=es#viaje
+Desde enero de 2027 el Atlas está hecho con React y TypeScript (antes era un solo `index.html`). Para probar: `npm ci` la primera vez y `npm run dev`; luego abre la dirección que aparece con `?l=es#viaje`.
 
 ## 9. Cómo está hecho el código
 
-JavaScript puro, sin dependencias ni compilación. Haz cambios pequeños sobre `index.html`, con comentarios en español, copiando el patrón de una función parecida. Busca por texto, por ejemplo `const NRD=` (nota rápida, corta y completa) o `const AVI=`.
+Cambios pequeños en `src/`, con comentarios en español, copiando el patrón de una función parecida. Cada función de viaje tiene su archivo en `src/funciones/`, por ejemplo `nota-rapida.ts` (`NRD`, corta y completa).
+
+**Dónde está cada cosa:**
+
+- `src/main.tsx` monta React y `src/arranque.ts` enciende lo demás. El orden de `arranque.ts` importa: no lo cambies.
+- `src/componentes/` tiene las pantallas en React (Explorar, Ruta, Dormir, Comer, Costos, Cuándo, Llegada, Mundo, Por confirmar, cabecera, menús y portada). `App.tsx` las une.
+- `src/pantallas/` tiene el `renderX()` de cada pantalla. Llama a `actualiza('vista')`, que vuelve a dibujar el componente. Para refrescar una pantalla usa su `renderX()`, porque las animaciones se enganchan ahí.
+- La ficha de un lugar, el interior de Rankings y de Mi viaje, las ventanas de las 226 funciones, los mapas y las animaciones todavía arman su contenido con `h()` en TypeScript, dentro de un espacio que React les deja.
+- `src/nucleo/` tiene lo común: estado, guardado, idiomas, moneda y datos.
+
+**Al tocar un componente de React:**
+
+- Las animaciones cambian el contenido de las pantallas por fuera de React. Por eso esas partes van dentro de `<Caja vista="…">`, que las vuelve a crear en cada actualización. No la quites.
+- La traducción busca cada texto completo. Escribe `{`Hay ${n} lugares`}` en un solo texto, no `Hay {n} lugares`, que React separa en tres.
+- No cambies los `id` ni las clases: los usan los estilos, las animaciones y las funciones.
 
 **Piezas que vas a usar:**
 
@@ -17,9 +31,9 @@ JavaScript puro, sin dependencias ni compilación. Haz cambios pequeños sobre `
 
 **Para sumar una función:**
 
-1. Crea su objeto con `abre()`, antes de `const ORG=`.
-2. Regístrala en `ORG.N`: `['', 'Nombre', 'Para qué sirve', 'emoji', 'palabras para buscar', () => OBJ.abre()]`.
-3. Ponla por su nombre en **un solo** tema de `ORG.T`. Si falta, la consola dice «sin tema». El total debe pasar de 161 a **171**.
+1. Crea su archivo en `src/funciones/`, que exporta el objeto con `abre()`, e impórtalo donde lo registres.
+2. Regístrala en `ORG.N` (`src/viaje/organizador.ts`): `['', 'Nombre', 'Para qué sirve', 'emoji', 'palabras para buscar', () => OBJ.abre()]`.
+3. Ponla por su nombre en **un solo** tema de `ORG.T`. Si falta, la consola dice «sin tema». El total actual es 226: debe subir en una por cada función nueva.
 4. Si guarda datos solo del equipo, agrega su clave completa (`'atlas-…'`) con `VJ.propias.push(...)`. Usa una clave nueva: `atlas-manana`, por ejemplo, ya está ocupada.
 5. Si puede avisar sola, dale un método `aviso(X)`, súmala con `AVI.M.push(OBJ)` y agrégala a la lista de fuentes de `AVI`, donde están `UMB` y `GDI`. Si tiene hora, súmala también a `NTF.agenda`.
 
@@ -33,7 +47,7 @@ JavaScript puro, sin dependencias ni compilación. Haz cambios pequeños sobre `
 
 - La copia cifrada entre equipos (`NUB`, formato v:5) y los avisos con el Atlas cerrado (`CIE`), que hablan con el Worker de Iván.
 - El respaldo, el enlace y el QR para compartir: lo guardado antes debe seguir abriendo.
-- `sw.js`. Cámbialo solo si es imprescindible y avísalo.
+- `servicio/sw.js`. Cámbialo solo si es imprescindible y avísalo.
 - Si creas un archivo común en `data/`, súmalo a `VJ.archivos()` para que funcione sin internet.
 
 
@@ -42,7 +56,7 @@ JavaScript puro, sin dependencias ni compilación. Haz cambios pequeños sobre `
 - Cada función nueva: abrir, usar, guardar, recargar y borrar; también sin viaje, sin fecha de partida y con datos guardados dañados.
 - Cada animación: encendida, apagada con el botón de la página y con «reducir movimiento» del equipo.
 - Anchos de 390 y 1366 px, claro y oscuro, español e inglés. Sin desborde horizontal ni textos en español dentro del inglés.
-- Sin errores en la consola, al menos cuatro de las funciones antiguas funcionando, y `FUN.todas().length` igual a 171.
+- Sin errores en la consola, al menos cuatro de las funciones antiguas funcionando, y `FUN.todas().length` igual al total esperado (226 hoy).
 - Si tocas vuelos, calendario o Notion, vuelve a probar: solo ida, ida y vuelta, un país sin aeropuerto propio, y que el ZIP abra en otro programa.
 - Lo que no puedas ejecutar, dilo. No escribas «probado» si no lo probaste.
 

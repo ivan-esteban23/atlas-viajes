@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
-# Arma atlas-sitio-NUEVO.zip SOLO con lo que hay dentro de sitio/ (index.html en la raíz del zip).
+# Construye el Atlas y arma atlas-sitio-FECHA.zip SOLO con el resultado (dist/, con index.html en la raíz del zip).
 set -euo pipefail
-cd "$(dirname "$0")/sitio"
-[ -f index.html ] || { echo "No encuentro sitio/index.html" >&2; exit 1; }
-out="../atlas-sitio-$(date +%Y%m%d-%H%M).zip"
-zip -qr -X "$out" .
+cd "$(dirname "$0")"
+command -v npm >/dev/null || { echo "Falta Node.js (versión 22 o más nueva): https://nodejs.org" >&2; exit 1; }
+[ -d node_modules ] || npm ci
+npm run build
+out="$PWD/atlas-sitio-$(date +%Y%m%d-%H%M).zip"
+(cd dist && zip -qr -X "$out" .)
 echo "Listo: $out"
+echo "Súbelo a Cloudflare (Workers > tu sitio > New deployment)."

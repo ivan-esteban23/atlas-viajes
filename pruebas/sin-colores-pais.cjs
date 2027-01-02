@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Sin colores por país: claro y oscuro de siempre, sin franja ni TEM.
-   Uso: node pruebas/sin-colores-pais.cjs (con sitio/ servido en ATLAS_URL) */
+   Uso: node pruebas/sin-colores-pais.cjs (con el Atlas servido en ATLAS_URL; ver pruebas/LEEME.md) */
 const {chromium} = require('playwright');
 const URL0 = process.env.ATLAS_URL || 'http://127.0.0.1:8000';
 let mal = 0; const ok = (c, m) => { console.log((c ? 'ok  ' : 'MAL ') + m); if (!c) mal++; };
