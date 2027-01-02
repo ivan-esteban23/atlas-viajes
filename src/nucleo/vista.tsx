@@ -1,4 +1,12 @@
-import { Fragment, useLayoutEffect, useRef, useSyncExternalStore, type ComponentPropsWithoutRef, type ElementType, type ReactNode } from 'react';
+import {
+  Fragment,
+  useLayoutEffect,
+  useRef,
+  useSyncExternalStore,
+  type ComponentPropsWithoutRef,
+  type ElementType,
+  type ReactNode,
+} from 'react';
 import { flushSync } from 'react-dom';
 
 /* Une los módulos del Atlas con los componentes de React.
@@ -17,7 +25,8 @@ export function actualiza(nombre: string) {
   const v = de(nombre);
   /* otros módulos agregan, mueven o sacan elementos de una caja; antes de repintar queda como React la dejó */
   v.cajas.forEach((hijos, caja) => {
-    if (caja.childNodes.length !== hijos.length || hijos.some((x, i) => caja.childNodes[i] !== x)) caja.replaceChildren(...hijos);
+    if (caja.childNodes.length !== hijos.length || hijos.some((x, i) => caja.childNodes[i] !== x))
+      caja.replaceChildren(...hijos);
   });
   flushSync(() => {
     v.n++;
@@ -36,7 +45,10 @@ export const useVista = (nombre: string) =>
     () => de(nombre).n,
   );
 
-type PropsCaja<T extends ElementType> = { vista: string; como?: T; children?: ReactNode } & Omit<ComponentPropsWithoutRef<T>, 'children'>;
+type PropsCaja<T extends ElementType> = { vista: string; como?: T; children?: ReactNode } & Omit<
+  ComponentPropsWithoutRef<T>,
+  'children'
+>;
 
 /* Contenedor cuyo contenido se arma de nuevo en cada actualización de su vista */
 export function Caja<T extends ElementType = 'div'>({ vista, como, children, ...resto }: PropsCaja<T>) {

@@ -12,13 +12,21 @@ import { BAN } from '../viaje/banderas';
    trozos seguidos): así lo reconoce el traductor al inglés. MC() escribe completos los meses abreviados. */
 
 export function Icono({ de }: { de: string }) {
-  return <svg viewBox="0 0 24 24" className="ic" aria-hidden="true" dangerouslySetInnerHTML={{ __html: ICO[de] || '' }} />;
+  return (
+    <svg viewBox="0 0 24 24" className="ic" aria-hidden="true" dangerouslySetInnerHTML={{ __html: ICO[de] || '' }} />
+  );
 }
 
 /* bandera de un país; todas vienen en una sola imagen (data/banderas.webp) */
 export function Bandera({ pais }: { pais: string }) {
   const i = BAN.hay(pais);
-  return i < 0 ? null : <i className="ban" aria-hidden="true" style={{ backgroundPosition: `${BAN.p(i % 12, 12)}% ${BAN.p(Math.floor(i / 12), 13)}%` }} />;
+  return i < 0 ? null : (
+    <i
+      className="ban"
+      aria-hidden="true"
+      style={{ backgroundPosition: `${BAN.p(i % 12, 12)}% ${BAN.p(Math.floor(i / 12), 13)}%` }}
+    />
+  );
 }
 
 export function Chip({ activo, alTocar, children }: { activo: boolean; alTocar: () => void; children: ReactNode }) {
@@ -63,9 +71,11 @@ export function Barra({ partes }: { partes: [string, number][] }) {
   const t = partes.reduce((a, r) => a + r[1], 0) || 1;
   return (
     <div className="apil" aria-hidden="true">
-      {partes.filter((r) => r[1] > 0).map((r, i) => (
-        <i key={i} style={{ width: (r[1] / t) * 100 + '%' }} />
-      ))}
+      {partes
+        .filter((r) => r[1] > 0)
+        .map((r, i) => (
+          <i key={i} style={{ width: (r[1] / t) * 100 + '%' }} />
+        ))}
     </div>
   );
 }
@@ -97,7 +107,11 @@ export function Tarjeta({ p, grande }: { p: any; grande?: boolean }) {
   return (
     <article className={grande ? 'card gr' : 'card'} data-id={p.id}>
       <div className={'ph ' + (f ? '' : 'k')} style={f ? { backgroundImage: `url("${f.f}")` } : undefined}>
-        {!f && <span className="kj">{D.meta.reg === 'Asia' || !D.meta.reg ? KANJI[p.cat] || '旅' : p.n.replace(ARTICULO, '')[0]}</span>}
+        {!f && (
+          <span className="kj">
+            {D.meta.reg === 'Asia' || !D.meta.reg ? KANJI[p.cat] || '旅' : p.n.replace(ARTICULO, '')[0]}
+          </span>
+        )}
         <span className="tag">{MC(p.cat)}</span>
         <Estrella p={p} />
       </div>

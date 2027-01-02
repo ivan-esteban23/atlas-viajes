@@ -12,8 +12,16 @@ export function Alerta() {
       {a && (
         <>
           <h3>{MC('⚠ ' + a.t)}</h3>
-          <ul>{a.l.map((x, i) => <li key={i}>{MC(x)}</li>)}</ul>
-          {a.u && <Enlace a={a.u[1]} clase="aof">{MC(a.u[0])}</Enlace>}
+          <ul>
+            {a.l.map((x, i) => (
+              <li key={i}>{MC(x)}</li>
+            ))}
+          </ul>
+          {a.u && (
+            <Enlace a={a.u[1]} clase="aof">
+              {MC(a.u[0])}
+            </Enlace>
+          )}
         </>
       )}
     </Caja>

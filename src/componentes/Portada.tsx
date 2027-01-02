@@ -18,8 +18,12 @@ export function Portada() {
         </div>
         <p className="lead2" id="hP" />
         <div className="acts">
-          <a className="btn" href="#explorar" id="hExp">Ver los lugares</a>
-          <a className="btn ghost" href="#ruta" id="hRuta">Ver itinerario</a>
+          <a className="btn" href="#explorar" id="hExp">
+            Ver los lugares
+          </a>
+          <a className="btn ghost" href="#ruta" id="hRuta">
+            Ver itinerario
+          </a>
           <PorConfirmar id="cfBadge" clase="cfbadge" />
         </div>
         <Caja vista="portada" como="dl" className="key" id="stats">
@@ -35,7 +39,9 @@ export function Portada() {
           {foto?.f && (
             <>
               {`Foto: ${foto.a}, ${foto.l}, `}
-              <Enlace a={foto.p} clase="">Wikimedia Commons</Enlace>
+              <Enlace a={foto.p} clase="">
+                Wikimedia Commons
+              </Enlace>
             </>
           )}
         </Caja>

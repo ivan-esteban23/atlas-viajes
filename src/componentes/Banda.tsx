@@ -24,7 +24,12 @@ export function Banda() {
             </dl>
           </div>
           {b.foto && (
-            <button className="bf" style={{ backgroundImage: `url("${b.foto.f}")` }} aria-label={MC('Abrir ' + b.lugar.n)} onClick={() => openSheet(b.lugar.id)}>
+            <button
+              className="bf"
+              style={{ backgroundImage: `url("${b.foto.f}")` }}
+              aria-label={MC('Abrir ' + b.lugar.n)}
+              onClick={() => openSheet(b.lugar.id)}
+            >
               <span>{MC(b.lugar.n)}</span>
             </button>
           )}

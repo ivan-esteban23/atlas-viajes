@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Clima histórico, minutos de la ruta, presupuesto y PDF, con Open-Meteo simulado: no necesita internet.
-   Uso: node pruebas/clima-historico.cjs (con sitio/ servido en ATLAS_URL) */
+   Uso: node pruebas/clima-historico.cjs (con el Atlas servido en ATLAS_URL; ver pruebas/LEEME.md) */
 const {chromium} = require('playwright');
 const URL0 = process.env.ATLAS_URL || 'http://127.0.0.1:8000';
 let mal = 0; const ok = (c, m) => { console.log((c ? 'ok  ' : 'MAL ') + m); if (!c) mal++; };

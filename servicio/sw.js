@@ -1,11 +1,15 @@
-/* Atlas de Viajes sin internet. 'atlas-datos' lo llena el botón "Guardar países"; aquí solo se lee y se actualiza lo ya guardado. */
-const SHELL='atlas-base-v2',DATOS='atlas-datos',O={ignoreVary:true};
-self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(SHELL).then(c=>Promise.all(['./','icono.png','icono-192.png','icono-512.png','manifest.webmanifest'].map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))))});
+/* Atlas de Viajes sin internet. Al construir el sitio (vite.config.ts), LISTA y VERSION se cambian por los archivos de esa
+   versión: la página, su código y sus estilos se guardan juntos, para que sin conexión nunca se mezclen dos versiones.
+   'atlas-datos' lo llena el botón "Guardar países"; aquí solo se lee y se actualiza lo ya guardado. */
+const LISTA=['./'],VERSION='desarrollo',SHELL='atlas-base-'+VERSION,DATOS='atlas-datos',O={ignoreVary:true};
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(SHELL).then(async c=>{
+  await Promise.all(LISTA.map(u=>c.add(u==='./'?new Request(u,{cache:'reload'}):u)));
+  await Promise.all(['icono.svg','icono.png','icono-192.png','icono-512.png','manifest.webmanifest'].map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))}))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('atlas-')&&x!==SHELL&&x!==DATOS).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET'||r.cache==='reload')return;const u=new URL(r.url),raiz=new URL('./',self.registration.scope).href;
   if(r.mode==='navigate'){if(u.origin!==location.origin)return;
-    e.respondWith(fetch(r).then(x=>{if(x.ok&&!x.redirected&&[raiz,raiz+'index.html'].includes(u.origin+u.pathname)){const y=x.clone();e.waitUntil(caches.open(SHELL).then(c=>c.put(raiz,y)))}return x}).catch(async()=>await caches.match(raiz,O)||Response.error()));return}
+    e.respondWith(fetch(r).catch(async()=>await(await caches.open(SHELL)).match(raiz,O)||await caches.match(raiz,O)||Response.error()));return}
   const datos=u.origin===location.origin&&u.pathname.includes('/data/'),fuente=/^fonts\.(googleapis|gstatic)\.com$/.test(u.host);
   if(datos){e.respondWith((async()=>{const c=await caches.open(DATOS),hit=await c.match(r,O);if(!hit)return fetch(r);
     e.waitUntil(fetch(r.url,{cache:'no-cache'}).then(x=>x.ok&&c.put(r.url,x)).catch(()=>{}));return hit})());return}

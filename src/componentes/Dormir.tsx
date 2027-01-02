@@ -12,8 +12,20 @@ const estrellas = (n: number | string) => (+n === 1 ? ' estrella' : ' estrellas'
 
 function Filtro({ nombre, campo, opciones }: { nombre: string; campo: 'c' | 'o'; opciones: [string, string][] }) {
   return (
-    <select className="pillsel" aria-label={nombre} defaultValue={DO[campo]} onChange={(e) => { DO[campo] = e.target.value; renderDormir(); }}>
-      {opciones.map(([v, n]) => <option key={v} value={v}>{MC(n)}</option>)}
+    <select
+      className="pillsel"
+      aria-label={nombre}
+      defaultValue={DO[campo]}
+      onChange={(e) => {
+        DO[campo] = e.target.value;
+        renderDormir();
+      }}
+    >
+      {opciones.map(([v, n]) => (
+        <option key={v} value={v}>
+          {MC(n)}
+        </option>
+      ))}
     </select>
   );
 }
@@ -36,9 +48,13 @@ function Alojamiento({ a }) {
         )}
       </div>
       <p>
-        {MC(q.x
-          ? q.t + (q.e ? ' de ' + q.e + estrellas(q.e) : '')
-          : a.d.replace(/[;,]?\s*nota [\d,]+ \([\d.]+ opini[oó]n(es)?\)/, '').replace(/(\d)★/g, (m, x) => x + estrellas(x)))}
+        {MC(
+          q.x
+            ? q.t + (q.e ? ' de ' + q.e + estrellas(q.e) : '')
+            : a.d
+                .replace(/[;,]?\s*nota [\d,]+ \([\d.]+ opini[oó]n(es)?\)/, '')
+                .replace(/(\d)★/g, (m, x) => x + estrellas(x)),
+        )}
       </p>
       {a.nt && !a.z.toLowerCase().includes(a.nt.toLowerCase()) && <p className="nt">{MC(a.nt)}</p>}
       <div className="hp2">
@@ -50,8 +66,12 @@ function Alojamiento({ a }) {
         <dl>{detalles.flatMap(([x, y]) => [<dt key={x}>{x}</dt>, <dd key={x + '-'}>{MC(y)}</dd>])}</dl>
       </details>
       <div className="links">
-        <Enlace a={a.u} clase="btn sm">{/booking\.com/.test(a.u) ? 'Ver en Booking' : 'Ver fuente'}</Enlace>
-        <Enlace a={maps(a.n + ' ' + a.z)} clase="btn ghost sm">Google Maps</Enlace>
+        <Enlace a={a.u} clase="btn sm">
+          {/booking\.com/.test(a.u) ? 'Ver en Booking' : 'Ver fuente'}
+        </Enlace>
+        <Enlace a={maps(a.n + ' ' + a.z)} clase="btn ghost sm">
+          Google Maps
+        </Enlace>
       </div>
     </article>
   );
@@ -70,14 +90,45 @@ export function Dormir() {
     <section className="sec" id="s-dormir">
       <div className="filt">
         <Caja vista="dormir" className="chips" id="dormTipo" style={{ display: tipos.length > 1 ? undefined : 'none' }}>
-          {tipos.map(([k, l]) => <Chip key={k} activo={S.dTipo === k} alTocar={() => { S.dTipo = k; DO.c = ''; renderDormir(); }}>{MC(l)}</Chip>)}
+          {tipos.map(([k, l]) => (
+            <Chip
+              key={k}
+              activo={S.dTipo === k}
+              alTocar={() => {
+                S.dTipo = k;
+                DO.c = '';
+                renderDormir();
+              }}
+            >
+              {MC(l)}
+            </Chip>
+          ))}
         </Caja>
         <Caja vista="dormir" className="chips" id="dormLv">
-          {LVN.map((l, i) => <Chip key={l} activo={S.lv === i} alTocar={() => setLv(i)}>{l}</Chip>)}
+          {LVN.map((l, i) => (
+            <Chip key={l} activo={S.lv === i} alTocar={() => setLv(i)}>
+              {l}
+            </Chip>
+          ))}
         </Caja>
         <Caja vista="dormir" className="chips" id="dormF">
-          {zonas.length > 2 && <Filtro nombre="Ciudad" campo="c" opciones={[['', 'Todas las ciudades'], ...zonas.map((z) => [z, z] as [string, string])]} />}
-          {todos.length > 2 && <Filtro nombre="Orden" campo="o" opciones={[['p', 'Menor precio'], ['n', 'Mejor nota']]} />}
+          {zonas.length > 2 && (
+            <Filtro
+              nombre="Ciudad"
+              campo="c"
+              opciones={[['', 'Todas las ciudades'], ...zonas.map((z) => [z, z] as [string, string])]}
+            />
+          )}
+          {todos.length > 2 && (
+            <Filtro
+              nombre="Orden"
+              campo="o"
+              opciones={[
+                ['p', 'Menor precio'],
+                ['n', 'Mejor nota'],
+              ]}
+            />
+          )}
         </Caja>
         <PorConfirmar id="cfDormir" tipo="alojamiento" />
       </div>
@@ -85,12 +136,20 @@ export function Dormir() {
         {reglas && (
           <>
             <summary>{MC(reglas.t.replace(/ \(rangos.*/, '') + ': cómo reservar y qué esperar')}</summary>
-            <ul>{reglas.l.map((x, i) => <li key={i}>{MC(x)}</li>)}</ul>
+            <ul>
+              {reglas.l.map((x, i) => (
+                <li key={i}>{MC(x)}</li>
+              ))}
+            </ul>
           </>
         )}
       </Caja>
       <Caja vista="dormir" className="grid2" id="dormOut">
-        {lista.length ? lista.map((a, i) => <Alojamiento key={i} a={a} />) : <Vacio>No hay alojamientos de este tipo en este nivel.</Vacio>}
+        {lista.length ? (
+          lista.map((a, i) => <Alojamiento key={i} a={a} />)
+        ) : (
+          <Vacio>No hay alojamientos de este tipo en este nivel.</Vacio>
+        )}
       </Caja>
     </section>
   );

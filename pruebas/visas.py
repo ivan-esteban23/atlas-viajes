@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Revisa que cada destino diga lo mismo sobre la visa en todas partes.
-Compara la ficha (data/G.json) con los requisitos del país (req) y con «Días permitidos» (DIP en index.html)."""
+Compara la ficha (data/G.json) con los requisitos del país (req) y con «Días permitidos» (DIP en src/viaje/dias-permitidos.ts)."""
 import json, re, sys
 from pathlib import Path
 R = Path(__file__).resolve().parents[1] / 'sitio'
-G = json.loads((R / 'data/G.json').read_text())['paises']; H = (R / 'index.html').read_text()
-D = H[H.index('const DIP={'):]; S = re.search(r"S:'([A-Z ]+)'", D)[1].split()
-M = {c: int(n) for n, l in re.findall(r"(\d+):'([A-Z ]+)'", re.search(r'M:\{(.*?)\}', D)[1]) for c in l.split()}
+G = json.loads((R / 'data/G.json').read_text())['paises']; D = (R.parent / 'src/viaje/dias-permitidos.ts').read_text()
+D = D[D.index('const DIP = {'):]; S = re.search(r"S:\s*'([A-Z ]+)'", D)[1].split()
+M = {c: int(n) for n, l in re.findall(r"(\d+):\s*'([A-Z ]+)'", re.search(r'M:\s*\{(.*?)\}', D, re.S)[1]) for c in l.split()}
 lim = lambda t: re.sub('<.*?>', '', t)
 def dias(t):
     t = lim(t); o = {int(x) for x in re.findall(r'(\d+) días', t)} | {int(x) * 30 for x in re.findall(r'(\d+) meses', t)}

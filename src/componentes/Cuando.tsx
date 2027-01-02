@@ -15,7 +15,12 @@ function Meses() {
   return AMB.mes.map((x, i) => {
     const parte = x ? x.n / mx : 0;
     return (
-      <button key={i} className={x && x.n >= mx * 0.85 ? 'top' : ''} aria-label={`${MES[i]}: ${x ? x.n : 0} lugares en su mejor época`} onClick={() => AMB.pon(i)}>
+      <button
+        key={i}
+        className={x && x.n >= mx * 0.85 ? 'top' : ''}
+        aria-label={`${MES[i]}: ${x ? x.n : 0} lugares en su mejor época`}
+        onClick={() => AMB.pon(i)}
+      >
         <b>{x ? String(x.n) : ''}</b>
         <i style={{ height: Math.round(parte * 110 + 6) + 'px', ['--p' as any]: Math.round(parte * 100) + '%' }} />
         <span>{MES[i]}</span>
@@ -36,7 +41,12 @@ function Estaciones() {
     return (
       <article key={s.k} className="box est">
         {f && (
-          <button className="ef" style={{ backgroundImage: `url("${ph(f).f}")` }} aria-label={MC('Abrir ' + f.n)} onClick={() => openSheet(f.id)}>
+          <button
+            className="ef"
+            style={{ backgroundImage: `url("${ph(f).f}")` }}
+            aria-label={MC('Abrir ' + f.n)}
+            onClick={() => openSheet(f.id)}
+          >
             <span>{MC(f.n)}</span>
           </button>
         )}
@@ -45,7 +55,11 @@ function Estaciones() {
           <div className="m">{MC(s.m)}</div>
           <p>{MC(s.j[1])}</p>
           {mejores.length > 0 && (
-            <button className="lnk" onClick={() => verEst(s.k)}>{mejores.length === 1 ? 'Ver 1 lugar en su mejor época' : `Ver ${mejores.length} lugares en su mejor época`}</button>
+            <button className="lnk" onClick={() => verEst(s.k)}>
+              {mejores.length === 1
+                ? 'Ver 1 lugar en su mejor época'
+                : `Ver ${mejores.length} lugares en su mejor época`}
+            </button>
           )}
         </div>
       </article>
@@ -60,9 +74,16 @@ function MasVisitados() {
     ver = r ? undefined : 'none';
   return (
     <>
-      <h3 className="sub" id="rankT" style={{ display: ver }}>{r ? 'Los destinos más visitados' : ''}</h3>
+      <h3 className="sub" id="rankT" style={{ display: ver }}>
+        {r ? 'Los destinos más visitados' : ''}
+      </h3>
       <Caja vista="cuando" como="p" className="m" id="rankN" style={{ color: 'var(--mut)', display: ver }}>
-        {r && <>{MC(r[1] + ' ')}<Enlace a={r[2]}>Fuente</Enlace></>}
+        {r && (
+          <>
+            {MC(r[1] + ' ')}
+            <Enlace a={r[2]}>Fuente</Enlace>
+          </>
+        )}
       </Caja>
       <Caja vista="cuando" id="rankOut" style={{ display: ver }}>
         {r?.[3].map((x, i) => (
@@ -72,7 +93,9 @@ function MasVisitados() {
               <h3>{MC(x[0])}</h3>
               <p>{MC(x[2])}</p>
             </div>
-            <div className="bar"><i style={{ width: Math.max(2, (num(x[1]) / M) * 100) + '%' }} /></div>
+            <div className="bar">
+              <i style={{ width: Math.max(2, (num(x[1]) / M) * 100) + '%' }} />
+            </div>
             <b>{MC(x[1])}</b>
             <Enlace a={maps(x[3] + ' Japan')}>Google Maps</Enlace>
           </div>
@@ -87,12 +110,28 @@ function AntesDeViajar() {
   useVista('antes');
   return (
     <>
-      <h3 className="sub" id="antesT" style={{ display: antes.oculto ? 'none' : undefined }}>{MC(antes.titulo)}</h3>
+      <h3 className="sub" id="antesT" style={{ display: antes.oculto ? 'none' : undefined }}>
+        {MC(antes.titulo)}
+      </h3>
       <Caja vista="antes" className="grid2 antes" id="antesOut">
         {antes.falla && <Vacio>No se pudo cargar esta parte.</Vacio>}
         {antes.partes.map((x, i) => (
           <Acordeon key={i} titulo={x.titulo} abierto={x.abierto}>
-            {x.html != null ? <Html de={x.html} /> : <ul>{x.lista.map((t, j) => (x.traducida ? <li key={j} data-nt="">{t}</li> : <li key={j}>{MC(t)}</li>))}</ul>}
+            {x.html != null ? (
+              <Html de={x.html} />
+            ) : (
+              <ul>
+                {x.lista.map((t, j) =>
+                  x.traducida ? (
+                    <li key={j} data-nt="">
+                      {t}
+                    </li>
+                  ) : (
+                    <li key={j}>{MC(t)}</li>
+                  ),
+                )}
+              </ul>
+            )}
           </Acordeon>
         ))}
       </Caja>
@@ -125,15 +164,26 @@ export function Cuando() {
   useVista('cuando');
   return (
     <section className="sec" id="s-cuando">
-      <h3 className="sub" style={{ marginTop: '0' }}>Mes a mes</h3>
-      <p className="m" style={{ color: 'var(--mut)' }}>Toca un mes para ver cómo es. El número indica cuántos lugares están en su mejor época. Es una recomendación editorial de temporada, no un pronóstico del tiempo. <span id="estLead" /></p>
-      <Caja vista="cuando" className="anio" id="anio"><Meses /></Caja>
-      <Caja vista="cuando" id="estOut"><Estaciones /></Caja>
+      <h3 className="sub" style={{ marginTop: '0' }}>
+        Mes a mes
+      </h3>
+      <p className="m" style={{ color: 'var(--mut)' }}>
+        Toca un mes para ver cómo es. El número indica cuántos lugares están en su mejor época. Es una recomendación
+        editorial de temporada, no un pronóstico del tiempo. <span id="estLead" />
+      </p>
+      <Caja vista="cuando" className="anio" id="anio">
+        <Meses />
+      </Caja>
+      <Caja vista="cuando" id="estOut">
+        <Estaciones />
+      </Caja>
       <Llegada />
       <AntesDeViajar />
       <MasVisitados />
       <h3 className="sub">Guías en otras webs</h3>
-      <p className="m" style={{ color: 'var(--mut)' }}>Los precios de los planes pagados cambian; revísalos en cada sitio antes de comprar.</p>
+      <p className="m" style={{ color: 'var(--mut)' }}>
+        Los precios de los planes pagados cambian; revísalos en cada sitio antes de comprar.
+      </p>
       <Guias />
     </section>
   );

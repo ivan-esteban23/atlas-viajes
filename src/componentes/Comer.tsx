@@ -13,10 +13,23 @@ export function Comer() {
     [, , platos, ciudades, noche] = D ? D.food : [0, 0, [], [], []];
   return (
     <section className="sec" id="s-comer">
-      <h3 className="sub" style={{ marginTop: '0' }}>Restaurantes</h3>
+      <h3 className="sub" style={{ marginTop: '0' }}>
+        Restaurantes
+      </h3>
       <div className="filt">
         <Caja vista="comer" className="chips" id="comerLv">
-          {LVN.map((l, i) => <Chip key={l} activo={S.cLv === i} alTocar={() => { S.cLv = i; renderComer(); }}>{l}</Chip>)}
+          {LVN.map((l, i) => (
+            <Chip
+              key={l}
+              activo={S.cLv === i}
+              alTocar={() => {
+                S.cLv = i;
+                renderComer();
+              }}
+            >
+              {l}
+            </Chip>
+          ))}
         </Caja>
         <PorConfirmar id="cfComer" tipo="restaurante" />
       </div>
@@ -46,7 +59,9 @@ export function Comer() {
           </div>
         ))}
       </Caja>
-      <h3 className="sub" style={{ display: ciudades.length ? undefined : 'none' }}>La especialidad de cada ciudad</h3>
+      <h3 className="sub" style={{ display: ciudades.length ? undefined : 'none' }}>
+        La especialidad de cada ciudad
+      </h3>
       <Caja vista="comer" id="porCiudad">
         {ciudades.map((x, i) => (
           <div key={i} className="box">

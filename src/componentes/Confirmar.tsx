@@ -30,8 +30,16 @@ function Fila({ i }) {
         <p>{MC(recorta(i.why))}</p>
         {(i.ln.length > 0 || enGuia(i.t)) && (
           <div className="src">
-            {i.ln.map((l, j) => <Enlace key={j} a={l.u}>{MC(l.n.replace(/^(Airalo: eSIM de )([A-Z]{2})\b/, (_, a, b) => a + (byCode[b] ? byCode[b].name : b)))}</Enlace>)}
-            {enGuia(i.t) && <button className="lnk" onClick={() => openCountry(i.c, 'cuando')}>Ver en la guía</button>}
+            {i.ln.map((l, j) => (
+              <Enlace key={j} a={l.u}>
+                {MC(l.n.replace(/^(Airalo: eSIM de )([A-Z]{2})\b/, (_, a, b) => a + (byCode[b] ? byCode[b].name : b)))}
+              </Enlace>
+            ))}
+            {enGuia(i.t) && (
+              <button className="lnk" onClick={() => openCountry(i.c, 'cuando')}>
+                Ver en la guía
+              </button>
+            )}
           </div>
         )}
       </div>
@@ -49,12 +57,14 @@ export function Confirmar() {
     if (g && g.c === i.c) g.l.push(i);
     else paises.push({ c: i.c, l: [i] });
   });
-  const cuenta = (t) => todos.filter((i) => (!t || i.t === t) && (!CF.c || i.c === CF.c) && (!CF.s || i.s === CF.s)).length;
+  const cuenta = (t) =>
+    todos.filter((i) => (!t || i.t === t) && (!CF.c || i.c === CF.c) && (!CF.s || i.s === CF.s)).length;
   return (
     <section className="sec" id="s-confirmar">
       <h2>Por confirmar</h2>
       <p className="lead">
-        Todo dato del Atlas que no es oficial, viene de una fuente secundaria, tiene fuentes que no coinciden o falta. Se arma solo desde los datos: cuando se corrige uno, sale de esta lista. <b>Nunca lo tomes como confirmado.</b>{' '}
+        Todo dato del Atlas que no es oficial, viene de una fuente secundaria, tiene fuentes que no coinciden o falta.
+        Se arma solo desde los datos: cuando se corrige uno, sale de esta lista. <b>Nunca lo tomes como confirmado.</b>{' '}
         <Caja vista="confirmar" como="span" id="cfN">{`${num(vistos.length)} de ${num(todos.length)} datos`}</Caja>
       </p>
       <Caja vista="confirmar" id="cfSum">
@@ -66,12 +76,33 @@ export function Confirmar() {
         ))}
       </Caja>
       <div className="filt">
-        <Caja vista="confirmar" como="select" className="pillsel" id="cfC" aria-label="País" onChange={(e) => filtraConf({ c: e.target.value })}>
+        <Caja
+          vista="confirmar"
+          como="select"
+          className="pillsel"
+          id="cfC"
+          aria-label="País"
+          onChange={(e) => filtraConf({ c: e.target.value })}
+        >
           <option value="">Todos los países</option>
-          {MAN.slice().sort((a, b) => IDM.ord(a, b)).map((m) => <option key={m.code} value={m.code}>{m.name}</option>)}
+          {MAN.slice()
+            .sort((a, b) => IDM.ord(a, b))
+            .map((m) => (
+              <option key={m.code} value={m.code}>
+                {m.name}
+              </option>
+            ))}
         </Caja>
         <Caja vista="confirmar" className="chips" id="cfS">
-          {[['', 'Todos'], ['conf', 'Sin confirmar'], ['sin', 'Sin dato']].map(([v, l]) => <Chip key={v} activo={CF.s === v} alTocar={() => filtraConf({ s: v })}>{l}</Chip>)}
+          {[
+            ['', 'Todos'],
+            ['conf', 'Sin confirmar'],
+            ['sin', 'Sin dato'],
+          ].map(([v, l]) => (
+            <Chip key={v} activo={CF.s === v} alTocar={() => filtraConf({ s: v })}>
+              {l}
+            </Chip>
+          ))}
         </Caja>
       </div>
       <Caja vista="confirmar" id="cfOut">
@@ -80,15 +111,25 @@ export function Confirmar() {
             <section key={g.c} className="cfg">
               <div className="cft">
                 <h3>{byCode[g.c].name}</h3>
-                <button className="lnk" onClick={() => openCountry(g.c, 'explorar')}>Abrir país</button>
+                <button className="lnk" onClick={() => openCountry(g.c, 'explorar')}>
+                  Abrir país
+                </button>
               </div>
-              <div>{g.l.map((i, j) => <Fila key={j} i={i} />)}</div>
+              <div>
+                {g.l.map((i, j) => (
+                  <Fila key={j} i={i} />
+                ))}
+              </div>
             </section>
           ))
         ) : (
           <Vacio>Nada pendiente con estos filtros.</Vacio>
         )}
-        {vistos.length > limite && <button className="btn ghost" onClick={masConf}>{'Mostrar 100 más de ' + num(vistos.length - limite)}</button>}
+        {vistos.length > limite && (
+          <button className="btn ghost" onClick={masConf}>
+            {'Mostrar 100 más de ' + num(vistos.length - limite)}
+          </button>
+        )}
       </Caja>
     </section>
   );
@@ -100,7 +141,15 @@ export function PorConfirmar({ id, clase = 'cfmini', tipo = '' }: { id: string; 
   const c = S.c,
     n = pendientes ? pendientes.filter((i) => i.c === c && (tipo ? i.t === tipo : i.t !== 'ubic')).length : 0;
   return (
-    <Caja vista="pendientes" como="button" className={clase} id={id} type="button" hidden={!n} onClick={() => openConf(c, tipo)}>
+    <Caja
+      vista="pendientes"
+      como="button"
+      className={clase}
+      id={id}
+      type="button"
+      hidden={!n}
+      onClick={() => openConf(c, tipo)}
+    >
       {n > 0 && (
         <>
           <Icono de="confirmar" />

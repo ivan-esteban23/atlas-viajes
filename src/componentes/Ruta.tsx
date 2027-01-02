@@ -18,8 +18,14 @@ function Niveles() {
           <span className="nl">{l}</span>
           <strong>{clp(D.dia[i])}</strong>
           <small>{'por persona al día, ' + usd(D.dia[i])}</small>
-          <span className="nd"><Icono de="dormir" />{MC(D.hotel[i])}</span>
-          <span className="nd"><Icono de="comer" />{MC(D.comer[i])}</span>
+          <span className="nd">
+            <Icono de="dormir" />
+            {MC(D.hotel[i])}
+          </span>
+          <span className="nd">
+            <Icono de="comer" />
+            {MC(D.comer[i])}
+          </span>
         </button>
       ))}
     </div>
@@ -30,15 +36,26 @@ function Dia({ j, foto }: { j: number; foto: any }) {
   const d = D.itin[j];
   return (
     <article className={'day' + (foto ? ' f' : '')}>
-      <div className="n" aria-hidden="true">{String(j + 1)}</div>
+      <div className="n" aria-hidden="true">
+        {String(j + 1)}
+      </div>
       <div className="b">
         <p>{MC(d.t)}</p>
         <div className="pl">
-          {d.q.map((s, i) => <Enlace key={i} a={maps(s)} clase="">{MC((D.places.find((p) => p.q === s) || { n: s }).n)}</Enlace>)}
+          {d.q.map((s, i) => (
+            <Enlace key={i} a={maps(s)} clase="">
+              {MC((D.places.find((p) => p.q === s) || { n: s }).n)}
+            </Enlace>
+          ))}
         </div>
       </div>
       {foto && (
-        <button className="dph" aria-label={MC('Abrir ' + foto.n)} style={{ backgroundImage: `url("${ph(foto).f}")` }} onClick={() => openSheet(foto.id)}>
+        <button
+          className="dph"
+          aria-label={MC('Abrir ' + foto.n)}
+          style={{ backgroundImage: `url("${ph(foto).f}")` }}
+          onClick={() => openSheet(foto.id)}
+        >
           <span>{MC(foto.n)}</span>
         </button>
       )}
@@ -65,7 +82,13 @@ export function Ruta() {
             {paradas.length > 1 && (
               <div className="tira" aria-label="Paradas de la ruta">
                 {paradas.map((g, i) => (
-                  <button key={i} style={{ flexGrow: g.d.length }} onClick={() => document.getElementById('par' + i).scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+                  <button
+                    key={i}
+                    style={{ flexGrow: g.d.length }}
+                    onClick={() =>
+                      document.getElementById('par' + i).scrollIntoView({ behavior: 'smooth', block: 'start' })
+                    }
+                  >
                     <b>{MC(g.c)}</b>
                     <small>{g.d.length + (g.d.length === 1 ? ' día' : ' días')}</small>
                   </button>
@@ -83,7 +106,11 @@ export function Ruta() {
               <h3>{MC(g.c)}</h3>
               <p>{g.d.length === 1 ? `Día ${g.d[0] + 1}` : `Días ${g.d[0] + 1} a ${g.d[g.d.length - 1] + 1}`}</p>
             </div>
-            <div className="pd">{g.d.map((j) => <Dia key={j} j={j} foto={fotos[j]} />)}</div>
+            <div className="pd">
+              {g.d.map((j) => (
+                <Dia key={j} j={j} foto={fotos[j]} />
+              ))}
+            </div>
           </section>
         ))}
       </Caja>

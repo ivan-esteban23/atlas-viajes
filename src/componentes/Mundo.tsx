@@ -9,7 +9,16 @@ import { PLAN, favsOf, markSet, savePlan } from '../nucleo/plan';
 import { Caja, useVista } from '../nucleo/vista';
 import { WMAIN, paisElegido, renderMundo } from '../pantallas/mundo';
 
-const CONTINENTES = [['Asia y Medio Oriente', 'asia'], ['Europa', 'europa'], ['África', 'africa'], ['Norteamérica', 'norteamerica'], ['Centroamérica', 'centroamerica'], ['Caribe', 'caribe'], ['Sudamérica', 'sudamerica'], ['Oceanía', 'oceania']];
+const CONTINENTES = [
+  ['Asia y Medio Oriente', 'asia'],
+  ['Europa', 'europa'],
+  ['África', 'africa'],
+  ['Norteamérica', 'norteamerica'],
+  ['Centroamérica', 'centroamerica'],
+  ['Caribe', 'caribe'],
+  ['Sudamérica', 'sudamerica'],
+  ['Oceanía', 'oceania'],
+];
 
 /* los países por continente; la foto y el precio de cada uno los pone pantallas/mundo.ts cuando se ven */
 function Continentes() {
@@ -25,7 +34,12 @@ function Continentes() {
           </div>
           <div className="cg">
             {L.map((m) => (
-              <button key={m.code} data-c={m.code} className={marcados.has(m.code) ? 'plan1' : ''} onClick={() => openCountry(m.code, 'explorar')}>
+              <button
+                key={m.code}
+                data-c={m.code}
+                className={marcados.has(m.code) ? 'plan1' : ''}
+                onClick={() => openCountry(m.code, 'explorar')}
+              >
                 <b>{m.name}</b>
                 <small>{m.n + ' lugares'}</small>
               </button>
@@ -55,10 +69,16 @@ function PaisElegido({ c }: { c: string }) {
       <div className="wt">
         <div className="m">{regOf(m)}</div>
         <h3>{m.name}</h3>
-        <div className="m">{m.n + ' lugares' + (guardados ? ', ' + guardados + (guardados === 1 ? ' guardado' : ' guardados') : '')}</div>
+        <div className="m">
+          {m.n + ' lugares' + (guardados ? ', ' + guardados + (guardados === 1 ? ' guardado' : ' guardados') : '')}
+        </div>
         <div className="links">
-          <button className="btn sm" onClick={() => openCountry(c, 'explorar')}>{'Abrir ' + m.name}</button>
-          <button className="btn ghost sm" onClick={agrega}>{enPlan ? 'En tu plan' : 'Agregar a Mi viaje'}</button>
+          <button className="btn sm" onClick={() => openCountry(c, 'explorar')}>
+            {'Abrir ' + m.name}
+          </button>
+          <button className="btn ghost sm" onClick={agrega}>
+            {enPlan ? 'En tu plan' : 'Agregar a Mi viaje'}
+          </button>
         </div>
       </div>
     </div>
@@ -73,18 +93,30 @@ export function Mundo() {
       <div className="mh">
         <div>
           <h2>¿A dónde vamos?</h2>
-          <p className="lead">Gira el globo y toca un país para volar hasta él, o elige una foto. Los puntos rojos ya están en tu plan.</p>
+          <p className="lead">
+            Gira el globo y toca un país para volar hasta él, o elige una foto. Los puntos rojos ya están en tu plan.
+          </p>
         </div>
-        <button className="btn" id="mBuscar">Buscar en todo el Atlas</button>
+        <button className="btn" id="mBuscar">
+          Buscar en todo el Atlas
+        </button>
       </div>
       <div className="wmw">
         <div className="wm" id="wm" />
         <div className="wr" id="wReg">
-          {Object.keys(WREG).map((k) => <button key={k} className="chip" data-r={k} onClick={() => WMAIN.region(k)}>{k}</button>)}
+          {Object.keys(WREG).map((k) => (
+            <button key={k} className="chip" data-r={k} onClick={() => WMAIN.region(k)}>
+              {k}
+            </button>
+          ))}
         </div>
-        <Caja vista="mundo-pais" id="wInfo">{paisElegido && <PaisElegido c={paisElegido} />}</Caja>
+        <Caja vista="mundo-pais" id="wInfo">
+          {paisElegido && <PaisElegido c={paisElegido} />}
+        </Caja>
       </div>
-      <Caja vista="mundo" id="wList"><Continentes /></Caja>
+      <Caja vista="mundo" id="wList">
+        <Continentes />
+      </Caja>
     </section>
   );
 }
