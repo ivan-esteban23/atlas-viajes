@@ -8,6 +8,7 @@ import { Confirmar } from './componentes/Confirmar';
 import { Costos } from './componentes/Costos';
 import { Cuando } from './componentes/Cuando';
 import { Dormir } from './componentes/Dormir';
+import { Inicio } from './componentes/Inicio';
 import { Explorar } from './componentes/Explorar';
 import { MiViaje } from './componentes/MiViaje';
 import { Mundo } from './componentes/Mundo';
@@ -28,6 +29,7 @@ export function App() {
       <main className="wrap">
         <Alerta />
         <Confirmar />
+        <Inicio />
         <Mundo />
         <Explorar />
         <Ruta />

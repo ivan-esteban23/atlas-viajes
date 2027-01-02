@@ -202,7 +202,8 @@ export function iniciarSetCountry() {
     {
       const a = location.hash.slice(1).split('/');
       if (a[0] === 'rankings' && RKT.some((x) => x[0] === a[1])) RK.t = a[1];
-      go(a[0] || 'explorar', true);
+      /* sin dirección ni país elegido se abre la portada; con enlace a un país o sección, ahí */
+      go(a[0] || (new URLSearchParams(location.search).get('c') ? 'explorar' : 'inicio'), true);
     }
   })();
 }

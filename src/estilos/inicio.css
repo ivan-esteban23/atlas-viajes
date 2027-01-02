@@ -1,0 +1,283 @@
+/* Portada nueva (componentes/Inicio.tsx) y resumen de cada país (componentes/ResumenPais.tsx) */
+
+a.logo {
+  color: inherit;
+  text-decoration: none;
+}
+#s-inicio {
+  padding-top: var(--sp-8);
+}
+.ini-hero {
+  position: relative;
+  display: grid;
+  gap: var(--sp-6);
+  grid-template-columns: minmax(0, 1fr);
+  align-content: end;
+  min-height: min(78svh, 760px);
+  padding: clamp(24px, 5vw, 64px);
+  border-radius: var(--rad-lg);
+  background: #1c1c1e center / cover no-repeat;
+  color: var(--on-foto);
+  overflow: hidden;
+  isolation: isolate;
+}
+.ini-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.28) 0%, rgb(0 0 0 / 0.08) 35%, rgb(0 0 0 / 0.78) 100%);
+}
+.ini-txt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-3);
+  justify-items: start;
+  max-width: 720px;
+}
+.ini-hero .ui-eyebrow {
+  color: var(--on-foto-2);
+}
+.sec .ini-hero h2 {
+  font: 700 var(--fs-hero) / var(--lh-tight) var(--font-ui);
+  letter-spacing: var(--ls-tight);
+  margin: 0;
+  text-wrap: balance;
+}
+.ini-txt p {
+  margin: 0;
+  font-size: var(--fs-lg);
+  line-height: var(--lh-body);
+  color: var(--on-foto-2);
+  max-width: 560px;
+}
+.ini-busca {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: min(100%, 560px);
+  min-height: 56px;
+  margin-top: var(--sp-3);
+  padding: 0 var(--sp-3) 0 var(--sp-5);
+  border: 0;
+  border-radius: var(--rad-pill);
+  background: rgb(255 255 255 / 0.92);
+  color: #3a3a3c;
+  font: 500 var(--fs-md) var(--font-ui);
+  text-align: left;
+  box-shadow: var(--sh-2);
+}
+.ini-busca .ic {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: #1d1d1f;
+}
+.ini-busca span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ini-busca kbd {
+  display: none;
+  font: 600 var(--fs-xs) var(--font-ui);
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: #e8e8ed;
+  color: #6e6e73;
+}
+@media (hover: hover) {
+  .ini-busca kbd {
+    display: inline;
+  }
+}
+.ini-acc {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-3);
+}
+.ini-acc button {
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+  min-height: 96px;
+  padding: var(--sp-4);
+  border: 0;
+  border-radius: var(--rad-md);
+  background: var(--vidrio-foto);
+  box-shadow: inset 0 0 0 1px var(--vidrio-foto-borde);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  color: var(--on-foto);
+  text-align: left;
+  cursor: pointer;
+}
+.ini-acc .ic {
+  width: 22px;
+  height: 22px;
+  margin-bottom: var(--sp-2);
+}
+.ini-acc b {
+  font: 600 var(--fs-md) / 1.2 var(--font-ui);
+}
+.ini-acc small {
+  font-size: var(--fs-xs);
+  line-height: 1.3;
+  color: var(--on-foto-2);
+}
+.ini-cred {
+  margin-top: var(--sp-2);
+  text-align: right;
+  font-size: 11px;
+  color: var(--mut);
+}
+.ini-cred a {
+  color: inherit;
+}
+.ini-cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  margin: var(--sp-7) 0 var(--sp-4);
+}
+.sec .ini-cab h3 {
+  margin: 0;
+  font: 700 var(--fs-xl) / var(--lh-tight) var(--font-ui);
+  letter-spacing: -0.02em;
+}
+.ini-fila {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(220px, 1fr);
+  gap: var(--sp-3);
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  margin-inline: calc(var(--sp-5) * -1);
+  padding-inline: var(--sp-5);
+}
+.ini-fila::-webkit-scrollbar {
+  display: none;
+}
+.ini-dest {
+  aspect-ratio: 4 / 5;
+  scroll-snap-align: start;
+  cursor: pointer;
+}
+.ini-dest b {
+  font: 700 var(--fs-xl) / 1.05 var(--font-ui);
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.5);
+}
+.ini-dest small {
+  font-size: var(--fs-sm);
+  color: var(--on-foto-2);
+}
+@media (min-width: 1100px) {
+  .ini-fila {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+  .ini-dest {
+    aspect-ratio: 4 / 3;
+  }
+}
+@media (max-width: 700px) {
+  #s-inicio {
+    padding-top: 76px;
+  }
+  .ini-hero {
+    min-height: 0;
+    border-radius: var(--rad-md);
+    padding: var(--sp-5) var(--sp-4) var(--sp-4);
+  }
+  .ini-acc {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ini-acc button {
+    min-height: 84px;
+  }
+  .ini-txt p {
+    font-size: var(--fs-md);
+  }
+}
+
+/* resumen de un vistazo de cada país */
+.rp {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-3);
+  margin: 0 0 var(--sp-6);
+}
+.rp > div {
+  min-width: 0;
+  padding: var(--sp-4) var(--sp-5);
+  border-radius: var(--rad-md);
+  background: var(--card);
+}
+.rp dt {
+  font: 600 var(--fs-xs) / 1.2 var(--font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+.rp dd {
+  margin: var(--sp-2) 0 var(--sp-1);
+  font: 700 var(--fs-lg) / 1.2 var(--font-ui);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.rp small {
+  display: block;
+  font-size: var(--fs-xs);
+  line-height: 1.35;
+  color: var(--mut);
+}
+@media (max-width: 899px) {
+  .rp {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* dentro de la portada del país: vidrio sobre la foto */
+.hero .rp {
+  margin: var(--sp-5) 0 0;
+  gap: var(--sp-2);
+}
+.hero .rp > div {
+  background: var(--vidrio-foto);
+  box-shadow: inset 0 0 0 1px var(--vidrio-foto-borde);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  color: var(--on-foto);
+  padding: var(--sp-3) var(--sp-4);
+}
+.hero .rp dt,
+.hero .rp small {
+  color: var(--on-foto-2);
+}
+.hero .rp dd {
+  font-size: var(--fs-md);
+  margin: var(--sp-1) 0 2px;
+}
+@media (max-width: 899px) {
+  .hero .rp {
+    margin-top: var(--sp-3);
+  }
+  .hero .rp small {
+    display: none;
+  }
+}
+
+/* en pantallas justas el logo hace de «Inicio» y la pestaña se oculta para que el menú quepa */
+@media (max-width: 1039px) {
+  .nav [data-k='inicio'] {
+    display: none;
+  }
+}

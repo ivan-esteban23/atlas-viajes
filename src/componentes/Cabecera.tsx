@@ -1,3 +1,4 @@
+import { go } from '../nucleo/navegacion';
 import { Secciones } from './Navegacion';
 
 /* Barra de arriba: logo, secciones, país, nivel, idioma, lupa y modo */
@@ -5,10 +6,18 @@ export function Cabecera() {
   return (
     <header className="top">
       <div className="wrap">
-        <div className="logo">
+        <a
+          className="logo"
+          href="#inicio"
+          aria-label="Atlas de viajes: ir al inicio"
+          onClick={(e) => {
+            e.preventDefault();
+            go('inicio');
+          }}
+        >
           <img className="lg" alt="" src="./icono.svg" />
           Atlas<small>DE VIAJES</small>
-        </div>
+        </a>
         <Secciones />
         <div className="ctrl">
           <button className="pillsel" id="cBtn" aria-haspopup="dialog" aria-label="Buscar país o lugar">

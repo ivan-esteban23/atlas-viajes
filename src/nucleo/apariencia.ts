@@ -38,7 +38,7 @@ export let regCol = function () {
       ? RK.t === 'antartida'
         ? 'antartida'
         : 'atlas'
-      : ['mundo', 'confirmar', 'viaje'].includes(t)
+      : ['inicio', 'mundo', 'confirmar', 'viaje'].includes(t)
         ? 'atlas'
         : contOf((byCode[S.c] || {}).reg),
   );

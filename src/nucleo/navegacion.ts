@@ -24,6 +24,7 @@ import { renderRuta } from '../pantallas/ruta';
 
 /* nav */
 export const TABS = [
+  ['inicio', 'Inicio', '⌂'],
   ['mundo', 'Mundo', '◍'],
   ['explorar', 'Explorar', '◎'],
   ['ruta', 'Ruta', '↝'],
@@ -37,7 +38,7 @@ export const TABS = [
 ];
 
 /* navegación: en el celular, cuatro pestañas y «Más» */
-export const BAR = ['mundo', 'explorar', 'ruta', 'viaje'];
+export const BAR = ['inicio', 'explorar', 'ruta', 'viaje'];
 
 /* las pinta componentes/Navegacion.tsx; go() marca la que está abierta */
 export function buildNav() {
@@ -66,7 +67,7 @@ export function iniciarMasClose() {
 }
 
 export let go = function (k, noScroll?) {
-  if (!TABS.some((t) => t[0] === k)) k = 'explorar';
+  if (!TABS.some((t) => t[0] === k)) k = 'inicio';
   S.tab = k;
   regCol();
   document.querySelectorAll('.sec').forEach((s) => s.classList.toggle('on', s.id === 's-' + k));
